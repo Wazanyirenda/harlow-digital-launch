@@ -172,15 +172,22 @@
 .logo-header {
   display: block;
   width: auto;
-  height: 2.75rem;
-  max-width: min(24rem, calc(100vw - 10rem));
+  height: 2.5rem;
+  max-width: min(20rem, calc(100vw - 6.5rem));
   object-fit: contain;
   object-position: left center;
   flex-shrink: 0;
 }
+@media (min-width: 480px) {
+  .logo-header {
+    height: 2.75rem;
+    max-width: min(22rem, calc(100vw - 8rem));
+  }
+}
 @media (min-width: 640px) {
   .logo-header {
     height: 3rem;
+    max-width: min(24rem, calc(100vw - 10rem));
   }
 }
 @media (min-width: 768px) {

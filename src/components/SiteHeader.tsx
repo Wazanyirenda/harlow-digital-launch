@@ -36,7 +36,7 @@ const SiteHeader = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] flex flex-col pt-[env(safe-area-inset-top,0px)]">
+      <header className="fixed inset-x-0 top-0 z-[100] flex w-full max-w-full min-w-0 flex-col overflow-x-clip pt-[env(safe-area-inset-top,0px)]">
         <div
           className={cn(
             "grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out",

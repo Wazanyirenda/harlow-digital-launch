@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { MagnifyingGlass, CaretRight, ArrowRight, CaretDown, X } from "@phosphor-icons/react";
@@ -116,21 +116,27 @@ const Navbar = () => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   /* Track where the bottom of the navbar sits so portaled overlays align */
+  const updateNavBottom = () => {
+    if (navRef.current) {
+      const rect = navRef.current.getBoundingClientRect();
+      setNavBottom(rect.bottom);
+    }
+  };
+
   useEffect(() => {
-    const update = () => {
-      if (navRef.current) {
-        const rect = navRef.current.getBoundingClientRect();
-        setNavBottom(rect.bottom);
-      }
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    updateNavBottom();
+    window.addEventListener("scroll", updateNavBottom, { passive: true });
+    window.addEventListener("resize", updateNavBottom);
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("scroll", updateNavBottom);
+      window.removeEventListener("resize", updateNavBottom);
     };
   }, []);
+
+  /* Re-measure when overlays open/close or route changes (TopBar height animates) */
+  useLayoutEffect(() => {
+    updateNavBottom();
+  }, [location.pathname, mobileOpen, activeMenu]);
 
   /* Close on route change */
   useEffect(() => {
@@ -175,9 +181,9 @@ const Navbar = () => {
           onMouseEnter={() => handleMouseEnter(activeData.label)}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="max-w-[1400px] mx-auto px-[60px] py-10 flex gap-16">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-[60px] py-6 sm:py-8 lg:py-10 flex flex-col lg:flex-row gap-8 lg:gap-10 xl:gap-16 min-w-0">
             {/* Description */}
-            <div className="w-[240px] shrink-0">
+            <div className="w-full lg:w-[220px] xl:w-[240px] shrink-0 min-w-0">
               <h3 className="font-head text-[26px] font-bold text-foreground mb-3">
                 {activeData.label}
               </h3>
@@ -217,7 +223,7 @@ const Navbar = () => {
 
             {/* Featured card */}
             {activeData.featured && (
-              <div className="w-[260px] shrink-0">
+              <div className="w-full max-w-sm lg:max-w-none lg:w-[240px] xl:w-[260px] shrink-0 mx-auto lg:mx-0">
                 <div className="rounded overflow-hidden border border-border">
                   <div className="h-[140px] bg-gradient-to-br from-blue to-cyan/20 flex items-center justify-center">
                     <div className="w-10 h-10 rounded-full border-2 border-foreground/30" />
@@ -243,7 +249,7 @@ const Navbar = () => {
   const mobileMenuPortal = mobileOpen
     ? createPortal(
         <div
-          className="lg:hidden overflow-y-auto"
+          className="lg:hidden overflow-y-auto overscroll-contain touch-pan-y"
           style={{
             position: "fixed",
             top: navBottom,
@@ -252,9 +258,10 @@ const Navbar = () => {
             bottom: 0,
             zIndex: 9999,
             background: "rgba(4,10,22,0.98)",
+            paddingBottom: "env(safe-area-inset-bottom, 0px)",
           }}
         >
-          <div className="px-6 py-8 space-y-5">
+          <div className="px-4 sm:px-6 py-6 sm:py-8 space-y-5 max-w-lg mx-auto w-full">
             {megaMenus.map((menu) => (
               <div key={menu.label} className="pb-2">
                 <div className="flex items-center justify-between gap-3 mb-2">
@@ -318,7 +325,7 @@ const Navbar = () => {
     <>
       <nav
         ref={navRef}
-        className="relative z-50 flex h-20 w-full shrink-0 items-center justify-between px-6 md:px-[60px]"
+        className="relative z-50 flex h-20 w-full min-w-0 shrink-0 items-center justify-between gap-2 sm:gap-3 lg:grid lg:grid-cols-[minmax(0,auto)_1fr_auto] lg:justify-items-stretch lg:gap-4 px-3 sm:px-4 md:px-8 lg:px-[60px]"
         style={{
           background: "rgba(6,13,26,0.94)",
           backdropFilter: "blur(20px)",
@@ -326,7 +333,7 @@ const Navbar = () => {
           borderBottom: "1px solid rgba(255,255,255,0.08)",
         }}
       >
-        <Link to="/" className="flex min-w-0 shrink-0 items-center">
+        <Link to="/" className="flex min-w-0 flex-1 lg:flex-initial max-w-[min(100%,15rem)] sm:max-w-[min(100%,18rem)] lg:max-w-none items-center overflow-hidden">
           <img
             src="/logo-transparent.png"
             alt="Harlow Digital"
@@ -338,7 +345,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop nav links */}
-        <ul className="hidden lg:flex gap-5 xl:gap-7 list-none">
+        <ul className="hidden lg:flex min-w-0 justify-center gap-3 xl:gap-5 2xl:gap-7 list-none">
           {megaMenus.map((menu) => (
             <li
               key={menu.label}
@@ -348,7 +355,7 @@ const Navbar = () => {
             >
               <Link
                 to={menu.href}
-                className={`text-[13px] xl:text-[14px] font-medium transition-colors relative py-5 whitespace-nowrap ${
+                className={`text-[12px] xl:text-[14px] font-medium transition-colors relative py-5 whitespace-nowrap ${
                   activeMenu === menu.label
                     ? "text-foreground"
                     : "text-slate hover:text-foreground"
@@ -365,19 +372,23 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className="flex gap-3 items-center">
-          <button className="hidden lg:flex items-center gap-1.5 text-[13px] text-slate cursor-pointer hover:text-foreground transition-colors">
+        <div className="flex justify-end shrink-0 gap-1.5 sm:gap-2 md:gap-3 items-center min-w-0">
+          <button
+            type="button"
+            className="hidden lg:inline-flex items-center gap-1.5 text-[12px] xl:text-[13px] text-slate cursor-pointer hover:text-foreground transition-colors"
+          >
             <MagnifyingGlass size={15} weight="regular" />
-            <span>Search</span>
+            <span className="hidden xl:inline">Search</span>
           </button>
           <Link
             to="/contact"
-            className="hidden sm:inline-flex text-[13px] font-semibold text-foreground bg-blue px-5 py-2 rounded-sm hover:bg-blue-2 transition-colors"
+            className="hidden sm:inline-flex text-[12px] md:text-[13px] font-semibold text-foreground bg-blue px-3 md:px-5 py-2 rounded-sm hover:bg-blue-2 transition-colors whitespace-nowrap"
           >
             Contact us
           </Link>
           <button
-            className="lg:hidden text-foreground p-1.5 w-10 h-10 rounded-sm flex items-center justify-center hover:bg-white/5 transition-colors"
+            type="button"
+            className="lg:hidden text-foreground p-1.5 min-w-[2.5rem] min-h-[2.5rem] rounded-sm flex items-center justify-center hover:bg-white/5 transition-colors touch-manipulation"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
