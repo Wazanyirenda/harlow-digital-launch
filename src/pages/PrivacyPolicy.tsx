@@ -1,5 +1,4 @@
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 
@@ -48,8 +47,7 @@ const sections = [
 
 const PrivacyPolicy = () => (
   <div className="min-h-screen">
-    <TopBar />
-    <Navbar />
+    <SiteHeader />
 
     {/* Hero */}
     <section className="pt-24 pb-12 md:pt-32 md:pb-16 px-6 md:px-[60px] max-w-[1400px] mx-auto border-b border-border">

@@ -1,13 +1,19 @@
-import { createElement } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Globe, ShieldCheck, Robot } from "@phosphor-icons/react";
 import { listHighlightPosts } from "@/lib/cms-api";
 
-const gradients = [
-  { gradient: "from-navy-3 to-blue", Icon: Globe, iconColor: "text-cyan" },
-  { gradient: "from-[#1a0a2e] to-[#4a1b6d]", Icon: ShieldCheck, iconColor: "text-violet-300" },
-  { gradient: "from-[#0a2010] to-[#1a6d3a]", Icon: Robot, iconColor: "text-emerald-300" },
+/**
+ * Pexels fallback thumbnails (one per card slot). Used when no cover_image_url
+ * is stored in the CMS for that highlight post.
+ *
+ * Photo by Nic Wood      — https://www.pexels.com/photo/printed-circuit-board-28136812/
+ * Photo by Mahdi Bafande — https://www.pexels.com/photo/blue-digital-shape-14990059/
+ * Photo by Tim Mossholder— https://www.pexels.com/photo/black-and-white-textile-in-close-up-photography-3612931/
+ */
+const FALLBACK_THUMBNAILS = [
+  "https://images.pexels.com/photos/14990059/pexels-photo-14990059.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+  "https://images.pexels.com/photos/3612931/pexels-photo-3612931.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+  "https://images.pexels.com/photos/28136812/pexels-photo-28136812.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
 ];
 
 const Highlights = () => {
@@ -33,7 +39,7 @@ const Highlights = () => {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {posts.slice(0, 3).map((card, i) => {
-          const g = gradients[i % gradients.length];
+          const thumb = card.cover_image_url ?? FALLBACK_THUMBNAILS[i % FALLBACK_THUMBNAILS.length];
           return (
             <Link
               key={card.id}
@@ -41,15 +47,12 @@ const Highlights = () => {
               className={`reveal reveal-up ${i > 0 ? `d${i}` : ""} flex flex-col group`}
             >
               <div className="aspect-[4/3] overflow-hidden mb-5">
-                <div
-                  className={`bg-gradient-to-br ${g.gradient} w-full h-full flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.03]`}
-                >
-                  {createElement(g.Icon, {
-                    size: 56,
-                    weight: "duotone",
-                    className: `${g.iconColor} opacity-75`,
-                  })}
-                </div>
+                <img
+                  src={thumb}
+                  alt={card.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </div>
               <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-cyan mb-2">
                 {card.category}

@@ -1,5 +1,4 @@
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Buildings, Bank, Heart, BookOpen, GlobeHemisphereWest, Factory } from "@phosphor-icons/react";
@@ -47,8 +46,7 @@ const Partners = () => {
 
   return (
     <div className="min-h-screen">
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
         <div className="reveal">

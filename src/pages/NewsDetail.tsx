@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { getNewsBySlug } from "@/lib/cms-api";
+import { ogImageUrl } from "@/lib/site-url";
 import { format } from "date-fns";
 
 const NewsDetail = () => {
@@ -25,7 +25,8 @@ const NewsDetail = () => {
           <meta name="description" content={post.excerpt ?? post.body.slice(0, 155)} />
           <meta property="og:title" content={post.title} />
           <meta property="og:description" content={post.excerpt ?? post.body.slice(0, 155)} />
-          <meta property="og:image" content={post.cover_image_url ?? "/logo-colored.png"} />
+          <meta property="og:image" content={ogImageUrl(post.cover_image_url)} />
+          <meta name="twitter:image" content={ogImageUrl(post.cover_image_url)} />
           <meta property="og:type" content="article" />
           {post.published_at && (
             <meta property="article:published_time" content={post.published_at} />
@@ -33,8 +34,7 @@ const NewsDetail = () => {
         </Helmet>
       )}
 
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       <article className="px-6 md:px-[60px] max-w-[800px] mx-auto py-16 md:py-24">
         <Link
@@ -55,6 +55,15 @@ const NewsDetail = () => {
 
         {post && (
           <>
+            {post.cover_image_url && (
+              <div className="aspect-[16/9] overflow-hidden mb-10 -mx-6 md:-mx-0 rounded-sm border border-border">
+                <img
+                  src={post.cover_image_url}
+                  alt={post.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
             <div className="flex flex-wrap gap-3 items-center mb-6">
               <span className="text-cyan text-[12px] font-medium tracking-wider uppercase">
                 {post.category ?? "News"}

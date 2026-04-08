@@ -153,10 +153,11 @@ const Hero = ({ videoSrc }: HeroProps) => {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#040a16]"
-      style={{ height: "min(100dvh, 920px)", minHeight: "540px" }}
+      className="relative bg-[#040a16]"
+      style={{ height: "min(100svh, 920px)", minHeight: "540px" }}
     >
-      <div className="absolute inset-0">
+      {/* overflow-hidden confined to the video layer only — never clips the hero card */}
+      <div className="absolute inset-0 overflow-hidden">
         {videoSrc ? (
           <video
             ref={r0}
@@ -209,9 +210,9 @@ const Hero = ({ videoSrc }: HeroProps) => {
       </div>
 
       {/* ── Overlays ── */}
-      <div className="absolute inset-0" style={{ background: "rgba(2,7,16,0.45)" }} />
+      <div className="absolute inset-0 z-[3]" style={{ background: "rgba(2,7,16,0.45)" }} />
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none z-[4]"
         style={{
           background:
             "linear-gradient(180deg, transparent 40%, rgba(4,10,22,0.55) 75%, rgba(4,10,22,0.82) 100%)",
@@ -219,7 +220,7 @@ const Hero = ({ videoSrc }: HeroProps) => {
       />
 
       {/* ── Hero card — bottom-left, solid blue ── */}
-      <div className="absolute left-4 right-4 bottom-6 sm:left-6 sm:right-auto sm:bottom-8 md:left-[60px] md:bottom-[9%] max-w-[560px] animate-slide-up">
+      <div className="absolute left-4 right-4 max-sm:bottom-[calc(12rem+env(safe-area-inset-bottom,0px))] sm:left-6 sm:right-auto sm:bottom-8 md:left-[60px] md:bottom-[9%] max-w-[560px] z-[5] animate-slide-up">
         <div
           style={{
             background: "hsl(var(--blue))",
@@ -247,7 +248,7 @@ const Hero = ({ videoSrc }: HeroProps) => {
         type="button"
         onClick={togglePlay}
         aria-label={isPaused ? "Play background video" : "Pause background video"}
-        className="absolute right-4 top-4 sm:right-6 sm:top-6 md:top-auto md:bottom-[10%] md:right-[60px] rounded-full flex items-center justify-center cursor-pointer transition-all z-10"
+        className="absolute right-4 top-4 sm:right-6 sm:top-6 md:top-auto md:bottom-[10%] md:right-[60px] rounded-full flex items-center justify-center cursor-pointer transition-all z-[6]"
         style={{
           width: "clamp(48px, 6vw, 64px)",
           height: "clamp(48px, 6vw, 64px)",

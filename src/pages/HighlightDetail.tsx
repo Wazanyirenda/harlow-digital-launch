@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { getHighlightBySlug } from "@/lib/cms-api";
+import { ogImageUrl } from "@/lib/site-url";
 
 const HighlightDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -24,13 +24,13 @@ const HighlightDetail = () => {
           <meta name="description" content={post.description ?? post.body.slice(0, 155)} />
           <meta property="og:title" content={post.title} />
           <meta property="og:description" content={post.description ?? post.body.slice(0, 155)} />
-          <meta property="og:image" content={post.cover_image_url ?? "/logo-colored.png"} />
+          <meta property="og:image" content={ogImageUrl(post.cover_image_url)} />
+          <meta name="twitter:image" content={ogImageUrl(post.cover_image_url)} />
           <meta property="og:type" content="article" />
         </Helmet>
       )}
 
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       <article className="px-6 md:px-[60px] max-w-[800px] mx-auto py-16 md:py-24">
         <Link
@@ -51,6 +51,15 @@ const HighlightDetail = () => {
 
         {post && (
           <>
+            {post.cover_image_url && (
+              <div className="aspect-[16/9] overflow-hidden mb-10 -mx-6 md:-mx-0">
+                <img
+                  src={post.cover_image_url}
+                  alt={post.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
             <span className="text-cyan text-[12px] font-medium tracking-wider uppercase block mb-4">
               {post.category ?? "Highlight"}
             </span>

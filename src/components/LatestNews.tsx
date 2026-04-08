@@ -58,9 +58,17 @@ const LatestNews = () => {
         {featured && (
           <>
             <div className="h-[300px] rounded-sm overflow-hidden mb-5 relative">
-              <div className="bg-gradient-to-br from-navy-3 to-blue w-full h-full flex items-center justify-center">
-                <Buildings size={64} weight="duotone" className="text-cyan/60" />
-              </div>
+              {featured.cover_image_url ? (
+                <img
+                  src={featured.cover_image_url}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              ) : (
+                <div className="bg-gradient-to-br from-navy-3 to-blue w-full h-full flex items-center justify-center">
+                  <Buildings size={64} weight="duotone" className="text-cyan/60" />
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-navy/90 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
                 <span className="block text-[10px] font-semibold tracking-[0.12em] uppercase text-cyan mb-1.5">

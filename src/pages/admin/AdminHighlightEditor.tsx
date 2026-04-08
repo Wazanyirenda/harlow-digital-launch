@@ -6,6 +6,7 @@ import { getHighlightById } from "@/lib/cms-api";
 import { getSupabase } from "@/lib/supabase";
 import { slugify } from "@/lib/slug";
 import { FieldGroup, inputCls, textareaCls, SectionCard } from "./AdminUI";
+import { CoverImageField } from "./CoverImageField";
 import { toast } from "sonner";
 
 const empty = {
@@ -16,6 +17,7 @@ const empty = {
   category: "Highlight",
   sort_order: 0,
   published: true,
+  cover_image_url: "",
 };
 
 const AdminHighlightEditor = () => {
@@ -44,6 +46,7 @@ const AdminHighlightEditor = () => {
         category: existing.category ?? "Highlight",
         sort_order: existing.sort_order,
         published: existing.published,
+        cover_image_url: existing.cover_image_url ?? "",
       });
     }
   }, [existing]);
@@ -59,6 +62,7 @@ const AdminHighlightEditor = () => {
           slug, title: form.title.trim(), description: form.description.trim() || null,
           body: form.body.trim(), category: form.category.trim() || "Highlight",
           sort_order: form.sort_order, published: form.published,
+          cover_image_url: form.cover_image_url.trim() || null,
         });
         if (error) throw error;
         toast.success("Highlight created");
@@ -67,6 +71,7 @@ const AdminHighlightEditor = () => {
           slug, title: form.title.trim(), description: form.description.trim() || null,
           body: form.body.trim(), category: form.category.trim() || "Highlight",
           sort_order: form.sort_order, published: form.published,
+          cover_image_url: form.cover_image_url.trim() || null,
         }).eq("id", id!);
         if (error) throw error;
         toast.success("Saved");
@@ -128,6 +133,13 @@ const AdminHighlightEditor = () => {
                 placeholder="One or two sentence summary…"
               />
             </FieldGroup>
+
+            <CoverImageField
+              folder="highlights"
+              value={form.cover_image_url}
+              onChange={(cover_image_url) => setForm((f) => ({ ...f, cover_image_url }))}
+              disabled={saving}
+            />
 
             <FieldGroup label="Full body" hint="Paragraphs separated by blank lines." htmlFor="body">
               <textarea

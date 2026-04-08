@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import CTABanner from "@/components/CTABanner";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -16,8 +15,7 @@ const Careers = () => {
 
   return (
     <div className="min-h-screen">
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
         <div className="reveal">

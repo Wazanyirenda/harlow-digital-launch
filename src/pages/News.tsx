@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { isSupabaseConfigured, listNewsPosts } from "@/lib/cms-api";
@@ -17,8 +16,7 @@ const News = () => {
 
   return (
     <div className="min-h-screen">
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
         <div className="reveal">
@@ -55,23 +53,36 @@ const News = () => {
               to={`/news/${item.slug}`}
               className={`reveal d${(i % 3) + 1} group block border-t border-border py-8 hover:bg-navy-2/50 transition-colors px-4 -mx-4`}
             >
-              <div className="flex items-start gap-4 mb-2">
-                <span className="text-cyan text-[12px] font-medium tracking-wider uppercase">
-                  {item.category ?? "News"}
-                </span>
-                {item.published_at && (
-                  <span className="text-slate-2 text-[12px]">
-                    {format(new Date(item.published_at), "MMMM yyyy")}
-                  </span>
+              <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
+                {item.cover_image_url && (
+                  <div className="shrink-0 w-full sm:w-[200px] md:w-[260px] aspect-[16/10] overflow-hidden rounded-sm border border-border bg-navy-2">
+                    <img
+                      src={item.cover_image_url}
+                      alt=""
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                  </div>
                 )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start gap-4 mb-2">
+                    <span className="text-cyan text-[12px] font-medium tracking-wider uppercase">
+                      {item.category ?? "News"}
+                    </span>
+                    {item.published_at && (
+                      <span className="text-slate-2 text-[12px]">
+                        {format(new Date(item.published_at), "MMMM yyyy")}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-head text-[22px] font-bold text-foreground mb-2 group-hover:text-cyan transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-slate text-[15px] max-w-[700px]">
+                    {item.excerpt ?? `${item.body.slice(0, 180).trim()}…`}
+                  </p>
+                  <span className="inline-block mt-3 text-cyan text-[13px] font-semibold">Read full article →</span>
+                </div>
               </div>
-              <h3 className="font-head text-[22px] font-bold text-foreground mb-2 group-hover:text-cyan transition-colors">
-                {item.title}
-              </h3>
-              <p className="text-slate text-[15px] max-w-[700px]">
-                {item.excerpt ?? `${item.body.slice(0, 180).trim()}…`}
-              </p>
-              <span className="inline-block mt-3 text-cyan text-[13px] font-semibold">Read full article →</span>
             </Link>
           ))}
         </div>

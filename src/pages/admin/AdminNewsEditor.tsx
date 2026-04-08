@@ -6,6 +6,7 @@ import { getNewsPostById } from "@/lib/cms-api";
 import { getSupabase } from "@/lib/supabase";
 import { slugify } from "@/lib/slug";
 import { FieldGroup, inputCls, textareaCls, SectionCard } from "./AdminUI";
+import { CoverImageField } from "./CoverImageField";
 import { toast } from "sonner";
 
 const empty = {
@@ -15,6 +16,7 @@ const empty = {
   body: "",
   category: "News",
   published: true,
+  cover_image_url: "",
 };
 
 const AdminNewsEditor = () => {
@@ -42,6 +44,7 @@ const AdminNewsEditor = () => {
         body: existing.body,
         category: existing.category ?? "News",
         published: existing.published,
+        cover_image_url: existing.cover_image_url ?? "",
       });
     }
   }, [existing]);
@@ -57,6 +60,7 @@ const AdminNewsEditor = () => {
           slug, title: form.title.trim(), excerpt: form.excerpt.trim() || null,
           body: form.body.trim(), category: form.category.trim() || "News",
           published: form.published, published_at: new Date().toISOString(),
+          cover_image_url: form.cover_image_url.trim() || null,
         });
         if (error) throw error;
         toast.success("Article created");
@@ -65,6 +69,7 @@ const AdminNewsEditor = () => {
           slug, title: form.title.trim(), excerpt: form.excerpt.trim() || null,
           body: form.body.trim(), category: form.category.trim() || "News",
           published: form.published,
+          cover_image_url: form.cover_image_url.trim() || null,
         }).eq("id", id!);
         if (error) throw error;
         toast.success("Saved");
@@ -128,6 +133,13 @@ const AdminNewsEditor = () => {
                 placeholder="One or two sentence summary…"
               />
             </FieldGroup>
+
+            <CoverImageField
+              folder="news"
+              value={form.cover_image_url}
+              onChange={(cover_image_url) => setForm((f) => ({ ...f, cover_image_url }))}
+              disabled={saving}
+            />
 
             <FieldGroup label="Body" hint="Paragraphs separated by blank lines." htmlFor="body">
               <textarea

@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { getCareerBySlug } from "@/lib/cms-api";
 
@@ -17,8 +16,7 @@ const CareerDetail = () => {
 
   return (
     <div className="min-h-screen">
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       <article className="px-6 md:px-[60px] max-w-[800px] mx-auto py-16 md:py-24">
         <Link to="/careers" className="text-cyan text-[13px] font-medium hover:underline mb-8 inline-block">

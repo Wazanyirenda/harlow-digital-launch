@@ -1,11 +1,11 @@
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { services } from "@/data/services-data";
+import { ogImageUrl } from "@/lib/site-url";
 
 const ServiceDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -15,8 +15,7 @@ const ServiceDetail = () => {
   if (!service) {
     return (
       <div className="min-h-screen">
-        <TopBar />
-        <Navbar />
+        <SiteHeader />
         <section className="py-28 px-6 md:px-[60px] max-w-[1000px] mx-auto text-center">
           <h1 className="font-head text-[42px] font-extrabold text-foreground mb-4">Service not found</h1>
           <p className="text-slate mb-6">This service page does not exist.</p>
@@ -37,10 +36,11 @@ const ServiceDetail = () => {
         <meta property="og:title" content={`${service.name} — Harlow Digital`} />
         <meta property="og:description" content={service.overview.slice(0, 155)} />
         <meta property="og:type" content="website" />
+        <meta property="og:image" content={ogImageUrl(null)} />
+        <meta name="twitter:image" content={ogImageUrl(null)} />
       </Helmet>
 
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
 
       {/* Hero */}
       <section className="pt-24 pb-14 md:pt-32 md:pb-20 px-6 md:px-[60px] max-w-[1400px] mx-auto border-b border-border">

@@ -318,7 +318,7 @@ const Navbar = () => {
     <>
       <nav
         ref={navRef}
-        className="sticky top-0 z-50 flex h-20 items-center justify-between px-6 md:px-[60px]"
+        className="relative z-50 flex h-20 w-full shrink-0 items-center justify-between px-6 md:px-[60px]"
         style={{
           background: "rgba(6,13,26,0.94)",
           backdropFilter: "blur(20px)",

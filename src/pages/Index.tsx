@@ -1,5 +1,4 @@
-import TopBar from "@/components/TopBar";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
 import PartnersCarousel from "@/components/PartnersCarousel";
 import Highlights from "@/components/Highlights";
@@ -14,8 +13,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      <TopBar />
-      <Navbar />
+      <SiteHeader />
       <Hero />
       <PartnersCarousel />
       <Highlights />
