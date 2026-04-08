@@ -35,7 +35,7 @@ const About = () => {
             Building technology that moves Africa forward
           </h1>
           <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We help businesses and institutions build, secure, and modernize their digital operations across Sub-Saharan Africa.
+            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We help businesses and institutions build, secure, and modernize their digital operations across Zambia, Sub-Saharan Africa, and the UAE.
           </p>
         </div>
       </section>

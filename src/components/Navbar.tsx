@@ -80,7 +80,7 @@ const megaMenus: MegaMenuData[] = [
     label: "Careers",
     href: "/careers",
     description:
-      "Join a team building technology that helps organizations across Zambia and Sub-Saharan Africa compete and grow.",
+      "Join a team building technology that helps organizations across Zambia, Sub-Saharan Africa, and the UAE compete and grow.",
     links: [
       { label: "Open positions", href: "/careers" },
       { label: "Life at Harlow", href: "/careers" },

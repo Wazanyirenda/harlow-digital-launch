@@ -21,7 +21,7 @@ const Industries = () => {
             Deep expertise across every sector
           </h1>
           <p className="text-slate text-[18px] max-w-[560px] leading-relaxed">
-            We deliver tailored digital solutions to the industries that power Zambia's economy and shape Sub-Saharan Africa's future.
+            We deliver tailored digital solutions to the industries that power Zambia's economy and shape the future of Sub-Saharan Africa and the UAE.
           </p>
         </div>
       </section>

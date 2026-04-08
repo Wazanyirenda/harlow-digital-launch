@@ -16,7 +16,7 @@ const CTABanner = () => (
         Ready to transform your organization?
       </h2>
       <p className="text-[15px] font-light text-slate leading-relaxed">
-        We work with businesses, institutions, and governments across Zambia and Sub-Saharan Africa. Start with a free 30-minute discovery call — no jargon, no pressure, just a clear conversation about what is possible.
+        We work with businesses, institutions, and governments across Zambia, Sub-Saharan Africa, and the UAE. Start with a free 30-minute discovery call — no jargon, no pressure, just a clear conversation about what is possible.
       </p>
       <a
         href="#"

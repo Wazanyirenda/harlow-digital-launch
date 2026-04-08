@@ -69,7 +69,7 @@ const Hero = ({ videoSrc = STOCK_VIDEO }: HeroProps) => {
             className="font-light leading-relaxed text-white/80"
             style={{ fontSize: "clamp(13px, 2.3vw, 16px)" }}
           >
-            Harlow Digital helps businesses and institutions build, secure, and modernize their digital operations across Zambia and Sub-Saharan Africa.
+            Harlow Digital helps businesses and institutions build, secure, and modernize their digital operations across Zambia, Sub-Saharan Africa, and the UAE.
           </p>
         </div>
       </div>
