@@ -49,3 +49,67 @@ export type PartnerCompany = {
   created_at?: string;
   updated_at?: string;
 };
+
+export type ServiceOffering = {
+  id: string;
+  slug: string;
+  name: string;
+  short_desc: string;
+  icon_key: string | null;
+  overview: string;
+  capabilities: string[];
+  outcomes: string[];
+  sort_order: number;
+  published: boolean;
+  cover_image_url?: string | null;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type IndustrySector = {
+  id: string;
+  slug: string;
+  name: string;
+  short_desc: string;
+  icon_key: string | null;
+  overview: string;
+  solutions: string[];
+  outcomes: string[];
+  sort_order: number;
+  published: boolean;
+  cover_image_url?: string | null;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type InsightPost = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  body: string;
+  category: string | null;
+  sort_order: number;
+  published: boolean;
+  cover_image_url?: string | null;
+  published_at: string | null;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type ClientStory = {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  /** @deprecated Prefer image_url; kept for older rows */
+  icon_key: string;
+  gradient_preset: string;
+  /** Hero image (https URL or Storage); when set, shown instead of icon overlay */
+  image_url: string | null;
+  sort_order: number;
+  published: boolean;
+  read_more_path: string | null;
+  created_at?: string;
+  updated_at?: string;
+};

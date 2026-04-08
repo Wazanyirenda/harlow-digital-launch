@@ -1,25 +1,23 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "@phosphor-icons/react";
-
-const topics = [
-  { tag: "Digital Strategy", title: "Why every Zambian business needs a website that actually works", desc: "A deep-dive into the cost of being offline in 2026 — and how to fix it fast." },
-  { tag: "Cybersecurity", title: "The cybersecurity threat most businesses are completely unprepared for", desc: "Ransomware attacks in Sub-Saharan Africa rose 300% last year. Here's what you need to know." },
-  { tag: "Artificial Intelligence", title: "How AI is changing what it means to run a competitive business in Africa", desc: "From automated reporting to predictive analytics — AI is no longer optional." },
-  { tag: "Cloud", title: "Moving to the cloud: a practical guide for Zambian enterprises", desc: "Everything you need to plan, budget, and execute a cloud migration." },
-  { tag: "Data Analytics", title: "Turning raw data into strategic advantage", desc: "How leading organizations are using data to outperform their competitors." },
-  { tag: "Digital Transformation", title: "The 5 pillars of a successful digital transformation", desc: "Lessons from organizations that got it right — and those that didn't." },
-];
+import { isSupabaseConfigured, listInsightPosts } from "@/lib/cms-api";
 
 const Insights = () => {
   useScrollReveal();
+  const cmsConfigured = isSupabaseConfigured();
+  const { data: posts = [], isLoading, isError } = useQuery({
+    queryKey: ["insights", "list"],
+    queryFn: listInsightPosts,
+  });
 
   return (
     <div className="min-h-screen">
       <SiteHeader />
 
-      {/* Hero */}
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
         <div className="reveal">
           <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Insights</p>
@@ -32,26 +30,54 @@ const Insights = () => {
         </div>
       </section>
 
-      {/* Topics grid — fade-up staggered */}
       <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-24">
+        {isLoading && <p className="text-slate">Loading…</p>}
+        {!isLoading && !cmsConfigured && (
+          <div className="reveal bg-navy-2/40 border border-border rounded p-6 mb-6">
+            <p className="text-foreground font-medium mb-1">CMS not connected</p>
+            <p className="text-slate text-[14px]">
+              Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to load insights from the database.
+            </p>
+          </div>
+        )}
+        {!isLoading && cmsConfigured && isError && (
+          <p className="text-rose-300 text-[14px] mb-6">Unable to load insights from Supabase right now.</p>
+        )}
+        {!isLoading && cmsConfigured && !isError && posts.length === 0 && (
+          <p className="text-slate text-[14px] mb-6">No insights published yet.</p>
+        )}
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {topics.map((t, i) => (
-            <article
-              key={i}
-              className={`reveal reveal-up d${(i % 3) + 1} group cursor-pointer`}
+          {posts.map((t, i) => (
+            <Link
+              key={t.id}
+              to={`/insights/${t.slug}`}
+              className={`reveal reveal-up d${(i % 3) + 1} group`}
             >
-              <div className="h-[200px] bg-gradient-to-br from-navy-2 to-navy-3 rounded mb-5 overflow-hidden">
-                <div className="w-full h-full bg-gradient-to-br from-blue/20 to-cyan/10 group-hover:scale-[1.04] transition-transform duration-500" />
+              <div className="h-[200px] rounded mb-5 overflow-hidden bg-navy-2">
+                {t.cover_image_url ? (
+                  <img
+                    src={t.cover_image_url}
+                    alt=""
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-navy-2 via-navy-3 to-blue/30 group-hover:scale-[1.04] transition-transform duration-500" />
+                )}
               </div>
-              <span className="text-cyan text-[12px] font-medium tracking-wider uppercase">{t.tag}</span>
+              <span className="text-cyan text-[12px] font-medium tracking-wider uppercase">
+                {t.category ?? "Insights"}
+              </span>
               <h3 className="font-head text-[20px] font-bold text-foreground mt-2 mb-2 group-hover:text-cyan transition-colors">
                 {t.title}
               </h3>
-              <p className="text-slate text-[14px] leading-relaxed mb-3">{t.desc}</p>
+              <p className="text-slate text-[14px] leading-relaxed mb-3 line-clamp-3">
+                {t.excerpt ?? t.body.slice(0, 160)}
+              </p>
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-cyan group-hover:gap-2.5 transition-all">
                 Read more <ArrowRight size={13} weight="bold" />
               </span>
-            </article>
+            </Link>
           ))}
         </div>
       </section>

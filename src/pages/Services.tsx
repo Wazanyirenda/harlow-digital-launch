@@ -3,10 +3,16 @@ import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
-import { services } from "@/data/services-data";
+import { useQuery } from "@tanstack/react-query";
+import { listServices } from "@/lib/cms-api";
+import { getContentIcon } from "@/lib/content-icons";
 
 const Services = () => {
   useScrollReveal();
+  const { data: services = [] } = useQuery({
+    queryKey: ["services"],
+    queryFn: listServices,
+  });
 
   return (
     <div className="min-h-screen">
@@ -28,17 +34,29 @@ const Services = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.07]">
           {services.map((svc, i) => (
             <Link
-              key={i}
+              key={svc.id}
               to={`/services/${svc.slug}`}
               className={`reveal reveal-up d${(i % 3) + 1} bg-[hsl(var(--navy))] hover:bg-white/5 transition-colors p-10 group block`}
             >
+              {svc.cover_image_url && (
+                <div className="aspect-[16/9] overflow-hidden rounded-sm border border-border mb-5">
+                  <img
+                    src={svc.cover_image_url}
+                    alt={svc.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+              )}
               <div className="flex items-start gap-3 mb-3">
-                <svc.icon size={20} weight="duotone" className="text-cyan shrink-0 mt-0.5" />
+                {(() => {
+                  const Icon = getContentIcon(svc.icon_key);
+                  return <Icon size={20} weight="duotone" className="text-cyan shrink-0 mt-0.5" />;
+                })()}
                 <h3 className="font-head text-[14px] font-bold uppercase tracking-wider text-foreground group-hover:text-cyan transition-colors">
                   {svc.name}
                 </h3>
               </div>
-              <p className="text-slate/70 text-[14px] leading-relaxed pl-8 mb-4">{svc.shortDesc}</p>
+              <p className="text-slate/70 text-[14px] leading-relaxed pl-8 mb-4">{svc.short_desc}</p>
               <span className="pl-8 inline-flex items-center gap-1.5 text-cyan text-[13px] font-semibold group-hover:gap-2.5 transition-all">
                 Learn more <ArrowRight size={13} weight="bold" />
               </span>

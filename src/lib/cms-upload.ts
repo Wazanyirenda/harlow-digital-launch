@@ -7,7 +7,7 @@ const ALLOWED_EXT = new Set(["png", "jpg", "jpeg", "webp", "gif", "svg"]);
 /** Upload a cover image to public `cms-images` storage; returns public URL. */
 export async function uploadCmsCoverImage(
   sb: SupabaseClient,
-  folder: "news" | "highlights",
+  folder: "news" | "highlights" | "services" | "industries" | "client-stories",
   file: File
 ): Promise<string> {
   const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";

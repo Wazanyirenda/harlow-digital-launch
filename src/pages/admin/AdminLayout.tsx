@@ -1,21 +1,29 @@
 import { Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { getSupabase } from "@/lib/supabase";
 import {
+  Article,
+  Briefcase,
+  Buildings,
+  ChatsCircle,
+  Handshake,
   Newspaper,
   Star,
-  Briefcase,
-  Handshake,
+  Wrench,
   SquaresFour,
   ArrowSquareOut,
   SignOut,
 } from "@phosphor-icons/react";
 
 const navItems = [
-  { to: "/admin",            label: "Dashboard",  Icon: SquaresFour, exact: true },
-  { to: "/admin/news",       label: "News",       Icon: Newspaper },
-  { to: "/admin/highlights", label: "Highlights", Icon: Star },
-  { to: "/admin/careers",    label: "Careers",    Icon: Briefcase },
-  { to: "/admin/partners",   label: "Partners",   Icon: Handshake },
+  { to: "/admin",               label: "Dashboard",     Icon: SquaresFour, exact: true },
+  { to: "/admin/news",          label: "News",          Icon: Newspaper },
+  { to: "/admin/highlights",    label: "Highlights",    Icon: Star },
+  { to: "/admin/insights",      label: "Insights",      Icon: Article },
+  { to: "/admin/client-stories", label: "Recent client stories", Icon: ChatsCircle },
+  { to: "/admin/services",      label: "Services",      Icon: Wrench },
+  { to: "/admin/industries",    label: "Industries",    Icon: Buildings },
+  { to: "/admin/careers",       label: "Careers",       Icon: Briefcase },
+  { to: "/admin/partners",      label: "Partners",      Icon: Handshake },
 ];
 
 const AdminLayout = () => {
@@ -101,7 +109,7 @@ const AdminLayout = () => {
         <Link to="/" className="flex items-center">
           <img src="/logo-transparent.png" alt="Harlow Digital" className="h-7 w-auto" />
         </Link>
-        <nav className="flex items-center gap-1">
+        <nav className="flex items-center gap-0.5 overflow-x-auto max-w-[min(100%,calc(100vw-5.5rem))] [-webkit-overflow-scrolling:touch] pr-1">
           {navItems.map(({ to, label, Icon, exact }) => {
             const active = isActive(to, exact);
             return (
@@ -109,7 +117,7 @@ const AdminLayout = () => {
                 key={to}
                 to={to}
                 aria-label={label}
-                className={`p-2 rounded-md transition-colors ${
+                className={`p-2 rounded-md shrink-0 transition-colors ${
                   active ? "text-cyan" : "text-slate hover:text-foreground"
                 }`}
               >

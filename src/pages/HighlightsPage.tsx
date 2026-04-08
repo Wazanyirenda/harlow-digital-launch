@@ -5,12 +5,6 @@ import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { isSupabaseConfigured, listHighlightPosts } from "@/lib/cms-api";
 
-const FALLBACK_THUMBNAILS = [
-  "https://images.pexels.com/photos/28136812/pexels-photo-28136812.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  "https://images.pexels.com/photos/14990059/pexels-photo-14990059.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-  "https://images.pexels.com/photos/3612931/pexels-photo-3612931.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-];
-
 const HighlightsPage = () => {
   useScrollReveal();
   const cmsConfigured = isSupabaseConfigured();
@@ -52,23 +46,25 @@ const HighlightsPage = () => {
           <p className="text-slate text-[14px] mb-6">No highlights published yet.</p>
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {items.map((item, i) => {
-            const thumb =
-              item.cover_image_url ??
-              FALLBACK_THUMBNAILS[i % FALLBACK_THUMBNAILS.length];
-            return (
+          {items.map((item, i) => (
               <Link
                 key={item.id}
                 to={`/highlights/${item.slug}`}
                 className={`reveal d${(i % 3) + 1} group block border border-border hover:border-cyan/30 transition-colors bg-navy-2/30 overflow-hidden`}
               >
-                <div className="aspect-[16/9] overflow-hidden">
-                  <img
-                    src={thumb}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
+                <div className="aspect-[16/9] overflow-hidden bg-navy-2">
+                  {item.cover_image_url ? (
+                    <img
+                      src={item.cover_image_url}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="w-full h-full min-h-[140px] bg-gradient-to-br from-navy-2 via-navy-3 to-blue/25 flex items-center justify-center px-4">
+                      <span className="text-center text-[13px] font-medium text-slate/50 line-clamp-2">{item.title}</span>
+                    </div>
+                  )}
                 </div>
                 <div className="p-6">
                   <span className="text-cyan text-[11px] font-semibold tracking-wider uppercase">
@@ -81,8 +77,7 @@ const HighlightsPage = () => {
                   <span className="inline-block mt-4 text-cyan text-[13px] font-semibold">Read more →</span>
                 </div>
               </Link>
-            );
-          })}
+          ))}
         </div>
       </section>
 

@@ -8,12 +8,15 @@ import { toast } from "sonner";
 type Props = {
   value: string;
   onChange: (url: string) => void;
-  folder: "news" | "highlights";
+  folder: "news" | "highlights" | "services" | "industries" | "client-stories";
   disabled?: boolean;
+  /** Defaults to "Cover image" */
+  label?: string;
+  hint?: string;
 };
 
 /** Cover image: paste any https image URL, or upload to Supabase Storage. */
-export function CoverImageField({ value, onChange, folder, disabled }: Props) {
+export function CoverImageField({ value, onChange, folder, disabled, label, hint }: Props) {
   const sb = getSupabase();
   const [uploading, setUploading] = useState(false);
 
@@ -36,8 +39,11 @@ export function CoverImageField({ value, onChange, folder, disabled }: Props) {
 
   return (
     <FieldGroup
-      label="Cover image"
-      hint="Paste an image URL (https), or upload PNG / JPG / WebP / SVG. Used in listings and at the top of the article."
+      label={label ?? "Cover image"}
+      hint={
+        hint ??
+        "Paste an image URL (https), or upload PNG / JPG / WebP / SVG. Used in listings and at the top of the article."
+      }
       htmlFor="cover-image-url"
     >
       <div className="flex flex-wrap items-center gap-3 mb-3">

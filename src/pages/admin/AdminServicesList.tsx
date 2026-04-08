@@ -1,0 +1,91 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { listServicesAdmin } from "@/lib/cms-api";
+import { StatusBadge } from "./AdminUI";
+
+const AdminServicesList = () => {
+  const { data = [], isLoading } = useQuery({
+    queryKey: ["admin", "services"],
+    queryFn: listServicesAdmin,
+  });
+
+  return (
+    <div className="max-w-4xl">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="font-head text-[26px] font-bold text-foreground">Services</h1>
+          <p className="text-slate text-[13px] mt-0.5">{data.length} service{data.length !== 1 ? "s" : ""}</p>
+        </div>
+        <Link
+          to="/admin/services/new"
+          className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground bg-blue hover:bg-blue-2 px-4 py-2 rounded-md transition-colors"
+        >
+          <Plus size={14} weight="bold" />
+          New service
+        </Link>
+      </div>
+
+      {isLoading ? (
+        <div className="border border-border rounded-lg divide-y divide-border">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="px-5 py-4 animate-pulse">
+              <div className="h-3 w-48 bg-white/10 rounded mb-2" />
+              <div className="h-4 w-80 bg-white/10 rounded" />
+            </div>
+          ))}
+        </div>
+      ) : data.length === 0 ? (
+        <div className="border border-border border-dashed rounded-lg px-6 py-12 text-center">
+          <p className="text-slate text-[14px] mb-3">No services yet.</p>
+          <Link to="/admin/services/new" className="text-cyan text-[13px] font-semibold hover:underline">
+            Create your first service →
+          </Link>
+        </div>
+      ) : (
+        <div className="border border-border rounded-lg overflow-hidden">
+          <div className="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Service</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Order</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Status</span>
+          </div>
+          <ul className="divide-y divide-border">
+            {data.map((item) => (
+              <li key={item.id}>
+                <Link
+                  to={`/admin/services/${item.id}`}
+                  className="grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 hover:bg-white/[0.025] transition-colors group"
+                >
+                  <div className="min-w-0 flex items-center gap-4">
+                    <div className="w-20 h-12 shrink-0 overflow-hidden rounded border border-border bg-white/[0.03]">
+                      {item.cover_image_url ? (
+                        <img src={item.cover_image_url} alt="" className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[10px] text-slate/40">
+                          No image
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground text-[14px] truncate group-hover:text-cyan transition-colors">
+                        {item.name}
+                      </p>
+                      <p className="text-[11px] text-slate/50 font-mono mt-0.5 truncate">{item.slug}</p>
+                    </div>
+                  </div>
+                  <span className="text-[12px] text-slate shrink-0">#{item.sort_order}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <StatusBadge published={item.published} />
+                    <PencilSimple size={14} className="text-slate/40 group-hover:text-slate transition-colors" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AdminServicesList;

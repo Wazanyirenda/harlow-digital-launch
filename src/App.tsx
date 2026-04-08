@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Index from "./pages/Index.tsx";
 import Insights from "./pages/Insights.tsx";
+import InsightDetail from "./pages/InsightDetail.tsx";
 import Industries from "./pages/Industries.tsx";
 import IndustryDetail from "./pages/IndustryDetail.tsx";
 import Services from "./pages/Services.tsx";
@@ -32,6 +33,14 @@ import AdminCareersList from "./pages/admin/AdminCareersList.tsx";
 import AdminCareerEditor from "./pages/admin/AdminCareerEditor.tsx";
 import AdminPartnersList from "./pages/admin/AdminPartnersList.tsx";
 import AdminPartnerEditor from "./pages/admin/AdminPartnerEditor.tsx";
+import AdminServicesList from "./pages/admin/AdminServicesList.tsx";
+import AdminServiceEditor from "./pages/admin/AdminServiceEditor.tsx";
+import AdminIndustriesList from "./pages/admin/AdminIndustriesList.tsx";
+import AdminIndustryEditor from "./pages/admin/AdminIndustryEditor.tsx";
+import AdminInsightsList from "./pages/admin/AdminInsightsList.tsx";
+import AdminInsightEditor from "./pages/admin/AdminInsightEditor.tsx";
+import AdminClientStoriesList from "./pages/admin/AdminClientStoriesList.tsx";
+import AdminClientStoryEditor from "./pages/admin/AdminClientStoryEditor.tsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
 import CookiePolicy from "./pages/CookiePolicy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
@@ -65,6 +74,7 @@ const AnimatedRoutes = () => {
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/insights" element={<Insights />} />
+        <Route path="/insights/:slug" element={<InsightDetail />} />
         <Route path="/industries" element={<Industries />} />
         <Route path="/industries/:slug" element={<IndustryDetail />} />
         <Route path="/services" element={<Services />} />
@@ -100,6 +110,14 @@ const AnimatedRoutes = () => {
           <Route path="careers/:id" element={<AdminCareerEditor />} />
           <Route path="partners" element={<AdminPartnersList />} />
           <Route path="partners/:id" element={<AdminPartnerEditor />} />
+          <Route path="services" element={<AdminServicesList />} />
+          <Route path="services/:id" element={<AdminServiceEditor />} />
+          <Route path="industries" element={<AdminIndustriesList />} />
+          <Route path="industries/:id" element={<AdminIndustryEditor />} />
+          <Route path="insights" element={<AdminInsightsList />} />
+          <Route path="insights/:id" element={<AdminInsightEditor />} />
+          <Route path="client-stories" element={<AdminClientStoriesList />} />
+          <Route path="client-stories/:id" element={<AdminClientStoryEditor />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

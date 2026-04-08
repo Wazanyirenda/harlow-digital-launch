@@ -60,11 +60,26 @@ const AdminNewsList = () => {
                   to={`/admin/news/${post.id}`}
                   className="grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 hover:bg-white/[0.025] transition-colors group"
                 >
-                  <div className="min-w-0">
-                    <p className="font-medium text-foreground text-[14px] truncate group-hover:text-cyan transition-colors">
-                      {post.title}
-                    </p>
-                    <p className="text-[11px] text-slate/50 font-mono mt-0.5 truncate">{post.slug}</p>
+                  <div className="min-w-0 flex items-center gap-4">
+                    <div className="w-20 h-12 shrink-0 overflow-hidden rounded border border-border bg-white/[0.03]">
+                      {post.cover_image_url ? (
+                        <img
+                          src={post.cover_image_url}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[10px] text-slate/40">
+                          No image
+                        </div>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-medium text-foreground text-[14px] truncate group-hover:text-cyan transition-colors">
+                        {post.title}
+                      </p>
+                      <p className="text-[11px] text-slate/50 font-mono mt-0.5 truncate">{post.slug}</p>
+                    </div>
                   </div>
                   <span className="text-[12px] text-slate shrink-0">
                     {post.published_at

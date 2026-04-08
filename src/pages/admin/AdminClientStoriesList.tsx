@@ -1,0 +1,80 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { PencilSimple, Plus } from "@phosphor-icons/react";
+import { listClientStoriesAdmin } from "@/lib/cms-api";
+import { StatusBadge } from "./AdminUI";
+
+const AdminClientStoriesList = () => {
+  const { data = [], isLoading } = useQuery({
+    queryKey: ["admin", "client-stories"],
+    queryFn: listClientStoriesAdmin,
+  });
+
+  return (
+    <div className="max-w-4xl">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="font-head text-[26px] font-bold text-foreground">Recent client stories</h1>
+          <p className="text-slate text-[13px] mt-0.5">Homepage slider — same section visitors see under this heading</p>
+        </div>
+        <Link
+          to="/admin/client-stories/new"
+          className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground bg-blue hover:bg-blue-2 px-4 py-2 rounded-md transition-colors"
+        >
+          <Plus size={14} weight="bold" />
+          New story
+        </Link>
+      </div>
+
+      {isLoading ? (
+        <div className="border border-border rounded-lg divide-y divide-border">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="px-5 py-4 animate-pulse">
+              <div className="h-3 w-48 bg-white/10 rounded mb-2" />
+              <div className="h-4 w-80 bg-white/10 rounded" />
+            </div>
+          ))}
+        </div>
+      ) : data.length === 0 ? (
+        <div className="border border-border border-dashed rounded-lg px-6 py-12 text-center">
+          <p className="text-slate text-[14px] mb-3">No client stories yet.</p>
+          <Link to="/admin/client-stories/new" className="text-cyan text-[13px] font-semibold hover:underline">
+            Add your first slide →
+          </Link>
+        </div>
+      ) : (
+        <div className="border border-border rounded-lg overflow-hidden">
+          <div className="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Title</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Order</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Status</span>
+          </div>
+          <ul className="divide-y divide-border">
+            {data.map((s) => (
+              <li key={s.id}>
+                <Link
+                  to={`/admin/client-stories/${s.id}`}
+                  className="grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 hover:bg-white/[0.025] transition-colors group"
+                >
+                  <div className="min-w-0">
+                    <p className="text-[11px] text-cyan uppercase tracking-wider mb-0.5">{s.tag}</p>
+                    <p className="font-medium text-foreground text-[14px] truncate group-hover:text-cyan transition-colors">
+                      {s.title}
+                    </p>
+                  </div>
+                  <span className="text-[12px] text-slate shrink-0">#{s.sort_order}</span>
+                  <div className="flex items-center gap-3 shrink-0">
+                    <StatusBadge published={s.published} />
+                    <PencilSimple size={14} className="text-slate/40 group-hover:text-slate transition-colors" />
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AdminClientStoriesList;

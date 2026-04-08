@@ -1,13 +1,33 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Newspaper, Star, Briefcase, Handshake, ArrowRight } from "@phosphor-icons/react";
-import { listNewsPostsAdmin, listHighlightPostsAdmin, listCareersAdmin, listPartnersAdmin } from "@/lib/cms-api";
+import {
+  Newspaper,
+  Star,
+  Briefcase,
+  Handshake,
+  ArrowRight,
+  Wrench,
+  Buildings,
+  Article,
+  ChatsCircle,
+} from "@phosphor-icons/react";
+import {
+  listNewsPostsAdmin,
+  listHighlightPostsAdmin,
+  listInsightPostsAdmin,
+  listClientStoriesAdmin,
+  listCareersAdmin,
+  listPartnersAdmin,
+  listServicesAdmin,
+  listIndustriesAdmin,
+} from "@/lib/cms-api";
 
 const sections = [
   {
     to: "/admin/news",
     newTo: "/admin/news/new",
     label: "News",
+    singular: "news article",
     Icon: Newspaper,
     desc: "Announcements, press releases, and updates",
     color: "text-blue",
@@ -17,15 +37,57 @@ const sections = [
     to: "/admin/highlights",
     newTo: "/admin/highlights/new",
     label: "Highlights",
+    singular: "highlight",
     Icon: Star,
     desc: "Long-form stories and editorial content",
     color: "text-cyan",
     bg: "bg-cyan/10",
   },
   {
+    to: "/admin/insights",
+    newTo: "/admin/insights/new",
+    label: "Insights",
+    singular: "insight",
+    Icon: Article,
+    desc: "Thought leadership and research articles",
+    color: "text-sky-300",
+    bg: "bg-sky-400/10",
+  },
+  {
+    to: "/admin/client-stories",
+    newTo: "/admin/client-stories/new",
+    label: "Recent client stories",
+    singular: "client story",
+    Icon: ChatsCircle,
+    desc: "Slides on the homepage hero strip (tag, title, description, optional link)",
+    color: "text-teal-300",
+    bg: "bg-teal-400/10",
+  },
+  {
+    to: "/admin/services",
+    newTo: "/admin/services/new",
+    label: "Services",
+    singular: "service",
+    Icon: Wrench,
+    desc: "Service pages and detail content",
+    color: "text-orange-300",
+    bg: "bg-orange-300/10",
+  },
+  {
+    to: "/admin/industries",
+    newTo: "/admin/industries/new",
+    label: "Industries",
+    singular: "industry",
+    Icon: Buildings,
+    desc: "Industry pages and sector detail content",
+    color: "text-fuchsia-300",
+    bg: "bg-fuchsia-300/10",
+  },
+  {
     to: "/admin/careers",
     newTo: "/admin/careers/new",
     label: "Careers",
+    singular: "career",
     Icon: Briefcase,
     desc: "Open roles and job postings",
     color: "text-violet-400",
@@ -35,6 +97,7 @@ const sections = [
     to: "/admin/partners",
     newTo: "/admin/partners/new",
     label: "Partners",
+    singular: "partner",
     Icon: Handshake,
     desc: "Company logos for homepage carousel",
     color: "text-emerald-400",
@@ -45,14 +108,29 @@ const sections = [
 const AdminDashboard = () => {
   const { data: news = [] } = useQuery({ queryKey: ["admin", "news"], queryFn: listNewsPostsAdmin });
   const { data: highlights = [] } = useQuery({ queryKey: ["admin", "highlights"], queryFn: listHighlightPostsAdmin });
+  const { data: insights = [] } = useQuery({ queryKey: ["admin", "insights"], queryFn: listInsightPostsAdmin });
+  const { data: clientStories = [] } = useQuery({
+    queryKey: ["admin", "client-stories"],
+    queryFn: listClientStoriesAdmin,
+  });
+  const { data: services = [] } = useQuery({ queryKey: ["admin", "services"], queryFn: listServicesAdmin });
+  const { data: industries = [] } = useQuery({ queryKey: ["admin", "industries"], queryFn: listIndustriesAdmin });
   const { data: careers = [] } = useQuery({ queryKey: ["admin", "careers"], queryFn: listCareersAdmin });
   const { data: partners = [] } = useQuery({ queryKey: ["admin", "partners"], queryFn: listPartnersAdmin });
 
-  const counts = [news.length, highlights.length, careers.length, partners.length];
+  const counts = [
+    news.length,
+    highlights.length,
+    insights.length,
+    clientStories.length,
+    services.length,
+    industries.length,
+    careers.length,
+    partners.length,
+  ];
 
   return (
     <div className="max-w-4xl">
-      {/* Header */}
       <div className="mb-10">
         <h1 className="font-head text-[28px] font-bold text-foreground mb-1">Dashboard</h1>
         <p className="text-slate text-[14px]">
@@ -60,8 +138,7 @@ const AdminDashboard = () => {
         </p>
       </div>
 
-      {/* Section cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
         {sections.map((s, i) => (
           <Link
             key={s.to}
@@ -85,7 +162,6 @@ const AdminDashboard = () => {
         ))}
       </div>
 
-      {/* Quick actions */}
       <div>
         <h2 className="font-head text-[13px] font-semibold uppercase tracking-widest text-slate/50 mb-4">
           Quick create
@@ -98,7 +174,7 @@ const AdminDashboard = () => {
               className="inline-flex items-center gap-2 text-[13px] font-medium text-slate border border-border rounded-md px-4 py-2 hover:text-foreground hover:border-white/25 hover:bg-white/5 transition-all"
             >
               <s.Icon size={14} weight="regular" />
-              New {s.label.toLowerCase().replace(/s$/, "")}
+              New {s.singular}
             </Link>
           ))}
         </div>
