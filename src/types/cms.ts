@@ -38,3 +38,14 @@ export type CareerPosition = {
   created_at?: string;
   updated_at?: string;
 };
+
+export type PartnerCompany = {
+  id: string;
+  name: string;
+  logo_url: string | null;
+  website_url: string | null;
+  sort_order: number;
+  published: boolean;
+  created_at?: string;
+  updated_at?: string;
+};

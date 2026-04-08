@@ -4,6 +4,7 @@ import {
   Newspaper,
   Star,
   Briefcase,
+  Handshake,
   SquaresFour,
   ArrowSquareOut,
   SignOut,
@@ -14,6 +15,7 @@ const navItems = [
   { to: "/admin/news",       label: "News",       Icon: Newspaper },
   { to: "/admin/highlights", label: "Highlights", Icon: Star },
   { to: "/admin/careers",    label: "Careers",    Icon: Briefcase },
+  { to: "/admin/partners",   label: "Partners",   Icon: Handshake },
 ];
 
 const AdminLayout = () => {

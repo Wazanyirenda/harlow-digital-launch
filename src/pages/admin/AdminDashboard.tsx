@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Newspaper, Star, Briefcase, ArrowRight } from "@phosphor-icons/react";
-import { listNewsPostsAdmin, listHighlightPostsAdmin, listCareersAdmin } from "@/lib/cms-api";
+import { Newspaper, Star, Briefcase, Handshake, ArrowRight } from "@phosphor-icons/react";
+import { listNewsPostsAdmin, listHighlightPostsAdmin, listCareersAdmin, listPartnersAdmin } from "@/lib/cms-api";
 
 const sections = [
   {
@@ -31,14 +31,24 @@ const sections = [
     color: "text-violet-400",
     bg: "bg-violet-400/10",
   },
+  {
+    to: "/admin/partners",
+    newTo: "/admin/partners/new",
+    label: "Partners",
+    Icon: Handshake,
+    desc: "Company logos for homepage carousel",
+    color: "text-emerald-400",
+    bg: "bg-emerald-400/10",
+  },
 ];
 
 const AdminDashboard = () => {
   const { data: news = [] } = useQuery({ queryKey: ["admin", "news"], queryFn: listNewsPostsAdmin });
   const { data: highlights = [] } = useQuery({ queryKey: ["admin", "highlights"], queryFn: listHighlightPostsAdmin });
   const { data: careers = [] } = useQuery({ queryKey: ["admin", "careers"], queryFn: listCareersAdmin });
+  const { data: partners = [] } = useQuery({ queryKey: ["admin", "partners"], queryFn: listPartnersAdmin });
 
-  const counts = [news.length, highlights.length, careers.length];
+  const counts = [news.length, highlights.length, careers.length, partners.length];
 
   return (
     <div className="max-w-4xl">
@@ -51,7 +61,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* Section cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
         {sections.map((s, i) => (
           <Link
             key={s.to}

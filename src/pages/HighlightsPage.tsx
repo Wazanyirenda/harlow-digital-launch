@@ -4,11 +4,12 @@ import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { listHighlightPosts } from "@/lib/cms-api";
+import { isSupabaseConfigured, listHighlightPosts } from "@/lib/cms-api";
 
 const HighlightsPage = () => {
   useScrollReveal();
-  const { data: items = [], isLoading } = useQuery({
+  const cmsConfigured = isSupabaseConfigured();
+  const { data: items = [], isLoading, isError } = useQuery({
     queryKey: ["highlights"],
     queryFn: listHighlightPosts,
   });
@@ -32,6 +33,20 @@ const HighlightsPage = () => {
 
       <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-24">
         {isLoading && <p className="text-slate">Loading…</p>}
+        {!isLoading && !cmsConfigured && (
+          <div className="reveal bg-navy-2/40 border border-border rounded p-6 mb-6">
+            <p className="text-foreground font-medium mb-1">CMS not connected</p>
+            <p className="text-slate text-[14px]">
+              Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to load highlights on this page.
+            </p>
+          </div>
+        )}
+        {!isLoading && cmsConfigured && isError && (
+          <p className="text-rose-300 text-[14px] mb-6">Unable to load highlights from Supabase right now.</p>
+        )}
+        {!isLoading && cmsConfigured && !isError && items.length === 0 && (
+          <p className="text-slate text-[14px] mb-6">No highlights published yet.</p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {items.map((item, i) => (
             <Link

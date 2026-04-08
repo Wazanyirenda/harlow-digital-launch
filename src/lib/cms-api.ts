@@ -4,7 +4,7 @@ import {
   FALLBACK_HIGHLIGHTS,
   FALLBACK_NEWS,
 } from "@/data/fallback-content";
-import type { CareerPosition, HighlightPost, NewsPost } from "@/types/cms";
+import type { CareerPosition, HighlightPost, NewsPost, PartnerCompany } from "@/types/cms";
 
 function mapNews(row: Record<string, unknown>): NewsPost {
   return {
@@ -47,6 +47,19 @@ function mapCareer(row: Record<string, unknown>): CareerPosition {
     location: row.location != null ? String(row.location) : null,
     employment_type: row.employment_type != null ? String(row.employment_type) : null,
     body: String(row.body ?? ""),
+    published: Boolean(row.published),
+    created_at: row.created_at != null ? String(row.created_at) : undefined,
+    updated_at: row.updated_at != null ? String(row.updated_at) : undefined,
+  };
+}
+
+function mapPartner(row: Record<string, unknown>): PartnerCompany {
+  return {
+    id: String(row.id),
+    name: String(row.name ?? ""),
+    logo_url: row.logo_url != null ? String(row.logo_url) : null,
+    website_url: row.website_url != null ? String(row.website_url) : null,
+    sort_order: Number(row.sort_order ?? 0),
     published: Boolean(row.published),
     created_at: row.created_at != null ? String(row.created_at) : undefined,
     updated_at: row.updated_at != null ? String(row.updated_at) : undefined,
@@ -196,6 +209,43 @@ export async function listCareersAdmin(): Promise<CareerPosition[]> {
   const { data, error } = await sb.from("career_positions").select("*").order("created_at", { ascending: false });
   if (error || !data) return [...FALLBACK_CAREERS];
   return data.map((r) => mapCareer(r as Record<string, unknown>));
+}
+
+export async function listPartners(): Promise<PartnerCompany[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("partner_companies")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (error || !data) return [];
+  return data.map((r) => mapPartner(r as Record<string, unknown>));
+}
+
+export async function listPartnersAdmin(): Promise<PartnerCompany[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("partner_companies")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (error || !data) return [];
+  return data.map((r) => mapPartner(r as Record<string, unknown>));
+}
+
+export async function getPartnerById(id: string): Promise<PartnerCompany | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+  const { data, error } = await sb
+    .from("partner_companies")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  if (error || !data) return null;
+  return mapPartner(data as Record<string, unknown>);
 }
 
 export { isSupabaseConfigured } from "@/lib/supabase";

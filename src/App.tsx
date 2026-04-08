@@ -30,6 +30,8 @@ import AdminHighlightsList from "./pages/admin/AdminHighlightsList.tsx";
 import AdminHighlightEditor from "./pages/admin/AdminHighlightEditor.tsx";
 import AdminCareersList from "./pages/admin/AdminCareersList.tsx";
 import AdminCareerEditor from "./pages/admin/AdminCareerEditor.tsx";
+import AdminPartnersList from "./pages/admin/AdminPartnersList.tsx";
+import AdminPartnerEditor from "./pages/admin/AdminPartnerEditor.tsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
 import CookiePolicy from "./pages/CookiePolicy.tsx";
 import Accessibility from "./pages/Accessibility.tsx";
@@ -96,6 +98,8 @@ const AnimatedRoutes = () => {
           <Route path="highlights/:id" element={<AdminHighlightEditor />} />
           <Route path="careers" element={<AdminCareersList />} />
           <Route path="careers/:id" element={<AdminCareerEditor />} />
+          <Route path="partners" element={<AdminPartnersList />} />
+          <Route path="partners/:id" element={<AdminPartnerEditor />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
