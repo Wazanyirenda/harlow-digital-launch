@@ -2,7 +2,7 @@ import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { EnvelopeSimple, MapPin, Phone } from "@phosphor-icons/react";
 
 const Contact = () => {
   useScrollReveal();
@@ -14,8 +14,8 @@ const Contact = () => {
 
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
         <div className="grid md:grid-cols-2 gap-16">
-          {/* Left */}
-          <div className="reveal">
+          {/* Left — slides in from left */}
+          <div className="reveal reveal-left">
             <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Contact us</p>
             <h1 className="font-head text-[40px] md:text-[48px] font-extrabold leading-[1.1] text-foreground mb-6">
               Let's build something extraordinary
@@ -26,21 +26,21 @@ const Contact = () => {
 
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <Mail size={20} className="text-cyan mt-1 shrink-0" />
+                <EnvelopeSimple size={20} weight="duotone" className="text-cyan mt-1 shrink-0" />
                 <div>
                   <div className="text-foreground font-medium text-[15px]">Email</div>
                   <a href="mailto:hello@harlowdigital.com" className="text-slate text-[14px] hover:text-cyan transition-colors">hello@harlowdigital.com</a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <MapPin size={20} className="text-cyan mt-1 shrink-0" />
+                <MapPin size={20} weight="duotone" className="text-cyan mt-1 shrink-0" />
                 <div>
                   <div className="text-foreground font-medium text-[15px]">Office</div>
                   <p className="text-slate text-[14px]">Lusaka, Zambia</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
-                <Phone size={20} className="text-cyan mt-1 shrink-0" />
+                <Phone size={20} weight="duotone" className="text-cyan mt-1 shrink-0" />
                 <div>
                   <div className="text-foreground font-medium text-[15px]">Phone</div>
                   <p className="text-slate text-[14px]">+260 97X XXX XXX</p>
@@ -49,8 +49,8 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right — Contact form */}
-          <div className="reveal d2">
+          {/* Right — slides in from right */}
+          <div className="reveal reveal-right">
             <form className="space-y-6 bg-navy-2 border border-border rounded p-8" onSubmit={(e) => e.preventDefault()}>
               <div>
                 <label className="block text-[13px] text-slate mb-2">Full name</label>

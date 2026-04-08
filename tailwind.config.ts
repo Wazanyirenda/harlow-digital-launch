@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        head: ["Syne", "sans-serif"],
-        body: ["DM Sans", "sans-serif"],
+        head: ["Plus Jakarta Sans", "sans-serif"],
+        body: ["Inter", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

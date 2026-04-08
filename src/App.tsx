@@ -1,39 +1,121 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+import { HelmetProvider } from "react-helmet-async";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import ProtectedRoute from "@/components/ProtectedRoute";
 import Index from "./pages/Index.tsx";
 import Insights from "./pages/Insights.tsx";
 import Industries from "./pages/Industries.tsx";
+import IndustryDetail from "./pages/IndustryDetail.tsx";
 import Services from "./pages/Services.tsx";
+import ServiceDetail from "./pages/ServiceDetail.tsx";
 import About from "./pages/About.tsx";
 import News from "./pages/News.tsx";
+import NewsDetail from "./pages/NewsDetail.tsx";
 import Contact from "./pages/Contact.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import HighlightsPage from "./pages/HighlightsPage.tsx";
+import HighlightDetail from "./pages/HighlightDetail.tsx";
+import Careers from "./pages/Careers.tsx";
+import CareerDetail from "./pages/CareerDetail.tsx";
+import AdminLogin from "./pages/admin/AdminLogin.tsx";
+import AdminLayout from "./pages/admin/AdminLayout.tsx";
+import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
+import AdminNewsList from "./pages/admin/AdminNewsList.tsx";
+import AdminNewsEditor from "./pages/admin/AdminNewsEditor.tsx";
+import AdminHighlightsList from "./pages/admin/AdminHighlightsList.tsx";
+import AdminHighlightEditor from "./pages/admin/AdminHighlightEditor.tsx";
+import AdminCareersList from "./pages/admin/AdminCareersList.tsx";
+import AdminCareerEditor from "./pages/admin/AdminCareerEditor.tsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
+import CookiePolicy from "./pages/CookiePolicy.tsx";
+import Accessibility from "./pages/Accessibility.tsx";
+import Partners from "./pages/Partners.tsx";
 
 const queryClient = new QueryClient();
 
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    const els = Array.from(document.querySelectorAll(".reveal"));
+    els.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  return (
+    <div key={location.pathname} className="page-transition">
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/insights" element={<Insights />} />
+        <Route path="/industries" element={<Industries />} />
+        <Route path="/industries/:slug" element={<IndustryDetail />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug" element={<ServiceDetail />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/news/:slug" element={<NewsDetail />} />
+        <Route path="/highlights" element={<HighlightsPage />} />
+        <Route path="/highlights/:slug" element={<HighlightDetail />} />
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/careers/:slug" element={<CareerDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/cookie-policy" element={<CookiePolicy />} />
+        <Route path="/accessibility" element={<Accessibility />} />
+        <Route path="/partners" element={<Partners />} />
+
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="news" element={<AdminNewsList />} />
+          <Route path="news/:id" element={<AdminNewsEditor />} />
+          <Route path="highlights" element={<AdminHighlightsList />} />
+          <Route path="highlights/:id" element={<AdminHighlightEditor />} />
+          <Route path="careers" element={<AdminCareersList />} />
+          <Route path="careers/:id" element={<AdminCareerEditor />} />
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+};
+
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/insights" element={<Insights />} />
-          <Route path="/industries" element={<Industries />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/news" element={<News />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <AnimatedRoutes />
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </HelmetProvider>
 );
 
 export default App;

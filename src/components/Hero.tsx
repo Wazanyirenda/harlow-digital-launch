@@ -1,81 +1,106 @@
-import { ArrowRight, Pause } from "lucide-react";
+import { useState, useRef } from "react";
+import { Play, Pause } from "@phosphor-icons/react";
 
-const Hero = () => (
-  <section className="relative h-[92vh] min-h-[600px] overflow-hidden">
-    {/* Background layers */}
-    <div
-      className="absolute inset-0"
-      style={{
-        background: `
-          radial-gradient(ellipse 70% 70% at 60% 30%, rgba(10,22,60,0.85) 0%, transparent 70%),
-          radial-gradient(ellipse 50% 50% at 20% 80%, rgba(27,79,216,0.2) 0%, transparent 60%),
-          linear-gradient(180deg, #020710 0%, #060d1a 40%, #0a1628 100%)
-        `,
-      }}
-    />
-    <div
-      className="absolute inset-0"
-      style={{
-        backgroundImage: `
-          radial-gradient(circle 1px at 15% 20%, rgba(255,255,255,0.6) 0%, transparent 1px),
-          radial-gradient(circle 1px at 72% 15%, rgba(255,255,255,0.5) 0%, transparent 1px),
-          radial-gradient(circle 1.5px at 45% 35%, rgba(255,255,255,0.4) 0%, transparent 1.5px),
-          radial-gradient(circle 1px at 88% 40%, rgba(255,255,255,0.3) 0%, transparent 1px),
-          radial-gradient(circle 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 1px),
-          radial-gradient(circle 1px at 60% 70%, rgba(255,255,255,0.3) 0%, transparent 1px),
-          radial-gradient(circle 1px at 80% 75%, rgba(255,255,255,0.5) 0%, transparent 1px),
-          radial-gradient(circle 1.5px at 10% 80%, rgba(255,255,255,0.3) 0%, transparent 1.5px),
-          radial-gradient(circle 1px at 50% 10%, rgba(255,255,255,0.6) 0%, transparent 1px),
-          radial-gradient(circle 1px at 93% 60%, rgba(255,255,255,0.4) 0%, transparent 1px),
-          radial-gradient(ellipse 60% 80% at 65% 40%, rgba(15,32,64,0.7) 0%, transparent 70%)
-        `,
-      }}
-    />
-    <div
-      className="absolute inset-0"
-      style={{
-        background: `
-          radial-gradient(ellipse 40% 40% at 65% 35%, rgba(27,79,216,0.25) 0%, transparent 60%),
-          radial-gradient(ellipse 20% 20% at 75% 25%, rgba(80,40,120,0.3) 0%, transparent 50%)
-        `,
-      }}
-    />
+interface HeroProps {
+  /** Drop your own video in /public and pass "/your-video.mp4" */
+  videoSrc?: string;
+}
 
-    {/* Hero card */}
-    <div className="absolute bottom-[10%] left-6 md:left-[60px] max-w-[560px]">
+const STOCK_VIDEO =
+  "https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_25fps.mp4";
+
+const Hero = ({ videoSrc = STOCK_VIDEO }: HeroProps) => {
+  const [paused, setPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (paused) {
+      videoRef.current.play();
+    } else {
+      videoRef.current.pause();
+    }
+    setPaused((p) => !p);
+  };
+
+  return (
+    <section
+      className="relative overflow-hidden"
+      style={{ height: "min(100dvh, 920px)", minHeight: "540px" }}
+    >
+      {/* ── Video background ── */}
+      <video
+        ref={videoRef}
+        src={videoSrc}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 h-full w-full object-cover object-center"
+        aria-hidden="true"
+      />
+
+      {/* ── Overlays ── */}
+      <div className="absolute inset-0" style={{ background: "rgba(2,7,16,0.45)" }} />
       <div
-        className="rounded-sm animate-slide-up"
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: "rgba(27,79,216,0.85)",
-          backdropFilter: "blur(12px)",
-          border: "1px solid rgba(255,255,255,0.1)",
-          padding: "48px 52px 52px",
+          background:
+            "linear-gradient(180deg, transparent 40%, rgba(4,10,22,0.55) 75%, rgba(4,10,22,0.82) 100%)",
+        }}
+      />
+
+      {/* ── Hero card — bottom-left, solid blue ── */}
+      <div className="absolute left-4 right-4 bottom-6 sm:left-6 sm:right-auto sm:bottom-8 md:left-[60px] md:bottom-[9%] max-w-[560px] animate-slide-up">
+        <div
+          style={{
+            background: "hsl(var(--blue))",
+            padding: "clamp(20px, 3.2vw, 52px) clamp(18px, 3vw, 52px)",
+          }}
+          className="shadow-[0_20px_48px_rgba(0,0,0,0.28)]"
+        >
+          <h1
+            className="font-head font-extrabold leading-[1.06] tracking-tight text-white mb-4"
+            style={{ fontSize: "clamp(24px, 5vw, 44px)" }}
+          >
+            The digital partner every African business deserves.
+          </h1>
+          <p
+            className="font-light leading-relaxed text-white/80"
+            style={{ fontSize: "clamp(13px, 2.3vw, 16px)" }}
+          >
+            Harlow Digital helps businesses and institutions build, secure, and modernize their digital operations across Zambia and Sub-Saharan Africa.
+          </p>
+        </div>
+      </div>
+
+      {/* ── Pause / Play button — large circle, right side ── */}
+      <button
+        onClick={togglePlay}
+        aria-label={paused ? "Play background video" : "Pause background video"}
+        className="absolute right-4 top-4 sm:right-6 sm:top-6 md:top-auto md:bottom-[10%] md:right-[60px] rounded-full flex items-center justify-center cursor-pointer transition-all z-10"
+        style={{
+          width: "clamp(48px, 6vw, 64px)",
+          height: "clamp(48px, 6vw, 64px)",
+          background: "rgba(255,255,255,0.95)",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.25)",
+        }}
+        onMouseEnter={(e) => {
+          (e.currentTarget as HTMLElement).style.background = "#ffffff";
+          (e.currentTarget as HTMLElement).style.transform = "scale(1.06)";
+        }}
+        onMouseLeave={(e) => {
+          (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.95)";
+          (e.currentTarget as HTMLElement).style.transform = "scale(1)";
         }}
       >
-        <p className="text-[11px] font-medium tracking-[0.14em] uppercase text-foreground/60 mb-[18px]">
-          Technology Consultancy · Zambia & Africa
-        </p>
-        <h1 className="font-head text-[clamp(28px,4vw,48px)] font-extrabold leading-[1.05] tracking-tight text-foreground mb-4">
-          Every day without a website, your competitor wins a client that should be yours.
-        </h1>
-        <p className="text-base font-light text-foreground/75 leading-relaxed mb-7">
-          Harlow Digital helps businesses and institutions build, secure, and modernize their digital operations across Zambia and Sub-Saharan Africa.
-        </p>
-        <a
-          href="#highlights"
-          className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground bg-transparent border border-foreground/40 px-[22px] py-[10px] rounded-sm cursor-pointer hover:border-foreground hover:bg-foreground/[0.08] transition-all group"
-        >
-          Explore our work
-          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-        </a>
-      </div>
-    </div>
-
-    {/* Pause button */}
-    <div className="absolute bottom-[10%] right-6 md:right-[60px] w-[52px] h-[52px] border-[1.5px] border-foreground/40 rounded-full flex items-center justify-center cursor-pointer hover:border-foreground hover:bg-foreground/[0.06] transition-all">
-      <Pause size={14} className="text-foreground" />
-    </div>
-  </section>
-);
+        {paused
+          ? <Play size={20} weight="fill" className="text-[#060d1a] ml-0.5" />
+          : <Pause size={20} weight="fill" className="text-[#060d1a]" />
+        }
+      </button>
+    </section>
+  );
+};
 
 export default Hero;

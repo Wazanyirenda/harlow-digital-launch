@@ -2,16 +2,9 @@ import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { ArrowRight, Globe, Shield, Server, Cloud, Brain, Wrench } from "lucide-react";
-
-const services = [
-  { icon: Globe, name: "Web & App Development", desc: "Custom websites, web applications, and mobile apps built for performance, scale, and security." },
-  { icon: Shield, name: "Cybersecurity", desc: "Penetration testing, vulnerability assessments, security audits, and 24/7 threat monitoring." },
-  { icon: Wrench, name: "Managed IT Services", desc: "Full IT outsourcing — helpdesk, infrastructure management, and proactive system monitoring." },
-  { icon: Cloud, name: "Cloud & Infrastructure", desc: "Cloud migration, architecture design, and managed hosting on AWS, Azure, and Google Cloud." },
-  { icon: Brain, name: "AI & Data Analytics", desc: "Business intelligence dashboards, predictive analytics, and custom AI model development." },
-  { icon: Server, name: "Enterprise Systems", desc: "ERP implementation, CRM integration, and custom enterprise software solutions." },
-];
+import { ArrowRight } from "@phosphor-icons/react";
+import { Link } from "react-router-dom";
+import { services } from "@/data/services-data";
 
 const Services = () => {
   useScrollReveal();
@@ -34,21 +27,24 @@ const Services = () => {
       </section>
 
       <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-24">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.07]">
           {services.map((svc, i) => (
-            <div
+            <Link
               key={i}
-              className={`reveal d${(i % 3) + 1} group cursor-pointer border border-border rounded p-8 hover:-translate-y-1 transition-all duration-300 bg-navy-2`}
+              to={`/services/${svc.slug}`}
+              className={`reveal reveal-up d${(i % 3) + 1} bg-[hsl(var(--navy))] hover:bg-white/5 transition-colors p-10 group block`}
             >
-              <svc.icon size={32} className="text-cyan mb-5" />
-              <h3 className="font-head text-[20px] font-bold text-foreground mb-3 group-hover:text-cyan transition-colors">
-                {svc.name}
-              </h3>
-              <p className="text-slate text-[14px] leading-relaxed mb-4">{svc.desc}</p>
-              <span className="inline-flex items-center gap-2 text-cyan text-[14px] group-hover:gap-3 transition-all">
-                Learn more <ArrowRight size={14} />
+              <div className="flex items-start gap-3 mb-3">
+                <svc.icon size={20} weight="duotone" className="text-cyan shrink-0 mt-0.5" />
+                <h3 className="font-head text-[14px] font-bold uppercase tracking-wider text-foreground group-hover:text-cyan transition-colors">
+                  {svc.name}
+                </h3>
+              </div>
+              <p className="text-slate/70 text-[14px] leading-relaxed pl-8 mb-4">{svc.shortDesc}</p>
+              <span className="pl-8 inline-flex items-center gap-1.5 text-cyan text-[13px] font-semibold group-hover:gap-2.5 transition-all">
+                Learn more <ArrowRight size={13} weight="bold" />
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </section>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import { Search, ChevronRight, ArrowRight, Menu, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Link, useLocation } from "react-router-dom";
+import { MagnifyingGlass, CaretRight, ArrowRight, CaretDown, X } from "@phosphor-icons/react";
 
 interface MegaMenuData {
   label: string;
@@ -15,7 +16,7 @@ const megaMenus: MegaMenuData[] = [
     label: "Insights",
     href: "/insights",
     description:
-      "Explore our latest thought leadership, ideas, and insights on the issues that are shaping the future of business and technology.",
+      "Explore our latest thought leadership, ideas, and insights on the issues shaping the future of business and technology.",
     links: [
       { label: "Hot topics", href: "/insights" },
       { label: "Conversations for tomorrow", href: "/insights" },
@@ -34,11 +35,11 @@ const megaMenus: MegaMenuData[] = [
     description:
       "We serve clients across every major industry — delivering solutions tailored to the unique challenges of each sector.",
     links: [
-      { label: "Financial services", href: "/industries" },
-      { label: "Mining & resources", href: "/industries" },
-      { label: "Healthcare", href: "/industries" },
-      { label: "Education", href: "/industries" },
-      { label: "Government & public sector", href: "/industries" },
+      { label: "Financial services", href: "/industries/financial-services" },
+      { label: "Mining & resources", href: "/industries/mining-resources" },
+      { label: "Healthcare", href: "/industries/healthcare" },
+      { label: "Education", href: "/industries/education" },
+      { label: "Government & public sector", href: "/industries/government-public-sector" },
     ],
     featured: {
       title: "Industry Focus",
@@ -51,11 +52,11 @@ const megaMenus: MegaMenuData[] = [
     description:
       "From strategy to execution — our services cover every stage of the digital lifecycle.",
     links: [
-      { label: "Web & app development", href: "/services" },
-      { label: "Cybersecurity", href: "/services" },
-      { label: "Managed IT services", href: "/services" },
-      { label: "Cloud & infrastructure", href: "/services" },
-      { label: "AI & data analytics", href: "/services" },
+      { label: "Web & app development", href: "/services/web-app-development" },
+      { label: "Cybersecurity", href: "/services/cybersecurity" },
+      { label: "Managed IT services", href: "/services/managed-it-services" },
+      { label: "Cloud & infrastructure", href: "/services/cloud-infrastructure" },
+      { label: "AI & data analytics", href: "/services/ai-data-analytics" },
     ],
     featured: {
       title: "Full-Stack Services",
@@ -70,20 +71,36 @@ const megaMenus: MegaMenuData[] = [
     links: [
       { label: "Our story", href: "/about" },
       { label: "Leadership", href: "/about" },
-      { label: "Careers", href: "/about" },
-      { label: "Partners", href: "/about" },
+      { label: "Careers", href: "/careers" },
+      { label: "Partners", href: "/partners" },
       { label: "Corporate responsibility", href: "/about" },
     ],
+  },
+  {
+    label: "Careers",
+    href: "/careers",
+    description:
+      "Join a team building technology that helps organizations across Zambia and Sub-Saharan Africa compete and grow.",
+    links: [
+      { label: "Open positions", href: "/careers" },
+      { label: "Life at Harlow", href: "/careers" },
+      { label: "Graduate programme", href: "/careers" },
+      { label: "Apply", href: "/contact" },
+    ],
+    featured: {
+      title: "We are hiring",
+      subtitle: "Engineering, security, and client delivery roles in Lusaka",
+    },
   },
   {
     label: "News",
     href: "/news",
     description:
-      "Stay up to date with Harlow Digital — announcements, press, events and more.",
+      "Stay up to date with Harlow Digital — announcements, press releases, events, and more.",
     links: [
       { label: "Latest news", href: "/news" },
       { label: "Press releases", href: "/news" },
-      { label: "Events", href: "/news" },
+      { label: "Highlights", href: "/highlights" },
       { label: "Media resources", href: "/news" },
     ],
   },
@@ -91,22 +108,42 @@ const megaMenus: MegaMenuData[] = [
 
 const Navbar = () => {
   const navRef = useRef<HTMLElement>(null);
+  const location = useLocation();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [navBottom, setNavBottom] = useState(80);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
+  /* Track where the bottom of the navbar sits so portaled overlays align */
   useEffect(() => {
-    const handler = () => {
+    const update = () => {
       if (navRef.current) {
-        navRef.current.style.borderBottomColor =
-          window.scrollY > 80
-            ? "rgba(255,255,255,0.12)"
-            : "rgba(255,255,255,0.08)";
+        const rect = navRef.current.getBoundingClientRect();
+        setNavBottom(rect.bottom);
       }
     };
-    window.addEventListener("scroll", handler);
-    return () => window.removeEventListener("scroll", handler);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
+
+  /* Close on route change */
+  useEffect(() => {
+    setMobileOpen(false);
+    setMobileExpanded(null);
+    setActiveMenu(null);
+  }, [location.pathname]);
+
+  /* Lock body scroll when mobile menu is open */
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
 
   const handleMouseEnter = (label: string) => {
     clearTimeout(timeoutRef.current);
@@ -119,112 +156,57 @@ const Navbar = () => {
 
   const activeData = megaMenus.find((m) => m.label === activeMenu);
 
-  return (
-    <>
-      <nav
-        ref={navRef}
-        className="sticky top-0 z-50 h-[72px] px-6 md:px-[60px] flex items-center justify-between border-b border-border"
-        style={{
-          background: "rgba(6,13,26,0.92)",
-          backdropFilter: "blur(20px)",
-        }}
-      >
-        <Link
-          to="/"
-          className="font-head text-[22px] font-extrabold tracking-tight text-foreground"
-        >
-          Harlow<span className="text-cyan">.</span>
-        </Link>
-
-        {/* Desktop nav links */}
-        <ul className="hidden md:flex gap-10 list-none">
-          {megaMenus.map((menu) => (
-            <li
-              key={menu.label}
-              onMouseEnter={() => handleMouseEnter(menu.label)}
-              onMouseLeave={handleMouseLeave}
-              className="relative"
-            >
-              <Link
-                to={menu.href}
-                className={`text-[15px] transition-colors relative py-6 ${
-                  activeMenu === menu.label
-                    ? "text-foreground"
-                    : "text-slate hover:text-foreground"
-                }`}
-              >
-                {menu.label}
-                <span
-                  className={`absolute bottom-[22px] left-0 right-0 h-[2px] bg-cyan transition-transform duration-300 origin-left ${
-                    activeMenu === menu.label ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex gap-4 items-center">
-          <span className="hidden md:flex items-center gap-1 text-[13px] text-slate cursor-pointer hover:text-foreground transition-colors">
-            Search <Search size={14} />
-          </span>
-          <Link
-            to="/contact"
-            className="text-[13px] font-medium text-foreground bg-blue px-[22px] py-[9px] rounded-sm border-none cursor-pointer hover:bg-blue-2 transition-colors"
-          >
-            Contact us
-          </Link>
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mega menu dropdown */}
-      {activeData && (
+  /* ── Mega menu overlay (desktop) — portaled to body ── */
+  const megaMenuPortal = activeData
+    ? createPortal(
         <div
-          className="hidden md:block fixed top-[72px] left-0 right-0 z-40 border-b border-border"
+          className="hidden lg:block"
           style={{
-            background: "rgba(6,13,26,0.97)",
+            position: "fixed",
+            top: navBottom,
+            left: 0,
+            right: 0,
+            zIndex: 9999,
+            background: "rgba(4,10,22,0.97)",
             backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            borderBottom: "1px solid rgba(255,255,255,0.08)",
           }}
           onMouseEnter={() => handleMouseEnter(activeData.label)}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="max-w-[1400px] mx-auto px-[60px] py-12 flex gap-16">
-            {/* Description column */}
-            <div className="w-[260px] shrink-0">
-              <h3 className="font-head text-[28px] font-bold text-foreground mb-4">
+          <div className="max-w-[1400px] mx-auto px-[60px] py-10 flex gap-16">
+            {/* Description */}
+            <div className="w-[240px] shrink-0">
+              <h3 className="font-head text-[26px] font-bold text-foreground mb-3">
                 {activeData.label}
               </h3>
-              <p className="text-[14px] text-slate leading-relaxed mb-8">
+              <p className="text-[13px] text-slate leading-relaxed mb-7">
                 {activeData.description}
               </p>
               <Link
                 to={activeData.href}
                 onClick={() => setActiveMenu(null)}
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-foreground bg-transparent border border-foreground/20 rounded-full px-6 py-3 hover:border-foreground/50 hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground border border-foreground/20 rounded-full px-5 py-2.5 hover:border-foreground/50 hover:gap-3 transition-all"
               >
-                Learn more <ArrowRight size={16} />
+                Learn more <ArrowRight size={14} />
               </Link>
             </div>
 
-            {/* Links column */}
-            <div className="flex-1 pt-2">
-              <ul className="space-y-1">
+            {/* Links */}
+            <div className="flex-1 pt-1">
+              <ul className="space-y-0.5">
                 {activeData.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.href}
                       onClick={() => setActiveMenu(null)}
-                      className="flex items-center gap-2 text-[16px] text-slate hover:text-foreground transition-colors py-2 group"
+                      className="flex items-center gap-2 text-[15px] text-slate hover:text-foreground transition-colors py-2.5 group"
                     >
                       {link.label}
-                      <ChevronRight
-                        size={14}
+                      <CaretRight
+                        size={12}
+                        weight="bold"
                         className="opacity-0 group-hover:opacity-100 transition-opacity"
                       />
                     </Link>
@@ -235,16 +217,16 @@ const Navbar = () => {
 
             {/* Featured card */}
             {activeData.featured && (
-              <div className="w-[280px] shrink-0">
-                <div className="rounded overflow-hidden">
-                  <div className="h-[160px] bg-gradient-to-br from-blue to-cyan/30 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full border-2 border-foreground/30" />
+              <div className="w-[260px] shrink-0">
+                <div className="rounded overflow-hidden border border-border">
+                  <div className="h-[140px] bg-gradient-to-br from-blue to-cyan/20 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full border-2 border-foreground/30" />
                   </div>
-                  <div className="bg-navy-2 p-5 text-center">
-                    <h4 className="font-head text-[16px] font-bold text-foreground mb-1">
+                  <div className="bg-navy-2 p-4 text-center">
+                    <h4 className="font-head text-[15px] font-bold text-foreground mb-0.5">
                       {activeData.featured.title}
                     </h4>
-                    <p className="text-[13px] text-slate">
+                    <p className="text-[12px] text-slate">
                       {activeData.featured.subtitle}
                     </p>
                   </div>
@@ -252,50 +234,168 @@ const Navbar = () => {
               </div>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+        document.body
+      )
+    : null;
 
-      {/* Mobile menu */}
-      {mobileOpen && (
+  /* ── Mobile overlay — portaled to body so CSS transform in parent can't break fixed positioning ── */
+  const mobileMenuPortal = mobileOpen
+    ? createPortal(
         <div
-          className="md:hidden fixed inset-0 top-[72px] z-40 overflow-y-auto"
-          style={{ background: "rgba(6,13,26,0.98)" }}
+          className="lg:hidden overflow-y-auto"
+          style={{
+            position: "fixed",
+            top: navBottom,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 9999,
+            background: "rgba(4,10,22,0.98)",
+          }}
         >
-          <div className="px-6 py-8 space-y-6">
+          <div className="px-6 py-8 space-y-5">
             {megaMenus.map((menu) => (
-              <div key={menu.label} className="border-b border-border pb-4">
-                <Link
-                  to={menu.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="font-head text-[20px] font-bold text-foreground block mb-2"
-                >
-                  {menu.label}
-                </Link>
-                <ul className="space-y-1 pl-2">
-                  {menu.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        to={link.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="text-[14px] text-slate hover:text-foreground transition-colors block py-1"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              <div key={menu.label} className="pb-2">
+                <div className="flex items-center justify-between gap-3 mb-2">
+                  <Link
+                    to={menu.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="font-head text-[19px] font-bold text-foreground block py-1"
+                  >
+                    {menu.label}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileExpanded((prev) =>
+                        prev === menu.label ? null : menu.label
+                      )
+                    }
+                    className="w-8 h-8 rounded-sm flex items-center justify-center text-slate hover:text-foreground hover:bg-white/5 transition-colors"
+                    aria-label={`Toggle ${menu.label} sub-links`}
+                    aria-expanded={mobileExpanded === menu.label}
+                  >
+                    <CaretDown
+                      size={14}
+                      className={`transition-transform duration-200 ${
+                        mobileExpanded === menu.label ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                </div>
+                {mobileExpanded === menu.label && (
+                  <ul className="space-y-1 pl-1 pt-1">
+                    {menu.links.map((link) => (
+                      <li key={link.label}>
+                        <Link
+                          to={link.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="text-[13px] text-slate hover:text-foreground transition-colors block py-1.5"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
             <Link
               to="/contact"
               onClick={() => setMobileOpen(false)}
-              className="block text-center text-[14px] font-medium text-foreground bg-blue px-6 py-3 rounded-sm"
+              className="block text-center text-[14px] font-semibold text-foreground bg-blue px-6 py-3 rounded-sm hover:bg-blue-2 transition-colors mt-2"
             >
               Contact us
             </Link>
           </div>
+        </div>,
+        document.body
+      )
+    : null;
+
+  return (
+    <>
+      <nav
+        ref={navRef}
+        className="sticky top-0 z-50 flex h-20 items-center justify-between px-6 md:px-[60px]"
+        style={{
+          background: "rgba(6,13,26,0.94)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
+        }}
+      >
+        <Link to="/" className="flex min-w-0 shrink-0 items-center">
+          <img
+            src="/logo-transparent.png"
+            alt="Harlow Digital"
+            className="logo-header"
+            width={400}
+            height={100}
+            decoding="async"
+          />
+        </Link>
+
+        {/* Desktop nav links */}
+        <ul className="hidden lg:flex gap-5 xl:gap-7 list-none">
+          {megaMenus.map((menu) => (
+            <li
+              key={menu.label}
+              onMouseEnter={() => handleMouseEnter(menu.label)}
+              onMouseLeave={handleMouseLeave}
+              className="relative"
+            >
+              <Link
+                to={menu.href}
+                className={`text-[13px] xl:text-[14px] font-medium transition-colors relative py-5 whitespace-nowrap ${
+                  activeMenu === menu.label
+                    ? "text-foreground"
+                    : "text-slate hover:text-foreground"
+                }`}
+              >
+                {menu.label}
+                <span
+                  className={`absolute bottom-[18px] left-0 right-0 h-[2px] bg-cyan transition-transform duration-300 origin-left ${
+                    activeMenu === menu.label ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex gap-3 items-center">
+          <button className="hidden lg:flex items-center gap-1.5 text-[13px] text-slate cursor-pointer hover:text-foreground transition-colors">
+            <MagnifyingGlass size={15} weight="regular" />
+            <span>Search</span>
+          </button>
+          <Link
+            to="/contact"
+            className="hidden sm:inline-flex text-[13px] font-semibold text-foreground bg-blue px-5 py-2 rounded-sm hover:bg-blue-2 transition-colors"
+          >
+            Contact us
+          </Link>
+          <button
+            className="lg:hidden text-foreground p-1.5 w-10 h-10 rounded-sm flex items-center justify-center hover:bg-white/5 transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? (
+              <X size={20} />
+            ) : (
+              <span className="relative block w-5 h-4" aria-hidden="true">
+                <span className="absolute left-0 top-0 h-[2px] w-full bg-current rounded-full" />
+                <span className="absolute left-0 bottom-0 h-[2px] w-[70%] bg-current rounded-full" />
+              </span>
+            )}
+          </button>
         </div>
-      )}
+      </nav>
+
+      {megaMenuPortal}
+      {mobileMenuPortal}
     </>
   );
 };

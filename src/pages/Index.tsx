@@ -1,6 +1,7 @@
 import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import PartnersCarousel from "@/components/PartnersCarousel";
 import Highlights from "@/components/Highlights";
 import LatestNews from "@/components/LatestNews";
 import InsideStories from "@/components/InsideStories";
@@ -16,6 +17,7 @@ const Index = () => {
       <TopBar />
       <Navbar />
       <Hero />
+      <PartnersCarousel />
       <Highlights />
       <LatestNews />
       <InsideStories />
