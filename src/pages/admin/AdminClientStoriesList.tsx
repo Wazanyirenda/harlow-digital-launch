@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PencilSimple, Plus } from "@phosphor-icons/react";
 import { listClientStoriesAdmin } from "@/lib/cms-api";
 import { StatusBadge } from "./AdminUI";
+import { AdminDeleteButton } from "./AdminDeleteButton";
 
 const AdminClientStoriesList = () => {
   const { data = [], isLoading } = useQuery({
@@ -44,17 +45,18 @@ const AdminClientStoriesList = () => {
         </div>
       ) : (
         <div className="border border-border rounded-lg overflow-hidden">
-          <div className="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border">
+          <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border items-center">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Title</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Order</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Status</span>
+            <span className="w-10 shrink-0" aria-hidden />
           </div>
           <ul className="divide-y divide-border">
             {data.map((s) => (
-              <li key={s.id}>
+              <li key={s.id} className="flex items-stretch">
                 <Link
                   to={`/admin/client-stories/${s.id}`}
-                  className="grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 hover:bg-white/[0.025] transition-colors group"
+                  className="flex-1 grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 min-w-0 hover:bg-white/[0.025] transition-colors group"
                 >
                   <div className="min-w-0">
                     <p className="text-[11px] text-cyan uppercase tracking-wider mb-0.5">{s.tag}</p>
@@ -68,6 +70,18 @@ const AdminClientStoriesList = () => {
                     <PencilSimple size={14} className="text-slate/40 group-hover:text-slate transition-colors" />
                   </div>
                 </Link>
+                <div className="flex items-center pr-2 border-l border-border/40">
+                  <AdminDeleteButton
+                    table="client_stories"
+                    rowId={s.id}
+                    label={s.title}
+                    invalidateQueryKeys={[
+                      ["admin", "client-stories"],
+                      ["client-stories"],
+                      ["client-stories", "home"],
+                    ]}
+                  />
+                </div>
               </li>
             ))}
           </ul>

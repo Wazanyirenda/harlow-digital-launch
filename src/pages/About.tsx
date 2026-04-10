@@ -3,12 +3,13 @@ import Footer from "@/components/Footer";
 import CTABanner from "@/components/CTABanner";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Star, CheckCircle, Lightbulb, TrendUp } from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
 
 const stats = [
-  { value: "50+", label: "Clients served" },
-  { value: "200+", label: "Projects delivered" },
-  { value: "15+", label: "Team members" },
-  { value: "5", label: "Years of excellence" },
+  { value: 10, label: "Clients served", suffix: "+" },
+  { value: 20, label: "Projects delivered", suffix: "+" },
+  { value: 5, label: "Team members", suffix: "+" },
+  { value: 5, label: "Years of excellence", suffix: "" },
 ];
 
 const values = [
@@ -17,6 +18,52 @@ const values = [
   { title: "Innovation", desc: "We embrace new technologies and creative problem-solving to deliver results that matter.", Icon: Lightbulb },
   { title: "Impact", desc: "We measure our success by the real-world outcomes we create for the organizations we serve.", Icon: TrendUp },
 ];
+
+const CountUpStat = ({ target, suffix = "" }: { target: number; suffix?: string }) => {
+  const [count, setCount] = useState(0);
+  const statRef = useRef<HTMLDivElement | null>(null);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const node = statRef.current;
+    if (!node) return;
+
+    const animate = () => {
+      const duration = 2200;
+      const start = performance.now();
+
+      const tick = (time: number) => {
+        const progress = Math.min((time - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(eased * target));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !startedRef.current) {
+          startedRef.current = true;
+          animate();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <div ref={statRef} className="font-head text-[38px] md:text-[44px] font-extrabold text-cyan leading-none">
+      {count}
+      {suffix}
+    </div>
+  );
+};
 
 const About = () => {
   useScrollReveal();
@@ -38,13 +85,20 @@ const About = () => {
         </div>
       </section>
 
-      {/* Stats — slide up staggered */}
+      {/* Stats */}
       <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((s, i) => (
-            <div key={i} className={`reveal reveal-up d${(i % 4) + 1} text-center p-8 border border-border rounded bg-navy-2`}>
-              <div className="font-head text-[40px] font-extrabold text-cyan mb-1">{s.value}</div>
-              <div className="text-slate text-[14px]">{s.label}</div>
+            <div
+              key={i}
+              className={`reveal reveal-up d${(i % 4) + 1} relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.01] p-6 md:p-7`}
+            >
+              <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-cyan/80 to-blue/30" />
+              <div className="mb-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyan/30 bg-cyan/10 text-cyan text-[12px] font-semibold">
+                {i + 1}
+              </div>
+              <CountUpStat target={s.value} suffix={s.suffix} />
+              <div className="mt-2 text-slate text-[14px]">{s.label}</div>
             </div>
           ))}
         </div>

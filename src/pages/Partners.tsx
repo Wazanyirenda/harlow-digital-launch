@@ -43,12 +43,12 @@ const Partners = () => {
                 rel={partner.website_url ? "noreferrer" : undefined}
                 className={`reveal reveal-up d${(i % 3) + 1} bg-[hsl(var(--navy))] hover:bg-white/5 transition-colors p-10 block`}
               >
-                <div className="h-16 flex items-center mb-5">
+                <div className="h-20 md:h-24 flex items-center mb-5">
                   {partner.logo_url ? (
                     <img
                       src={partner.logo_url}
                       alt={partner.name}
-                      className="max-h-12 w-auto max-w-[220px] object-contain"
+                      className="max-h-16 md:max-h-[72px] w-auto max-w-[min(100%,280px)] object-contain"
                     />
                   ) : (
                     <h3 className="font-head text-[16px] font-bold text-foreground">{partner.name}</h3>

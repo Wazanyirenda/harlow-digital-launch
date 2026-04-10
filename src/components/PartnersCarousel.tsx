@@ -27,13 +27,13 @@ const PartnersCarousel = () => {
           {cmsItems.map((item, idx) => (
             <div
               key={`${item.id}-${idx}`}
-              className="h-14 md:h-16 px-10 md:px-14 flex items-center justify-center text-slate/60 whitespace-nowrap text-[13px] md:text-[14px] font-semibold tracking-wide uppercase"
+              className="h-16 md:h-20 px-10 md:px-14 flex items-center justify-center text-slate/60 whitespace-nowrap text-[13px] md:text-[14px] font-semibold tracking-wide uppercase"
             >
               {item.logo_url ? (
                 <img
                   src={item.logo_url}
                   alt={item.name}
-                  className="h-8 md:h-9 w-auto max-w-[160px] object-contain opacity-80"
+                  className="h-10 md:h-12 w-auto max-w-[200px] md:max-w-[240px] object-contain opacity-90"
                   loading="lazy"
                   decoding="async"
                 />

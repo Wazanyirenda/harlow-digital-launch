@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PencilSimple, Plus } from "@phosphor-icons/react";
 import { listNewsPostsAdmin } from "@/lib/cms-api";
 import { StatusBadge } from "./AdminUI";
+import { AdminDeleteButton } from "./AdminDeleteButton";
 import { format } from "date-fns";
 
 const AdminNewsList = () => {
@@ -48,17 +49,18 @@ const AdminNewsList = () => {
       ) : (
         <div className="border border-border rounded-lg overflow-hidden">
           {/* Column headers */}
-          <div className="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border">
+          <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border items-center">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Title</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Date</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Status</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50 w-10 text-right" aria-hidden />
           </div>
           <ul className="divide-y divide-border">
             {data.map((post) => (
-              <li key={post.id}>
+              <li key={post.id} className="flex items-stretch">
                 <Link
                   to={`/admin/news/${post.id}`}
-                  className="grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 hover:bg-white/[0.025] transition-colors group"
+                  className="flex-1 grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 min-w-0 hover:bg-white/[0.025] transition-colors group"
                 >
                   <div className="min-w-0 flex items-center gap-4">
                     <div className="w-20 h-12 shrink-0 overflow-hidden rounded border border-border bg-white/[0.03]">
@@ -91,6 +93,18 @@ const AdminNewsList = () => {
                     <PencilSimple size={14} className="text-slate/40 group-hover:text-slate transition-colors" />
                   </div>
                 </Link>
+                <div className="flex items-center pr-2 border-l border-border/40">
+                  <AdminDeleteButton
+                    table="news_posts"
+                    rowId={post.id}
+                    label={post.title}
+                    invalidateQueryKeys={[
+                      ["admin", "news"],
+                      ["news"],
+                      ["news", "latest"],
+                    ]}
+                  />
+                </div>
               </li>
             ))}
           </ul>

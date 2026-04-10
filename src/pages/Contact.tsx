@@ -41,7 +41,9 @@ const Contact = () => {
                 <Phone size={20} weight="duotone" className="text-cyan mt-1 shrink-0" />
                 <div>
                   <div className="text-foreground font-medium text-[15px]">Phone</div>
-                  <p className="text-slate text-[14px]">+260 97X XXX XXX</p>
+                  <a href="tel:+260764442745" className="text-slate text-[14px] hover:text-cyan transition-colors">
+                    +260764442745
+                  </a>
                 </div>
               </div>
             </div>

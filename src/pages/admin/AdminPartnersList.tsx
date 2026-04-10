@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PencilSimple, Plus } from "@phosphor-icons/react";
 import { listPartnersAdmin } from "@/lib/cms-api";
 import { StatusBadge } from "./AdminUI";
+import { AdminDeleteButton } from "./AdminDeleteButton";
 
 const AdminPartnersList = () => {
   const { data = [], isLoading } = useQuery({
@@ -44,24 +45,25 @@ const AdminPartnersList = () => {
         </div>
       ) : (
         <div className="border border-border rounded-lg overflow-hidden">
-          <div className="grid grid-cols-[1fr_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border">
+          <div className="grid grid-cols-[1fr_auto_auto_auto] gap-4 px-5 py-2.5 bg-white/[0.03] border-b border-border items-center">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Company</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Order</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate/50">Status</span>
+            <span className="w-10 shrink-0" aria-hidden />
           </div>
           <ul className="divide-y divide-border">
             {data.map((partner) => (
-              <li key={partner.id}>
+              <li key={partner.id} className="flex items-stretch">
                 <Link
                   to={`/admin/partners/${partner.id}`}
-                  className="grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 hover:bg-white/[0.025] transition-colors group"
+                  className="flex-1 grid grid-cols-[1fr_auto_auto] gap-4 items-center px-5 py-4 min-w-0 hover:bg-white/[0.025] transition-colors group"
                 >
                   <div className="min-w-0 flex items-center gap-3">
                     {partner.logo_url ? (
                       <img
                         src={partner.logo_url}
                         alt={partner.name}
-                        className="h-7 w-auto max-w-[70px] object-contain opacity-85"
+                        className="h-10 sm:h-12 w-auto max-w-[120px] sm:max-w-[140px] object-contain opacity-90"
                         loading="lazy"
                         decoding="async"
                       />
@@ -80,6 +82,19 @@ const AdminPartnersList = () => {
                     <PencilSimple size={14} className="text-slate/40 group-hover:text-slate transition-colors" />
                   </div>
                 </Link>
+                <div className="flex items-center pr-2 border-l border-border/40">
+                  <AdminDeleteButton
+                    table="partner_companies"
+                    rowId={partner.id}
+                    label={partner.name}
+                    invalidateQueryKeys={[
+                      ["admin", "partners"],
+                      ["partners"],
+                      ["partners", "carousel"],
+                      ["partners", "page"],
+                    ]}
+                  />
+                </div>
               </li>
             ))}
           </ul>
