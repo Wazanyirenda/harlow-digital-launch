@@ -8,7 +8,7 @@ interface MegaMenuData {
   href: string;
   description: string;
   links: { label: string; href: string }[];
-  featured?: { title: string; subtitle: string };
+  featured?: { title: string; subtitle: string; image?: string };
 }
 
 const megaMenus: MegaMenuData[] = [
@@ -27,6 +27,8 @@ const megaMenus: MegaMenuData[] = [
     featured: {
       title: "Harlow Research",
       subtitle: "Practical digital research for growth markets",
+      image:
+        "https://images.pexels.com/photos/669610/pexels-photo-669610.jpeg?auto=compress&cs=tinysrgb&w=900",
     },
   },
   {
@@ -44,6 +46,8 @@ const megaMenus: MegaMenuData[] = [
     featured: {
       title: "Industry Focus",
       subtitle: "How we help sectors digitally transform",
+      image:
+        "https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=900",
     },
   },
   {
@@ -61,6 +65,8 @@ const megaMenus: MegaMenuData[] = [
     featured: {
       title: "Full-Stack Services",
       subtitle: "End-to-end digital delivery for enterprises",
+      image:
+        "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=900",
     },
   },
   {
@@ -90,6 +96,8 @@ const megaMenus: MegaMenuData[] = [
     featured: {
       title: "We are hiring",
       subtitle: "Engineering, security, and client delivery roles in Lusaka",
+      image:
+        "https://images.pexels.com/photos/3184328/pexels-photo-3184328.jpeg?auto=compress&cs=tinysrgb&w=900",
     },
   },
   {
@@ -225,8 +233,21 @@ const Navbar = () => {
             {activeData.featured && (
               <div className="w-full max-w-sm lg:max-w-none lg:w-[240px] xl:w-[260px] shrink-0 mx-auto lg:mx-0">
                 <div className="rounded overflow-hidden border border-border">
-                  <div className="h-[140px] bg-gradient-to-br from-blue to-cyan/20 flex items-center justify-center">
-                    <div className="w-10 h-10 rounded-full border-2 border-foreground/30" />
+                  <div className="h-[140px] bg-gradient-to-br from-blue to-cyan/20 flex items-center justify-center relative overflow-hidden">
+                    {activeData.featured.image ? (
+                      <>
+                        <img
+                          src={activeData.featured.image}
+                          alt={activeData.featured.title}
+                          className="absolute inset-0 w-full h-full object-cover"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/20 to-transparent" />
+                      </>
+                    ) : (
+                      <div className="w-10 h-10 rounded-full border-2 border-foreground/30" />
+                    )}
                   </div>
                   <div className="bg-navy-2 p-4 text-center">
                     <h4 className="font-head text-[15px] font-bold text-foreground mb-0.5">

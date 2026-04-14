@@ -13,10 +13,10 @@ const stats = [
 ];
 
 const values = [
-  { title: "Excellence", desc: "We hold ourselves to the highest standard in every line of code and every client interaction.", Icon: Star },
-  { title: "Integrity", desc: "We are transparent, honest, and always act in the best interest of our clients.", Icon: CheckCircle },
-  { title: "Innovation", desc: "We embrace new technologies and creative problem-solving to deliver results that matter.", Icon: Lightbulb },
-  { title: "Impact", desc: "We measure our success by the real-world outcomes we create for the organizations we serve.", Icon: TrendUp },
+  { title: "Raise the standard", desc: "We build at a level that can survive real pressure - scale, scrutiny, and mission-critical usage.", Icon: Star },
+  { title: "Own the outcome", desc: "We do not hide behind process. We take responsibility for results, reliability, and long-term performance.", Icon: CheckCircle },
+  { title: "Invent with purpose", desc: "We use new technology when it creates leverage, not for novelty. Every choice must move capability forward.", Icon: Lightbulb },
+  { title: "Compounding impact", desc: "Our goal is durable advantage: better execution speed, stronger controls, and systems that keep improving.", Icon: TrendUp },
 ];
 
 const CountUpStat = ({ target, suffix = "" }: { target: number; suffix?: string }) => {
@@ -77,13 +77,13 @@ const About = () => {
         <div className="reveal">
           <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">About us</p>
           <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[700px] mb-6">
-            Building technology that moves organizations forward
+            Building systems for the next decade, not the next quarter
           </h1>
           <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We design, build, secure, and modernize digital systems for organizations operating in complex, fast-changing environments.
+            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We design, build, secure, and modernize digital systems for organizations operating in high-stakes, fast-moving environments.
           </p>
           <p className="text-slate text-[17px] max-w-[760px] leading-relaxed mt-5">
-            Our work spans public institutions, private enterprises, and growing teams that need dependable technology foundations. From cybersecurity and cloud operations to enterprise systems and digital platforms, we focus on practical outcomes: stronger operations, lower risk, and clearer visibility for decision makers.
+            Our work spans public institutions, private enterprises, and ambitious teams that need technology to become a strategic advantage. From cybersecurity and cloud operations to enterprise systems and digital platforms, we focus on measurable outcomes: higher execution speed, lower operational risk, and stronger decision intelligence.
           </p>
         </div>
       </section>
@@ -94,10 +94,10 @@ const About = () => {
           <div className="reveal reveal-left">
             <h2 className="font-head text-[28px] font-bold text-foreground mb-4">What we are building</h2>
             <p className="text-slate text-[15px] leading-relaxed mb-4">
-              We believe technology should remove friction, not create it. That means building systems that teams can operate confidently, not solutions that look good for a launch and become difficult to manage six months later.
+              We believe the organizations that win over the next decade will be defined by the quality of their systems. That is why we build infrastructure and platforms that are resilient under pressure, secure by default, and ready to scale when opportunity appears.
             </p>
             <p className="text-slate text-[15px] leading-relaxed">
-              Our approach combines technical depth with business context. We work closely with leadership and delivery teams to map real constraints, prioritize high-impact improvements, and execute with discipline.
+              Our approach combines technical depth with operational realism. We partner with leadership and delivery teams to map hard constraints, prioritize high-leverage improvements, and ship with discipline.
             </p>
           </div>
           <div className="reveal reveal-right border border-border rounded-lg bg-white/[0.02] p-7 md:p-8">
