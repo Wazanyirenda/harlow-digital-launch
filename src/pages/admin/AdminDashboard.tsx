@@ -10,6 +10,7 @@ import {
   Buildings,
   Article,
   ChatsCircle,
+  FileText,
 } from "@phosphor-icons/react";
 import {
   listNewsPostsAdmin,
@@ -20,6 +21,7 @@ import {
   listPartnersAdmin,
   listServicesAdmin,
   listIndustriesAdmin,
+  listWhitepapersAdmin,
 } from "@/lib/cms-api";
 
 const sections = [
@@ -52,6 +54,16 @@ const sections = [
     desc: "Thought leadership and research articles",
     color: "text-sky-300",
     bg: "bg-sky-400/10",
+  },
+  {
+    to: "/admin/whitepapers",
+    newTo: "/admin/whitepapers/new",
+    label: "White papers",
+    singular: "white paper",
+    Icon: FileText,
+    desc: "Downloadable briefs and research reports",
+    color: "text-indigo-300",
+    bg: "bg-indigo-400/10",
   },
   {
     to: "/admin/client-stories",
@@ -109,6 +121,7 @@ const AdminDashboard = () => {
   const { data: news = [] } = useQuery({ queryKey: ["admin", "news"], queryFn: listNewsPostsAdmin });
   const { data: highlights = [] } = useQuery({ queryKey: ["admin", "highlights"], queryFn: listHighlightPostsAdmin });
   const { data: insights = [] } = useQuery({ queryKey: ["admin", "insights"], queryFn: listInsightPostsAdmin });
+  const { data: whitepapers = [] } = useQuery({ queryKey: ["admin", "whitepapers"], queryFn: listWhitepapersAdmin });
   const { data: clientStories = [] } = useQuery({
     queryKey: ["admin", "client-stories"],
     queryFn: listClientStoriesAdmin,
@@ -122,6 +135,7 @@ const AdminDashboard = () => {
     news.length,
     highlights.length,
     insights.length,
+    whitepapers.length,
     clientStories.length,
     services.length,
     industries.length,

@@ -9,6 +9,8 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import Index from "./pages/Index.tsx";
 import Insights from "./pages/Insights.tsx";
 import InsightDetail from "./pages/InsightDetail.tsx";
+import Whitepapers from "./pages/Whitepapers.tsx";
+import WhitepaperDetail from "./pages/WhitepaperDetail.tsx";
 import Industries from "./pages/Industries.tsx";
 import IndustryDetail from "./pages/IndustryDetail.tsx";
 import Services from "./pages/Services.tsx";
@@ -39,6 +41,8 @@ import AdminIndustriesList from "./pages/admin/AdminIndustriesList.tsx";
 import AdminIndustryEditor from "./pages/admin/AdminIndustryEditor.tsx";
 import AdminInsightsList from "./pages/admin/AdminInsightsList.tsx";
 import AdminInsightEditor from "./pages/admin/AdminInsightEditor.tsx";
+import AdminWhitepapersList from "./pages/admin/AdminWhitepapersList.tsx";
+import AdminWhitepaperEditor from "./pages/admin/AdminWhitepaperEditor.tsx";
 import AdminClientStoriesList from "./pages/admin/AdminClientStoriesList.tsx";
 import AdminClientStoryEditor from "./pages/admin/AdminClientStoryEditor.tsx";
 import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
@@ -80,6 +84,8 @@ const AnimatedRoutes = () => {
         <Route path="/" element={<Index />} />
         <Route path="/insights" element={<Insights />} />
         <Route path="/insights/:slug" element={<InsightDetail />} />
+        <Route path="/whitepapers" element={<Whitepapers />} />
+        <Route path="/whitepapers/:slug" element={<WhitepaperDetail />} />
         <Route path="/industries" element={<Industries />} />
         <Route path="/industries/:slug" element={<IndustryDetail />} />
         <Route path="/services" element={<Services />} />
@@ -121,6 +127,8 @@ const AnimatedRoutes = () => {
           <Route path="industries/:id" element={<AdminIndustryEditor />} />
           <Route path="insights" element={<AdminInsightsList />} />
           <Route path="insights/:id" element={<AdminInsightEditor />} />
+          <Route path="whitepapers" element={<AdminWhitepapersList />} />
+          <Route path="whitepapers/:id" element={<AdminWhitepaperEditor />} />
           <Route path="client-stories" element={<AdminClientStoriesList />} />
           <Route path="client-stories/:id" element={<AdminClientStoryEditor />} />
         </Route>

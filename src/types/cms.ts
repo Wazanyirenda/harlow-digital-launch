@@ -97,6 +97,22 @@ export type InsightPost = {
   updated_at?: string;
 };
 
+export type Whitepaper = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string | null;
+  body: string;
+  category: string | null;
+  sort_order: number;
+  published: boolean;
+  cover_image_url?: string | null;
+  pdf_url: string | null;
+  published_at: string | null;
+  created_at?: string;
+  updated_at?: string;
+};
+
 export type ClientStory = {
   id: string;
   tag: string;

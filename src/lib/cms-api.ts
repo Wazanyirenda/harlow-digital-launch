@@ -8,6 +8,7 @@ import type {
   NewsPost,
   PartnerCompany,
   ServiceOffering,
+  Whitepaper,
 } from "@/types/cms";
 
 function mapNews(row: Record<string, unknown>): NewsPost {
@@ -53,6 +54,24 @@ function mapInsight(row: Record<string, unknown>): InsightPost {
     sort_order: Number(row.sort_order ?? 0),
     published: Boolean(row.published),
     cover_image_url: row.cover_image_url != null ? String(row.cover_image_url) : null,
+    published_at: row.published_at != null ? String(row.published_at) : null,
+    created_at: row.created_at != null ? String(row.created_at) : undefined,
+    updated_at: row.updated_at != null ? String(row.updated_at) : undefined,
+  };
+}
+
+function mapWhitepaper(row: Record<string, unknown>): Whitepaper {
+  return {
+    id: String(row.id),
+    slug: String(row.slug),
+    title: String(row.title),
+    summary: row.summary != null ? String(row.summary) : null,
+    body: String(row.body ?? ""),
+    category: row.category != null ? String(row.category) : null,
+    sort_order: Number(row.sort_order ?? 0),
+    published: Boolean(row.published),
+    cover_image_url: row.cover_image_url != null ? String(row.cover_image_url) : null,
+    pdf_url: row.pdf_url != null ? String(row.pdf_url) : null,
     published_at: row.published_at != null ? String(row.published_at) : null,
     created_at: row.created_at != null ? String(row.created_at) : undefined,
     updated_at: row.updated_at != null ? String(row.updated_at) : undefined,
@@ -453,6 +472,54 @@ export async function getInsightById(id: string): Promise<InsightPost | null> {
   const { data, error } = await sb.from("insight_posts").select("*").eq("id", id).maybeSingle();
   if (error || !data) return null;
   return mapInsight(data as Record<string, unknown>);
+}
+
+export async function listWhitepapers(limit?: number): Promise<Whitepaper[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  let q = sb
+    .from("whitepapers")
+    .select("*")
+    .eq("published", true)
+    .order("sort_order", { ascending: true })
+    .order("published_at", { ascending: false, nullsFirst: false });
+  if (limit) q = q.limit(limit);
+  const { data, error } = await q;
+  if (error || !data?.length) return [];
+  return data.map((r) => mapWhitepaper(r as Record<string, unknown>));
+}
+
+export async function getWhitepaperBySlug(slug: string): Promise<Whitepaper | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+  const { data, error } = await sb
+    .from("whitepapers")
+    .select("*")
+    .eq("slug", slug)
+    .eq("published", true)
+    .maybeSingle();
+  if (error || !data) return null;
+  return mapWhitepaper(data as Record<string, unknown>);
+}
+
+export async function listWhitepapersAdmin(): Promise<Whitepaper[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("whitepapers")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("published_at", { ascending: false, nullsFirst: true });
+  if (error || !data) return [];
+  return data.map((r) => mapWhitepaper(r as Record<string, unknown>));
+}
+
+export async function getWhitepaperById(id: string): Promise<Whitepaper | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+  const { data, error } = await sb.from("whitepapers").select("*").eq("id", id).maybeSingle();
+  if (error || !data) return null;
+  return mapWhitepaper(data as Record<string, unknown>);
 }
 
 export async function listClientStories(): Promise<ClientStory[]> {

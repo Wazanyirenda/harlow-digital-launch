@@ -1,13 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "@phosphor-icons/react";
 import { isSupabaseConfigured, listInsightPosts } from "@/lib/cms-api";
+import { getSiteOrigin } from "@/lib/site-url";
 
 const Insights = () => {
   useScrollReveal();
+  const siteOrigin = getSiteOrigin();
+  const canonical = `${siteOrigin}/insights`;
   const cmsConfigured = isSupabaseConfigured();
   const { data: posts = [], isLoading, isError } = useQuery({
     queryKey: ["insights", "list"],
@@ -16,6 +21,22 @@ const Insights = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>Insights — Harlow Digital</title>
+        <meta
+          name="description"
+          content="Expert perspectives from Harlow Digital on cybersecurity, digital transformation, cloud, operations, and enterprise technology."
+        />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="Insights — Harlow Digital" />
+        <meta
+          property="og:description"
+          content="Expert perspectives from Harlow Digital on cybersecurity, digital transformation, cloud, operations, and enterprise technology."
+        />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
       <SiteHeader />
 
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
@@ -25,7 +46,7 @@ const Insights = () => {
             Ideas that shape the future of business
           </h1>
           <p className="text-slate text-[18px] max-w-[560px] leading-relaxed">
-            Explore our latest thought leadership, research, and expert perspectives on the issues driving digital change across Africa.
+            Explore our latest thought leadership, research, and expert perspectives on the issues driving digital change across regions.
           </p>
         </div>
       </section>
@@ -71,6 +92,9 @@ const Insights = () => {
               <h3 className="font-head text-[20px] font-bold text-foreground mt-2 mb-2 group-hover:text-cyan transition-colors">
                 {t.title}
               </h3>
+              {t.published_at && (
+                <p className="text-slate-2 text-[12px] mb-2">{format(new Date(t.published_at), "MMMM d, yyyy")}</p>
+              )}
               <p className="text-slate text-[14px] leading-relaxed mb-3 line-clamp-3">
                 {t.excerpt ?? t.body.slice(0, 160)}
               </p>

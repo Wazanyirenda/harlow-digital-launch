@@ -24,7 +24,7 @@ export function absolutePublicUrl(path: string): string {
  * Remote URLs pass through; relative paths are joined to the site origin.
  */
 export function ogImageUrl(coverUrl: string | null | undefined): string {
-  const fallback = `${absolutePublicUrl("/logo-colored.png")}?v=3`;
+  const fallback = `${absolutePublicUrl("/logo-black-preview.png")}?v=1`;
   if (coverUrl == null || String(coverUrl).trim() === "") return fallback;
   const u = String(coverUrl).trim();
   if (/^https?:\/\//i.test(u)) return u;

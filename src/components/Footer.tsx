@@ -30,6 +30,7 @@ const footerCols: { title: string; links: { label: string; href: string }[] }[] 
       { label: "About us", href: "/about" },
       { label: "Partners", href: "/partners" },
       { label: "Insights", href: "/insights" },
+      { label: "White papers", href: "/whitepapers" },
       { label: "Highlights", href: "/highlights" },
       { label: "News", href: "/news" },
       { label: "Careers", href: "/careers" },

@@ -1,13 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { getInsightBySlug } from "@/lib/cms-api";
-import { ogImageUrl } from "@/lib/site-url";
+import { getSiteOrigin, ogImageUrl } from "@/lib/site-url";
 
 const InsightDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const siteOrigin = getSiteOrigin();
   const { data: post, isLoading } = useQuery({
     queryKey: ["insight", slug],
     queryFn: () => getInsightBySlug(slug!),
@@ -15,18 +17,44 @@ const InsightDetail = () => {
   });
 
   if (!slug) return null;
+  const canonical = `${siteOrigin}/insights/${slug}`;
+  const description = post?.excerpt ?? post?.body.slice(0, 155) ?? "Harlow Digital insight article";
 
   return (
     <div className="min-h-screen">
       {post && (
         <Helmet>
           <title>{post.title} — Harlow Digital</title>
-          <meta name="description" content={post.excerpt ?? post.body.slice(0, 155)} />
+          <meta name="description" content={description} />
+          <link rel="canonical" href={canonical} />
           <meta property="og:title" content={post.title} />
-          <meta property="og:description" content={post.excerpt ?? post.body.slice(0, 155)} />
+          <meta property="og:description" content={description} />
           <meta property="og:image" content={ogImageUrl(post.cover_image_url)} />
+          <meta property="og:url" content={canonical} />
           <meta name="twitter:image" content={ogImageUrl(post.cover_image_url)} />
+          <meta name="twitter:card" content="summary_large_image" />
           <meta property="og:type" content="article" />
+          {post.published_at && (
+            <meta property="article:published_time" content={post.published_at} />
+          )}
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: post.title,
+              description,
+              datePublished: post.published_at,
+              dateModified: post.updated_at ?? post.published_at,
+              image: ogImageUrl(post.cover_image_url),
+              author: { "@type": "Organization", name: "Harlow Digital" },
+              publisher: {
+                "@type": "Organization",
+                name: "Harlow Digital",
+                url: siteOrigin,
+              },
+              mainEntityOfPage: canonical,
+            })}
+          </script>
         </Helmet>
       )}
 
@@ -65,6 +93,9 @@ const InsightDetail = () => {
             <span className="text-cyan text-[12px] font-medium tracking-wider uppercase block mb-4">
               {post.category ?? "Insights"}
             </span>
+            {post.published_at && (
+              <p className="text-slate-2 text-[13px] mb-4">{format(new Date(post.published_at), "MMMM d, yyyy")}</p>
+            )}
             <h1 className="font-head text-[clamp(28px,4vw,44px)] font-extrabold leading-tight text-foreground mb-6">
               {post.title}
             </h1>

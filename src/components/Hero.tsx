@@ -232,7 +232,7 @@ const Hero = ({ videoSrc }: HeroProps) => {
             className="font-head font-extrabold leading-[1.06] tracking-tight text-white mb-4"
             style={{ fontSize: "clamp(24px, 5vw, 44px)" }}
           >
-            The digital partner every African business deserves.
+            Technology that helps organizations build, secure, and scale.
           </h1>
           <p
             className="font-light leading-relaxed text-white/80"

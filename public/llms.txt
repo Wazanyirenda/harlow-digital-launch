@@ -1,0 +1,18 @@
+# Harlow Digital
+
+Harlow Digital is a technology consultancy based in Lusaka, Zambia.
+We help organizations modernize operations, strengthen cybersecurity, and build scalable digital systems.
+
+## Key pages
+- https://harlow-digital.vercel.app/
+- https://harlow-digital.vercel.app/services
+- https://harlow-digital.vercel.app/industries
+- https://harlow-digital.vercel.app/insights
+- https://harlow-digital.vercel.app/whitepapers
+- https://harlow-digital.vercel.app/news
+- https://harlow-digital.vercel.app/contact
+
+## Contact
+- Email: hello@harlowdigital.com
+- Phone: +260764442745
+- Location: Lusaka, Zambia

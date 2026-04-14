@@ -4,11 +4,12 @@ import { Helmet } from "react-helmet-async";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { getNewsBySlug } from "@/lib/cms-api";
-import { ogImageUrl } from "@/lib/site-url";
+import { getSiteOrigin, ogImageUrl } from "@/lib/site-url";
 import { format } from "date-fns";
 
 const NewsDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const siteOrigin = getSiteOrigin();
   const { data: post, isLoading } = useQuery({
     queryKey: ["news", slug],
     queryFn: () => getNewsBySlug(slug!),
@@ -16,21 +17,44 @@ const NewsDetail = () => {
   });
 
   if (!slug) return null;
+  const canonical = `${siteOrigin}/news/${slug}`;
+  const description = post?.excerpt ?? post?.body.slice(0, 155) ?? "Harlow Digital news article";
 
   return (
     <div className="min-h-screen">
       {post && (
         <Helmet>
           <title>{post.title} — Harlow Digital</title>
-          <meta name="description" content={post.excerpt ?? post.body.slice(0, 155)} />
+          <meta name="description" content={description} />
+          <link rel="canonical" href={canonical} />
           <meta property="og:title" content={post.title} />
-          <meta property="og:description" content={post.excerpt ?? post.body.slice(0, 155)} />
+          <meta property="og:description" content={description} />
           <meta property="og:image" content={ogImageUrl(post.cover_image_url)} />
+          <meta property="og:url" content={canonical} />
           <meta name="twitter:image" content={ogImageUrl(post.cover_image_url)} />
+          <meta name="twitter:card" content="summary_large_image" />
           <meta property="og:type" content="article" />
           {post.published_at && (
             <meta property="article:published_time" content={post.published_at} />
           )}
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "NewsArticle",
+              headline: post.title,
+              description,
+              datePublished: post.published_at,
+              dateModified: post.updated_at ?? post.published_at,
+              image: ogImageUrl(post.cover_image_url),
+              author: { "@type": "Organization", name: "Harlow Digital" },
+              publisher: {
+                "@type": "Organization",
+                name: "Harlow Digital",
+                url: siteOrigin,
+              },
+              mainEntityOfPage: canonical,
+            })}
+          </script>
         </Helmet>
       )}
 

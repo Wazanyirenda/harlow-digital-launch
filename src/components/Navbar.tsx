@@ -21,12 +21,12 @@ const megaMenus: MegaMenuData[] = [
       { label: "Hot topics", href: "/insights" },
       { label: "Conversations for tomorrow", href: "/insights" },
       { label: "Digital transformation", href: "/insights" },
-      { label: "Our research library", href: "/insights" },
+      { label: "Our research library", href: "/whitepapers" },
       { label: "Expert perspectives", href: "/insights" },
     ],
     featured: {
       title: "Harlow Research",
-      subtitle: "Leading digital research in Sub-Saharan Africa",
+      subtitle: "Practical digital research for growth markets",
     },
   },
   {
@@ -80,7 +80,7 @@ const megaMenus: MegaMenuData[] = [
     label: "Careers",
     href: "/careers",
     description:
-      "Join a team building technology that helps organizations across Zambia, Sub-Saharan Africa, and the UAE compete and grow.",
+      "Join a team building technology that helps organizations across Africa, the Middle East, and global markets compete and grow.",
     links: [
       { label: "Open positions", href: "/careers" },
       { label: "Life at Harlow", href: "/careers" },

@@ -77,11 +77,38 @@ const About = () => {
         <div className="reveal">
           <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">About us</p>
           <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[700px] mb-6">
-            Building technology that moves Africa forward
+            Building technology that moves organizations forward
           </h1>
           <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We help businesses and institutions build, secure, and modernize their digital operations across Zambia, Sub-Saharan Africa, and the UAE.
+            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We design, build, secure, and modernize digital systems for organizations operating in complex, fast-changing environments.
           </p>
+          <p className="text-slate text-[17px] max-w-[760px] leading-relaxed mt-5">
+            Our work spans public institutions, private enterprises, and growing teams that need dependable technology foundations. From cybersecurity and cloud operations to enterprise systems and digital platforms, we focus on practical outcomes: stronger operations, lower risk, and clearer visibility for decision makers.
+          </p>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-20">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-14">
+          <div className="reveal reveal-left">
+            <h2 className="font-head text-[28px] font-bold text-foreground mb-4">What we are building</h2>
+            <p className="text-slate text-[15px] leading-relaxed mb-4">
+              We believe technology should remove friction, not create it. That means building systems that teams can operate confidently, not solutions that look good for a launch and become difficult to manage six months later.
+            </p>
+            <p className="text-slate text-[15px] leading-relaxed">
+              Our approach combines technical depth with business context. We work closely with leadership and delivery teams to map real constraints, prioritize high-impact improvements, and execute with discipline.
+            </p>
+          </div>
+          <div className="reveal reveal-right border border-border rounded-lg bg-white/[0.02] p-7 md:p-8">
+            <h3 className="font-head text-[18px] font-bold text-foreground mb-4">How we work</h3>
+            <ul className="space-y-3 text-slate text-[14px] leading-relaxed">
+              <li>We start with business priorities, then align architecture and delivery to those priorities.</li>
+              <li>We build with security and reliability from day one, not as an afterthought.</li>
+              <li>We favor clear, maintainable systems over unnecessary complexity.</li>
+              <li>We transfer knowledge to your internal teams so progress continues after delivery.</li>
+            </ul>
+          </div>
         </div>
       </section>
 

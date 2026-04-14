@@ -17,7 +17,10 @@ const InsideStories = () => {
   });
 
   const [active, setActive] = useState(0);
-  const [animating, setAnimating] = useState(false);
+  const [prevActive, setPrevActive] = useState<number | null>(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [transitionReady, setTransitionReady] = useState(false);
 
   useEffect(() => {
     if (stories.length === 0) return;
@@ -25,36 +28,47 @@ const InsideStories = () => {
   }, [stories.length]);
 
   const goTo = useCallback(
-    (idx: number) => {
+    (idx: number, preferredDirection?: 1 | -1) => {
       if (stories.length === 0) return;
       const len = stories.length;
       const normalized = ((idx % len) + len) % len;
-      if (animating || normalized === active) return;
-      setAnimating(true);
-      setTimeout(() => {
-        setActive(normalized);
-        setAnimating(false);
-      }, 320);
+      if (isTransitioning || normalized === active) return;
+
+      const fallbackDirection: 1 | -1 = normalized > active ? 1 : -1;
+      setDirection(preferredDirection ?? fallbackDirection);
+      setPrevActive(active);
+      setActive(normalized);
+      setIsTransitioning(true);
+      setTransitionReady(false);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => setTransitionReady(true));
+      });
+
+      window.setTimeout(() => {
+        setIsTransitioning(false);
+        setTransitionReady(false);
+        setPrevActive(null);
+      }, 700);
     },
-    [active, animating, stories.length]
+    [active, isTransitioning, stories.length]
   );
 
-  const prev = () => goTo(active - 1);
-  const next = () => goTo(active + 1);
+  const prev = () => goTo(active - 1, -1);
+  const next = () => goTo(active + 1, 1);
 
   useEffect(() => {
     if (stories.length <= 1) return;
     const id = setInterval(() => {
-      setActive((a) => (a + 1) % stories.length);
+      goTo(active + 1, 1);
     }, 6000);
     return () => clearInterval(id);
-  }, [stories.length]);
+  }, [active, goTo, stories.length]);
 
   if (stories.length === 0) return null;
 
   const s = stories[active];
-  const gradient = GRADIENTS[s.gradient_preset] ?? GRADIENTS.navy;
-  const img = s.image_url?.trim();
+  const previousStory = prevActive !== null ? stories[prevActive] : null;
 
   const readMore = s.read_more_path?.trim();
   const readMoreIsExternal = readMore?.startsWith("http");
@@ -92,31 +106,56 @@ const InsideStories = () => {
       </h2>
 
       <div className="relative w-full overflow-hidden" style={{ height: "clamp(340px, 52vw, 580px)" }}>
-        <div
-          className={`absolute inset-0 transition-opacity duration-500 ${animating ? "opacity-0" : "opacity-100"}`}
-        >
-          {img ? (
-            <>
-              <img
-                src={img}
-                alt=""
-                className="absolute inset-0 w-full h-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/30" />
-            </>
-          ) : (
-            <>
-              <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            </>
-          )}
-        </div>
+        {[previousStory, s].filter(Boolean).map((story, layerIdx, arr) => {
+          const storyItem = story!;
+          const gradient = GRADIENTS[storyItem.gradient_preset] ?? GRADIENTS.navy;
+          const img = storyItem.image_url?.trim();
+          const isOutgoing = arr.length === 2 && layerIdx === 0;
+
+          return (
+            <div
+              key={`${storyItem.id}-${isOutgoing ? "out" : "in"}-${active}`}
+              className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transform: !isTransitioning
+                  ? "translateX(0)"
+                  : isOutgoing
+                    ? transitionReady
+                      ? direction === 1
+                        ? "translateX(-100%)"
+                        : "translateX(100%)"
+                      : "translateX(0)"
+                    : transitionReady
+                      ? "translateX(0)"
+                      : direction === 1
+                        ? "translateX(100%)"
+                        : "translateX(-100%)",
+              }}
+            >
+              {img ? (
+                <>
+                  <img
+                    src={img}
+                    alt=""
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/30" />
+                </>
+              ) : (
+                <>
+                  <div className={`absolute inset-0 bg-gradient-to-br ${gradient}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                </>
+              )}
+            </div>
+          );
+        })}
 
         <div
           className={`absolute bottom-8 left-6 md:left-10 max-w-[520px] transition-all duration-500 ${
-            animating ? "opacity-0 translate-y-3" : "opacity-100 translate-y-0"
+            isTransitioning ? "opacity-95" : "opacity-100"
           }`}
           style={{ background: "rgba(4,8,20,0.82)", backdropFilter: "blur(12px)", padding: "clamp(20px,3vw,36px)" }}
         >
@@ -139,7 +178,7 @@ const InsideStories = () => {
               <button
                 key={story.id}
                 type="button"
-                onClick={() => goTo(i)}
+                onClick={() => goTo(i, i > active ? 1 : -1)}
                 aria-label={`Go to story ${i + 1}`}
                 className={`rounded-full transition-all duration-300 ${
                   i === active

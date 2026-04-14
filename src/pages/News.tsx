@@ -1,13 +1,17 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { Helmet } from "react-helmet-async";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { isSupabaseConfigured, listNewsPosts } from "@/lib/cms-api";
 import { format } from "date-fns";
+import { getSiteOrigin } from "@/lib/site-url";
 
 const News = () => {
   useScrollReveal();
+  const siteOrigin = getSiteOrigin();
+  const canonical = `${siteOrigin}/news`;
   const cmsConfigured = isSupabaseConfigured();
   const { data: items = [], isLoading, isError } = useQuery({
     queryKey: ["news"],
@@ -16,6 +20,21 @@ const News = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>News — Harlow Digital</title>
+        <meta
+          name="description"
+          content="Announcements, updates, and company news from Harlow Digital across services, delivery, and partnerships."
+        />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="News — Harlow Digital" />
+        <meta
+          property="og:description"
+          content="Announcements, updates, and company news from Harlow Digital across services, delivery, and partnerships."
+        />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <SiteHeader />
 
       <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
