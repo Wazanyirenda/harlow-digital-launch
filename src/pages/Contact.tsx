@@ -16,10 +16,10 @@ const Contact = () => {
           <div className="reveal reveal-left">
             <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Contact us</p>
             <h1 className="font-head text-[40px] md:text-[48px] font-extrabold leading-[1.1] text-foreground mb-6">
-              Let's build something extraordinary
+              Bring us the problem you cannot afford to get wrong
             </h1>
             <p className="text-slate text-[17px] leading-relaxed mb-10">
-              Whether you're looking to modernize your systems, strengthen your cybersecurity, or launch a new digital product — we'd love to hear from you.
+              Whether you need an IT audit, stronger cybersecurity posture, or a resilient execution roadmap, we will help you define the next decisive move.
             </p>
 
             <div className="space-y-6">

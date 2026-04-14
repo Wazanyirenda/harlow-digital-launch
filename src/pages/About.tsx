@@ -80,10 +80,10 @@ const About = () => {
             Building systems for the next decade, not the next quarter
           </h1>
           <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We design, build, secure, and modernize digital systems for organizations operating in high-stakes, fast-moving environments.
+            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We engineer critical digital capability for organizations operating where failure is expensive and speed matters.
           </p>
           <p className="text-slate text-[17px] max-w-[760px] leading-relaxed mt-5">
-            Our work spans public institutions, private enterprises, and ambitious teams that need technology to become a strategic advantage. From cybersecurity and cloud operations to enterprise systems and digital platforms, we focus on measurable outcomes: higher execution speed, lower operational risk, and stronger decision intelligence.
+            Our work spans public institutions, private enterprises, and ambitious teams that expect measurable performance. From cybersecurity and cloud operations to enterprise systems and digital platforms, we deliver outcomes that compound: faster execution, lower risk, and stronger decision quality.
           </p>
         </div>
       </section>
@@ -94,19 +94,19 @@ const About = () => {
           <div className="reveal reveal-left">
             <h2 className="font-head text-[28px] font-bold text-foreground mb-4">What we are building</h2>
             <p className="text-slate text-[15px] leading-relaxed mb-4">
-              We believe the organizations that win over the next decade will be defined by the quality of their systems. That is why we build infrastructure and platforms that are resilient under pressure, secure by default, and ready to scale when opportunity appears.
+              We believe the next decade will belong to organizations that can execute with precision at scale. That is why we build infrastructure and platforms that remain stable under pressure, secure by default, and ready for rapid growth.
             </p>
             <p className="text-slate text-[15px] leading-relaxed">
-              Our approach combines technical depth with operational realism. We partner with leadership and delivery teams to map hard constraints, prioritize high-leverage improvements, and ship with discipline.
+              Our approach combines technical depth with operational rigor. We work directly with leadership and delivery teams to map hard constraints, prioritize high-leverage moves, and execute with discipline.
             </p>
           </div>
           <div className="reveal reveal-right border border-border rounded-lg bg-white/[0.02] p-7 md:p-8">
             <h3 className="font-head text-[18px] font-bold text-foreground mb-4">How we work</h3>
             <ul className="space-y-3 text-slate text-[14px] leading-relaxed">
               <li>We start with business priorities, then align architecture and delivery to those priorities.</li>
-              <li>We build with security and reliability from day one, not as an afterthought.</li>
-              <li>We favor clear, maintainable systems over unnecessary complexity.</li>
-              <li>We transfer knowledge to your internal teams so progress continues after delivery.</li>
+              <li>We design for resilience, observability, and security from the first decision.</li>
+              <li>We ship reliable systems, not slide decks.</li>
+              <li>We transfer capability to your teams so performance continues long after launch.</li>
             </ul>
           </div>
         </div>

@@ -22,10 +22,10 @@ const Services = () => {
         <div className="reveal">
           <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Services</p>
           <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[700px] mb-6">
-            From strategy to execution
+            Capability built for real-world pressure
           </h1>
           <p className="text-slate text-[18px] max-w-[560px] leading-relaxed">
-            Our services cover every stage of the digital lifecycle — so you can focus on running your business while we handle the technology.
+            We deliver focused services across cybersecurity, platforms, cloud, and enterprise operations - engineered for reliability, speed, and measurable business impact.
           </p>
         </div>
       </section>

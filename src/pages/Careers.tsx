@@ -21,13 +21,13 @@ const Careers = () => {
         <div className="reveal">
           <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Careers</p>
           <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[720px] mb-6">
-            Work on problems that shape how organizations operate
+            Build technology that carries real consequence
           </h1>
           <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            We are building a team of engineers, security specialists, and operators who want to do the most meaningful work of their careers.
+            We are building a team of engineers, security specialists, and operators who choose hard problems and high standards.
           </p>
           <p className="text-slate text-[16px] max-w-[760px] leading-relaxed mt-5">
-            At Harlow Digital, you will ship systems that carry real consequence: platforms that serve citizens, security controls that protect institutions, and infrastructure that keeps organizations running. We value clear thinking, technical depth, urgency, and ownership.
+            At Harlow Digital, you will ship systems that matter: platforms that serve citizens, controls that protect institutions, and infrastructure that keeps mission-critical operations running. We value clear thinking, technical depth, urgency, and ownership.
           </p>
         </div>
       </section>
