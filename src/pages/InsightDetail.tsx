@@ -7,6 +7,53 @@ import Footer from "@/components/Footer";
 import { getInsightBySlug } from "@/lib/cms-api";
 import { getSiteOrigin, ogImageUrl } from "@/lib/site-url";
 
+const normalizeBodyText = (input: string) =>
+  input
+    .replace(/\r\n/g, "\n")
+    .replace(/''/g, "'")
+    .trim();
+
+const isHeadingBlock = (block: string) =>
+  /^[A-Z][A-Za-z0-9\s&:,'"-]{4,90}$/.test(block) && !/[.!?]$/.test(block);
+
+const renderBodyBlocks = (body: string) => {
+  const blocks = normalizeBodyText(body)
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  return blocks.map((block, i) => {
+    if (isHeadingBlock(block)) {
+      return (
+        <h2 key={`h-${i}`} className="font-head text-[22px] md:text-[26px] font-bold text-foreground mt-10 mb-4">
+          {block}
+        </h2>
+      );
+    }
+
+    const numbered = block
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .filter((l) => /^\d+\)\s+/.test(l));
+    if (numbered.length >= 2) {
+      return (
+        <ol key={`ol-${i}`} className="list-decimal pl-6 mb-5 space-y-2 text-slate text-[15px] leading-[1.8]">
+          {numbered.map((item, idx) => (
+            <li key={`li-${idx}`}>{item.replace(/^\d+\)\s+/, "")}</li>
+          ))}
+        </ol>
+      );
+    }
+
+    return (
+      <p key={`p-${i}`} className="text-slate text-[15px] leading-[1.8] mb-5">
+        {block}
+      </p>
+    );
+  });
+};
+
 const InsightDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const siteOrigin = getSiteOrigin();
@@ -101,15 +148,11 @@ const InsightDetail = () => {
             </h1>
             {post.excerpt && (
               <p className="text-slate text-lg leading-relaxed mb-10 border-l-2 border-cyan/40 pl-4">
-                {post.excerpt}
+                {post.excerpt.replace(/''/g, "'")}
               </p>
             )}
             <div className="max-w-none">
-              {post.body.split("\n\n").map((para, i) => (
-                <p key={i} className="text-slate text-[15px] leading-[1.8] mb-5">
-                  {para}
-                </p>
-              ))}
+              {renderBodyBlocks(post.body)}
             </div>
           </>
         )}

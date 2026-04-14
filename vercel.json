@@ -1,6 +1,39 @@
 {
   "rewrites": [
     {
+      "source": "/insights/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|SkypeUriPreview).*"
+        }
+      ],
+      "destination": "/api/og?type=insights&slug=:slug&path=/insights/:slug"
+    },
+    {
+      "source": "/news/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|SkypeUriPreview).*"
+        }
+      ],
+      "destination": "/api/og?type=news&slug=:slug&path=/news/:slug"
+    },
+    {
+      "source": "/whitepapers/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|Slackbot|Discordbot|TelegramBot|SkypeUriPreview).*"
+        }
+      ],
+      "destination": "/api/og?type=whitepapers&slug=:slug&path=/whitepapers/:slug"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
