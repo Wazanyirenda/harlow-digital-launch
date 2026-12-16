@@ -1,5 +1,6 @@
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import CTABanner from "@/components/CTABanner";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { Star, CheckCircle, Lightbulb, TrendUp } from "@phosphor-icons/react";
@@ -10,6 +11,33 @@ const stats = [
   { value: 20, label: "Projects delivered", suffix: "+" },
   { value: 5, label: "Team members", suffix: "+" },
   { value: 5, label: "Years of excellence", suffix: "" },
+];
+
+const credentials = [
+  { k: "OSCP", v: "Offensive Security Certified Professional" },
+  { k: "CREST", v: "Registered penetration tester" },
+  { k: "CEH", v: "Certified Ethical Hacker" },
+  { k: "ISO 27001", v: "Lead Implementer" },
+  { k: "AWS", v: "Solutions Architect – Associate" },
+  { k: "Azure", v: "Administrator Associate" },
+];
+
+const locations = [
+  {
+    city: "Lusaka, Zambia",
+    role: "Headquarters",
+    note: "Delivery, engineering and client teams. Registered and operating under Zambian law.",
+  },
+  {
+    city: "Sub-Saharan Africa",
+    role: "Regional delivery",
+    note: "Engagements across the region, with remote and on-site delivery depending on what the work requires.",
+  },
+  {
+    city: "United Arab Emirates",
+    role: "Gulf operations",
+    note: "Serving clients with Gulf operations and cross-border data residency requirements.",
+  },
 ];
 
 const values = [
@@ -58,7 +86,7 @@ const CountUpStat = ({ target, suffix = "" }: { target: number; suffix?: string 
   }, [target]);
 
   return (
-    <div ref={statRef} className="font-head text-[38px] md:text-[44px] font-extrabold text-cyan leading-none">
+    <div ref={statRef} className="font-head text-[2.5rem] font-extrabold leading-none text-brand md:text-[2.75rem]">
       {count}
       {suffix}
     </div>
@@ -69,85 +97,163 @@ const About = () => {
   useScrollReveal();
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-paper">
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
-        <div className="reveal">
-          <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">About us</p>
-          <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[700px] mb-6">
-            Building systems for the next decade, not the next quarter
-          </h1>
-          <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We engineer critical digital capability for organizations operating where failure is expensive and speed matters.
-          </p>
-          <p className="text-slate text-[17px] max-w-[760px] leading-relaxed mt-5">
-            Our work spans public institutions, private enterprises, and ambitious teams that expect measurable performance. From cybersecurity and cloud operations to enterprise systems and digital platforms, we deliver outcomes that compound: faster execution, lower risk, and stronger decision quality.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About us"
+        title="Building systems for the next decade, not the next quarter"
+        description="Harlow Digital is a technology consultancy headquartered in Lusaka, Zambia. We engineer critical digital capability for organizations operating where failure is expensive and speed matters."
+      >
+        <p className="mt-5 max-w-[48rem] text-base leading-relaxed text-slate">
+          Our work spans public institutions, private enterprises, and ambitious
+          teams that expect measurable performance. From cybersecurity and cloud
+          operations to enterprise systems and digital platforms, we deliver
+          outcomes that compound: faster execution, lower risk, and stronger
+          decision quality.
+        </p>
+      </PageHero>
 
       {/* Story */}
-      <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-20">
-        <div className="grid md:grid-cols-2 gap-10 md:gap-14">
-          <div className="reveal reveal-left">
-            <h2 className="font-head text-[28px] font-bold text-foreground mb-4">What we are building</h2>
-            <p className="text-slate text-[15px] leading-relaxed mb-4">
-              We believe the next decade will belong to organizations that can execute with precision at scale. That is why we build infrastructure and platforms that remain stable under pressure, secure by default, and ready for rapid growth.
-            </p>
-            <p className="text-slate text-[15px] leading-relaxed">
-              Our approach combines technical depth with operational rigor. We work directly with leadership and delivery teams to map hard constraints, prioritize high-leverage moves, and execute with discipline.
-            </p>
-          </div>
-          <div className="reveal reveal-right border border-border rounded-lg bg-white/[0.02] p-7 md:p-8">
-            <h3 className="font-head text-[18px] font-bold text-foreground mb-4">How we work</h3>
-            <ul className="space-y-3 text-slate text-[14px] leading-relaxed">
-              <li>We start with business priorities, then align architecture and delivery to those priorities.</li>
-              <li>We design for resilience, observability, and security from the first decision.</li>
-              <li>We ship reliable systems, not slide decks.</li>
-              <li>We transfer capability to your teams so performance continues long after launch.</li>
-            </ul>
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-14">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+            <div className="reveal">
+              <p className="eyebrow mb-4 text-sage-deep">Our thesis</p>
+              <h2 className="mb-5 text-h2 text-foreground">What we are building</h2>
+              <p className="mb-4 text-base leading-relaxed text-slate">
+                We believe the next decade will belong to organizations that can
+                execute with precision at scale. That is why we build
+                infrastructure and platforms that remain stable under pressure,
+                secure by default, and ready for rapid growth.
+              </p>
+              <p className="text-base leading-relaxed text-slate">
+                Our approach combines technical depth with operational rigor. We
+                work directly with leadership and delivery teams to map hard
+                constraints, prioritize high-leverage moves, and execute with
+                discipline.
+              </p>
+            </div>
+
+            <div className="reveal reveal-right on-ink block block-ink p-7 md:p-9">
+              <h3 className="mb-6 text-h3 text-white">How we work</h3>
+              <ul>
+                {[
+                  "We start with business priorities, then align architecture and delivery to those priorities.",
+                  "We design for resilience, observability, and security from the first decision.",
+                  "We ship reliable systems, not slide decks.",
+                  "We transfer capability to your teams so performance continues long after launch.",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="border-t border-white/15 py-4 text-small leading-relaxed text-white/80 last:border-b"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Stats */}
-      <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {stats.map((s, i) => (
-            <div
-              key={i}
-              className={`reveal reveal-up d${(i % 4) + 1} relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.01] p-6 md:p-7`}
-            >
-              <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-cyan/80 to-blue/30" />
-              <div className="mb-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-cyan/30 bg-cyan/10 text-cyan text-[12px] font-semibold">
-                {i + 1}
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-12">
+          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={i}
+                className={`reveal reveal-up d${(i % 4) + 1} bg-white p-6 md:p-8`}
+              >
+                <CountUpStat target={s.value} suffix={s.suffix} />
+                <div className="mt-2 text-small text-slate-2">{s.label}</div>
               </div>
-              <CountUpStat target={s.value} suffix={s.suffix} />
-              <div className="mt-2 text-slate text-[14px]">{s.label}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Values — hairline grid with icons */}
-      <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-24">
-        <h2 className="font-head text-[28px] font-bold text-foreground mb-2 reveal">Our values</h2>
-        <div className="w-10 h-[3px] bg-cyan mb-10 reveal reveal-left" />
-        <div className="grid md:grid-cols-2 gap-px bg-white/[0.07]">
-          {values.map((v, i) => (
-            <div
-              key={i}
-              className={`reveal reveal-up d${(i % 2) + 1} bg-[hsl(var(--navy))] hover:bg-white/5 transition-colors p-10 group`}
-            >
-              <div className="flex items-start gap-3 mb-3">
-                <v.Icon size={20} weight="duotone" className="text-cyan shrink-0 mt-0.5" />
-                <h3 className="font-head text-[14px] font-bold uppercase tracking-wider text-foreground">{v.title}</h3>
+      {/* Values */}
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-14">
+          <p className="eyebrow reveal mb-4 text-sage-deep">What we stand for</p>
+          <h2 className="reveal mb-10 text-h2 text-foreground">Our values</h2>
+
+          <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+            {values.map((v, i) => (
+              <div
+                key={i}
+                className={`reveal reveal-up d${(i % 2) + 1} group bg-white p-8 transition-colors hover:bg-paper-2 md:p-10`}
+              >
+                <span className="mb-4 inline-flex font-mono text-[0.6875rem] tracking-[0.1em] text-slate-2">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mb-2.5 text-h4 text-foreground">{v.title}</h3>
+                <p className="text-small leading-relaxed text-slate">{v.desc}</p>
               </div>
-              <p className="text-slate/70 text-[14px] leading-relaxed pl-8">{v.desc}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Credentials */}
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-14">
+          <div className="grid gap-10 lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16">
+            <div className="reveal">
+              <p className="eyebrow mb-4 text-sage-deep">Credentials</p>
+              <h2 className="mb-5 text-h2 text-foreground">
+                The people on your engagement are named before you sign.
+              </h2>
+              <p className="text-base leading-relaxed text-slate">
+                We will tell you who is doing the work, what they hold, and what
+                they have done before. Certifications are a floor, not a
+                finish — but in security they are the floor clients are right to
+                insist on.
+              </p>
             </div>
-          ))}
+
+            <dl className="reveal d1">
+              {credentials.map((c) => (
+                <div
+                  key={c.k}
+                  className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-border py-4 last:border-b"
+                >
+                  <dt className="font-mono text-small tracking-[0.04em] text-foreground">
+                    {c.k}
+                  </dt>
+                  <dd className="text-small text-slate">{c.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Where we work */}
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-14">
+          <p className="eyebrow reveal mb-4 text-sage-deep">Where we work</p>
+          <h2 className="reveal mb-10 max-w-[26ch] text-h2 text-foreground">
+            Three markets, one delivery standard.
+          </h2>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {locations.map((loc, i) => (
+              <div
+                key={loc.city}
+                className={`reveal reveal-up d${i + 1} block border border-border p-7`}
+              >
+                <span className="mb-4 inline-flex font-mono text-[0.6875rem] tracking-[0.1em] text-slate-2">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mb-1 text-h4 text-foreground">{loc.city}</h3>
+                <p className="mb-3 text-meta text-sage-deep">{loc.role}</p>
+                <p className="text-small leading-relaxed text-slate">{loc.note}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -15,7 +15,7 @@ const LatestNews = () => {
   const featured = items[0];
 
   return (
-    <section id="news" className="px-6 md:px-[60px] py-20 border-b border-border grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start">
+    <section id="news" className="container-site section-y border-b border-border grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 items-start">
       <div>
         <h2 className="reveal font-head text-[clamp(20px,2.8vw,32px)] font-extrabold tracking-tight text-foreground mb-8">
           Latest news
@@ -39,7 +39,7 @@ const LatestNews = () => {
               <h4 className="font-head text-[15px] font-bold text-foreground leading-snug tracking-tight mb-1.5 group-hover:text-cyan transition-colors">
                 {item.title}
               </h4>
-              <p className="text-[13px] font-light text-slate leading-relaxed line-clamp-2">
+              <p className="text-small leading-relaxed text-slate-2 line-clamp-2">
                 {item.excerpt ?? `${item.body.slice(0, 120)}…`}
               </p>
             </Link>
@@ -65,7 +65,7 @@ const LatestNews = () => {
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               ) : (
-                <div className="bg-gradient-to-br from-navy-3 to-blue w-full h-full flex items-center justify-center">
+                <div className="bg-navy-3 w-full h-full flex items-center justify-center">
                   <Buildings size={64} weight="duotone" className="text-cyan/60" />
                 </div>
               )}

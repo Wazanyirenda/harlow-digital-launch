@@ -54,7 +54,7 @@ const Accessibility = () => (
     <SiteHeader />
 
     {/* Hero */}
-    <section className="pt-24 pb-12 md:pt-32 md:pb-16 px-6 md:px-[60px] max-w-[1400px] mx-auto border-b border-border">
+    <section className="pt-24 pb-12 md:pt-32 md:pb-16 container-site border-b border-border">
       <p className="text-cyan text-[12px] font-semibold tracking-[0.16em] uppercase mb-3">Legal</p>
       <h1 className="font-head text-[38px] md:text-[52px] font-extrabold leading-[1.08] text-foreground max-w-[640px] mb-4">
         Accessibility Statement
@@ -62,10 +62,10 @@ const Accessibility = () => (
       <p className="text-slate text-[15px] max-w-[560px] leading-relaxed">
         Harlow Digital is committed to ensuring our website is accessible to everyone, regardless of ability or technology used to browse.
       </p>
-      <p className="text-slate/50 text-[12px] mt-6">Last reviewed: 8 April 2026</p>
+      <p className="text-slate-2 text-[12px] mt-6">Last reviewed: 8 April 2026</p>
     </section>
 
-    <div className="max-w-[800px] mx-auto px-6 md:px-[60px] py-16 md:py-20 space-y-14">
+    <div className="max-w-[800px] mx-auto container-site section-y-sm md:py-20 space-y-14">
 
       {/* Standards grid */}
       <div>
@@ -74,7 +74,7 @@ const Accessibility = () => (
         </h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {standards.map((s) => (
-            <div key={s.label} className="border border-border rounded-lg p-5 bg-white/[0.02] flex gap-4">
+            <div key={s.label} className="surface p-5 flex gap-4">
               <CheckCircle
                 size={18}
                 weight="duotone"
@@ -117,12 +117,12 @@ const Accessibility = () => (
           <div className="flex flex-wrap gap-3 text-[13px]">
             <a
               href="mailto:hello@harlowdigital.com?subject=Accessibility%20feedback"
-              className="inline-flex items-center gap-2 font-semibold text-foreground bg-blue hover:bg-blue-2 px-4 py-2 rounded-md transition-colors"
+              className="btn btn-primary"
             >
               <EnvelopeSimple size={14} />
               Email us
             </a>
-            <div className="inline-flex items-center gap-2 text-slate/60 text-[12px]">
+            <div className="inline-flex items-center gap-2 text-slate-2 text-[12px]">
               <Clock size={13} />
               We aim to respond within 5 business days
             </div>

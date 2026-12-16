@@ -78,7 +78,7 @@ const InsideStories = () => {
         href={readMore}
         target="_blank"
         rel="noreferrer"
-        className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground border border-foreground/30 rounded-full px-5 py-2.5 hover:border-cyan hover:text-cyan transition-all group"
+        className="btn btn-secondary group"
       >
         Read more
         <ArrowRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
@@ -86,21 +86,21 @@ const InsideStories = () => {
     ) : (
       <Link
         to={readMore}
-        className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground border border-foreground/30 rounded-full px-5 py-2.5 hover:border-cyan hover:text-cyan transition-all group"
+        className="btn btn-secondary group"
       >
         Read more
         <ArrowRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
       </Link>
     )
   ) : (
-    <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-foreground/50 border border-foreground/15 rounded-full px-5 py-2.5 cursor-default">
+    <span className="btn btn-secondary pointer-events-none opacity-50">
       Read more
       <ArrowRight size={14} weight="bold" />
     </span>
   );
 
   return (
-    <section id="stories" className="px-6 md:px-[60px] py-20 border-b border-border">
+    <section id="stories" className="container-site section-y border-b border-border">
       <h2 className="reveal font-head text-[clamp(20px,2.8vw,32px)] font-extrabold tracking-tight text-foreground mb-8">
         Recent client stories
       </h2>
@@ -159,7 +159,7 @@ const InsideStories = () => {
           }`}
           style={{ background: "rgba(4,8,20,0.82)", backdropFilter: "blur(12px)", padding: "clamp(20px,3vw,36px)" }}
         >
-          <span className="block text-[11px] font-semibold tracking-[0.14em] uppercase text-cyan mb-3">
+          <span className="block eyebrow mb-3">
             {s.tag}
           </span>
           <h3
@@ -168,7 +168,7 @@ const InsideStories = () => {
           >
             {s.title}
           </h3>
-          <p className="text-slate text-[14px] leading-relaxed mb-6">{s.description}</p>
+          <p className="text-small leading-relaxed text-slate-2 mb-6">{s.description}</p>
           {ReadMoreBtn}
         </div>
 

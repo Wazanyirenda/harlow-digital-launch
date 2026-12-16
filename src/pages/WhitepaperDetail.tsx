@@ -103,7 +103,7 @@ const WhitepaperDetail = () => {
                 href={paper.pdf_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex mt-8 items-center gap-2 text-[13px] font-semibold text-foreground border border-foreground/30 rounded-full px-5 py-2.5 hover:border-cyan hover:text-cyan transition-all"
+                className="btn btn-secondary mt-8"
               >
                 Download PDF
               </a>

@@ -51,7 +51,7 @@ const CareerDetail = () => {
             </div>
             <a
               href={`mailto:careers@harlowdigital.com?subject=Application: ${encodeURIComponent(job.title)}`}
-              className="inline-flex items-center gap-2 font-semibold text-foreground bg-blue px-7 py-3 rounded-sm hover:bg-blue-2 transition-colors"
+              className="btn btn-primary"
             >
               Apply by email
             </a>

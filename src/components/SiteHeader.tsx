@@ -1,61 +1,32 @@
-import { useEffect, useState } from "react";
-import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
-import { cn } from "@/lib/utils";
 
-/** Pixels from top — TopBar only shows when scroll is at or above the fold */
-const TOP_THRESHOLD = 8;
-
-const NAV_H = "5rem";
-const TOPBAR_H = "2.5rem";
+interface SiteHeaderProps {
+  /**
+   * Let the page's own hero run full-bleed underneath the header, so the nav
+   * capsule floats over it. Used on the homepage, where the hero is video.
+   */
+  overlay?: boolean;
+}
 
 /**
- * Fixed site header: main nav stays pinned; TopBar collapses after scrolling down
- * and only shows again at the very top. Spacer tracks header height.
+ * Fixed site header. The nav is a floating capsule and the only chrome above
+ * the content — the old contact strip is gone, since the same details sit in
+ * the footer and it broke the run of rounded blocks.
  */
-const SiteHeader = () => {
-  const [topBarVisible, setTopBarVisible] = useState(true);
+const SiteHeader = ({ overlay = false }: SiteHeaderProps) => (
+  <>
+    <header className="fixed inset-x-0 top-0 z-[100] flex w-full min-w-0 max-w-full flex-col overflow-x-clip pt-[env(safe-area-inset-top,0px)]">
+      <Navbar overlay={overlay} />
+    </header>
 
-  useEffect(() => {
-    const sync = () => {
-      const y = Math.max(0, window.scrollY);
-      setTopBarVisible(y <= TOP_THRESHOLD);
-    };
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
-  }, []);
-
-  useEffect(() => {
-    queueMicrotask(() => window.dispatchEvent(new Event("resize")));
-  }, [topBarVisible]);
-
-  const spacerHeight = topBarVisible
-    ? `calc(${TOPBAR_H} + ${NAV_H} + env(safe-area-inset-top, 0px))`
-    : `calc(${NAV_H} + env(safe-area-inset-top, 0px))`;
-
-  return (
-    <>
-      <header className="fixed inset-x-0 top-0 z-[100] flex w-full max-w-full min-w-0 flex-col overflow-x-clip pt-[env(safe-area-inset-top,0px)]">
-        <div
-          className={cn(
-            "grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out",
-            topBarVisible ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-          )}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <TopBar />
-          </div>
-        </div>
-        <Navbar />
-      </header>
+    {!overlay && (
       <div
         aria-hidden
-        className="pointer-events-none shrink-0 transition-[height] duration-300 ease-out"
-        style={{ height: spacerHeight }}
+        className="pointer-events-none shrink-0"
+        style={{ height: "calc(5rem + env(safe-area-inset-top, 0px))" }}
       />
-    </>
-  );
-};
+    )}
+  </>
+);
 
 export default SiteHeader;

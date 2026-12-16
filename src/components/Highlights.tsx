@@ -11,14 +11,14 @@ const Highlights = () => {
   if (posts.length === 0) return null;
 
   return (
-    <section id="highlights" className="px-6 md:px-[60px] py-20 border-b border-border">
+    <section id="highlights" className="container-site section-y border-b border-border">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-        <h2 className="reveal font-head text-[clamp(22px,2.6vw,34px)] font-bold tracking-tight text-foreground">
+        <h2 className="reveal font-display text-h2 text-foreground">
           Highlights
         </h2>
         <Link
           to="/highlights"
-          className="reveal text-[13px] font-semibold text-cyan hover:underline"
+          className="reveal link-arrow text-meta"
         >
           View all →
         </Link>
@@ -39,12 +39,12 @@ const Highlights = () => {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-navy-2 via-navy-3 to-blue/25 flex items-center justify-center px-4">
-                    <span className="text-center text-[13px] font-medium text-slate/50 line-clamp-3">{card.title}</span>
+                  <div className="w-full h-full bg-navy-3 flex items-center justify-center px-4">
+                    <span className="text-center text-[13px] font-medium text-slate-2 line-clamp-3">{card.title}</span>
                   </div>
                 )}
               </div>
-              <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-cyan mb-2">
+              <span className="eyebrow mb-2">
                 {card.category}
               </span>
               <h3
@@ -53,10 +53,10 @@ const Highlights = () => {
               >
                 {card.title}
               </h3>
-              <p className="text-[13px] font-light text-slate leading-relaxed line-clamp-3">
+              <p className="text-small leading-relaxed text-slate-2 line-clamp-3">
                 {card.description}
               </p>
-              <span className="mt-3 text-[13px] font-semibold text-cyan">Read more →</span>
+              <span className="link-arrow mt-5 text-meta">Read more →</span>
             </Link>
         ))}
       </div>

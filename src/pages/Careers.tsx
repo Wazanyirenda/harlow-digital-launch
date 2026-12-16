@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import CTABanner from "@/components/CTABanner";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { listCareers } from "@/lib/cms-api";
@@ -17,22 +18,18 @@ const Careers = () => {
     <div className="min-h-screen">
       <SiteHeader />
 
-      <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
-        <div className="reveal">
-          <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Careers</p>
-          <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[720px] mb-6">
-            Build technology that carries real consequence
-          </h1>
-          <p className="text-slate text-[18px] max-w-[600px] leading-relaxed">
-            We are building a team of engineers, security specialists, and operators who choose hard problems and high standards.
-          </p>
-          <p className="text-slate text-[16px] max-w-[760px] leading-relaxed mt-5">
+      <PageHero
+        eyebrow="Careers"
+        title="Build technology that carries real consequence"
+        description="We are building a team of engineers, security specialists, and operators who choose hard problems and high standards."
+      >
+        <p className="text-slate text-[16px] max-w-[760px] leading-relaxed mt-5">
             At Harlow Digital, you will ship systems that matter: platforms that serve citizens, controls that protect institutions, and infrastructure that keeps mission-critical operations running. We value clear thinking, technical depth, urgency, and ownership.
           </p>
-        </div>
-      </section>
+      </PageHero>
 
-      <section className="px-6 md:px-[60px] max-w-[900px] mx-auto pb-24">
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-12">
         <h2 className="font-head text-2xl font-bold text-foreground mb-8">Open positions</h2>
         {isLoading && <p className="text-slate">Loading…</p>}
         {!isLoading && roles.length === 0 && (
@@ -45,10 +42,10 @@ const Careers = () => {
             <li key={job.id} className={`reveal d${(i % 3) + 1} border-b border-border`}>
               <Link
                 to={`/careers/${job.slug}`}
-                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-8 group hover:bg-navy-2/40 -mx-4 px-4 transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-8 group hover:bg-navy-2 -mx-4 px-4 transition-colors"
               >
                 <div>
-                  <h3 className="font-head text-lg font-bold text-foreground group-hover:text-cyan transition-colors">
+                  <h3 className="font-head text-h4 font-semibold text-foreground group-hover:text-cyan transition-colors">
                     {job.title}
                   </h3>
                   <p className="text-slate text-[14px] mt-1">
@@ -57,11 +54,12 @@ const Careers = () => {
                     {job.employment_type ? ` · ${job.employment_type}` : ""}
                   </p>
                 </div>
-                <span className="text-cyan text-[13px] font-semibold shrink-0">View role →</span>
+                <span className="link-arrow shrink-0 text-meta">View role →</span>
               </Link>
             </li>
           ))}
         </ul>
+        </div>
       </section>
 
       <CTABanner />

@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import EmptyState from "@/components/EmptyState";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { isSupabaseConfigured, listWhitepapers } from "@/lib/cms-api";
 import { getSiteOrigin } from "@/lib/site-url";
@@ -38,22 +40,17 @@ const Whitepapers = () => {
       </Helmet>
 
       <SiteHeader />
-      <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
-        <div className="reveal">
-          <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">White papers</p>
-          <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[760px] mb-6">
-            Research and practical frameworks for technology leaders
-          </h1>
-          <p className="text-slate text-[18px] max-w-[620px] leading-relaxed">
-            Explore downloadable briefs and research insights for teams planning secure, scalable digital growth.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="White papers"
+        title="Research and practical frameworks for technology leaders"
+        description="Explore downloadable briefs and research insights for teams planning secure, scalable digital growth."
+      />
 
-      <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-24">
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-12">
         {isLoading && <p className="text-slate">Loading...</p>}
         {!isLoading && !cmsConfigured && (
-          <div className="reveal bg-navy-2/40 border border-border rounded p-6 mb-6">
+          <div className="reveal surface p-6 mb-6">
             <p className="text-foreground font-medium mb-1">CMS not connected</p>
             <p className="text-slate text-[14px]">Set Supabase env vars to load white papers from the CMS.</p>
           </div>
@@ -62,7 +59,7 @@ const Whitepapers = () => {
           <p className="text-rose-300 text-[14px] mb-6">Unable to load white papers from Supabase right now.</p>
         )}
         {!isLoading && cmsConfigured && !isError && papers.length === 0 && (
-          <p className="text-slate text-[14px] mb-6">No white papers published yet.</p>
+          <EmptyState title="Our research library is being prepared." body="In-depth papers on security posture, cloud migration and digital operations will be published here." />
         )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -70,7 +67,7 @@ const Whitepapers = () => {
             <Link
               key={paper.id}
               to={`/whitepapers/${paper.slug}`}
-              className={`reveal reveal-up d${(i % 3) + 1} group border border-border rounded-lg p-5 bg-navy-2/40 hover:bg-navy-2/70 transition-colors`}
+              className={`reveal reveal-up d${(i % 3) + 1} group surface surface-interactive p-5`}
             >
               <div className="h-[200px] rounded mb-5 overflow-hidden bg-navy-2">
                 {paper.cover_image_url ? (
@@ -80,7 +77,7 @@ const Whitepapers = () => {
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-navy-2 via-navy-3 to-cyan/30 group-hover:scale-[1.03] transition-transform duration-500" />
+                  <div className="w-full h-full bg-navy-3 group-hover:scale-[1.03] transition-transform duration-500" />
                 )}
               </div>
               <div className="flex items-center gap-3 mb-2">
@@ -94,11 +91,12 @@ const Whitepapers = () => {
               <h3 className="font-head text-[20px] font-bold text-foreground mb-2 group-hover:text-cyan transition-colors">
                 {paper.title}
               </h3>
-              <p className="text-slate text-[14px] leading-relaxed line-clamp-3">
+              <p className="text-small leading-relaxed text-slate-2 line-clamp-3">
                 {paper.summary ?? paper.body.slice(0, 160)}
               </p>
             </Link>
           ))}
+        </div>
         </div>
       </section>
       <Footer />

@@ -56,71 +56,88 @@ const socials = [
 ];
 
 const Footer = () => (
-  <footer className="bg-navy-2 border-t border-border px-6 md:px-[60px] pt-16 pb-10">
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-8 md:gap-10 mb-14">
-      <div>
-        <Link to="/" className="inline-block mb-4">
-          <img
-            src="/logo-transparent.png"
-            alt="Harlow Digital"
-            className="h-9 w-auto max-w-[200px] object-left object-contain"
-            width={200}
-            height={36}
-          />
-        </Link>
-        <p className="text-[13px] font-light text-slate leading-[1.75] mb-6 max-w-[240px]">
-          We build technology that helps organizations operate, compete, and grow in the digital economy.
-        </p>
-        <div className="flex gap-2">
-          {socials.map(({ Icon, label }) => (
-            <a
-              key={label}
-              href="#"
-              aria-label={label}
-              className="w-[42px] h-[42px] border border-border rounded-sm flex items-center justify-center text-slate cursor-pointer hover:border-cyan hover:text-cyan transition-colors"
-            >
-              <Icon size={20} weight="regular" />
-            </a>
-          ))}
+  <footer className="shell pb-[var(--shell)] pt-3">
+    <div className="block block-ink on-ink mx-auto max-w-[var(--container)] p-8 md:p-12 lg:p-14">
+      <div className="mb-14 grid gap-10 sm:grid-cols-2 md:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="max-w-[20rem]">
+          <Link to="/" className="mb-6 inline-block">
+            <img
+              src="/logo-white.png"
+              alt="Harlow Digital"
+              className="h-8 w-auto max-w-[180px] object-contain object-left"
+              width={180}
+              height={32}
+            />
+          </Link>
+          <p className="mb-7 text-small leading-relaxed text-white/75">
+            We build technology that helps organizations operate, compete, and
+            grow in the digital economy.
+          </p>
+
+          <div className="flex gap-2.5">
+            {socials.map(({ Icon, label }) => (
+              <a key={label} href="#" aria-label={label} className="btn-circle">
+                <Icon size={16} weight="regular" />
+              </a>
+            ))}
+          </div>
         </div>
+
+        {footerCols.slice(0, 3).map((col) => (
+          <div key={col.title}>
+            <h5 className="mb-5 text-h4 text-white">{col.title}</h5>
+            <ul className="flex flex-col gap-2.5">
+              {col.links.map((link) => (
+                <li key={link.label}>
+                  {link.href.startsWith("http") || link.href.startsWith("mailto:") ? (
+                    <a
+                      href={link.href}
+                      className="text-small text-white/75 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      to={link.href}
+                      className="text-small text-white/75 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
-      {footerCols.map((col) => (
-        <div key={col.title}>
-          <h5 className="font-head text-[11px] font-extrabold tracking-[0.12em] uppercase text-foreground/80 mb-5">
-            {col.title}
-          </h5>
-          <ul className="flex flex-col gap-2.5">
-            {col.links.map((link) => (
-              <li key={link.label}>
-                {link.href.startsWith("http") || link.href.startsWith("mailto:") ? (
-                  <a href={link.href} className="text-[13px] text-slate hover:text-foreground transition-colors">
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link to={link.href} className="text-[13px] text-slate hover:text-foreground transition-colors">
-                    {link.label}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+      <div className="arch-rule mb-6" />
 
-    <div className="flex flex-wrap items-center justify-between pt-6 border-t border-border gap-4">
-      <p className="text-[12px] text-slate-2">© 2026 Harlow Digital. All rights reserved.</p>
-      <div className="flex gap-5">
-        {[
-          { label: "Privacy Policy", to: "/privacy-policy" },
-          { label: "Cookie Policy", to: "/cookie-policy" },
-          { label: "Accessibility", to: "/accessibility" },
-        ].map((l) => (
-          <Link key={l.to} to={l.to} className="text-[12px] text-slate-2 hover:text-slate transition-colors">
-            {l.label}
-          </Link>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-meta text-white/80">
+          © {new Date().getFullYear()} Harlow Digital. All rights reserved.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a
+            href="mailto:hello@harlowdigital.com"
+            className="text-meta text-white/75 transition-colors hover:text-white"
+          >
+            hello@harlowdigital.com
+          </a>
+          {[
+            { label: "Privacy", to: "/privacy-policy" },
+            { label: "Cookies", to: "/cookie-policy" },
+            { label: "Accessibility", to: "/accessibility" },
+          ].map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="text-meta text-white/80 transition-colors hover:text-white"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   </footer>
