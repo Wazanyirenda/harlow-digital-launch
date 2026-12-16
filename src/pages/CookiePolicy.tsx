@@ -57,7 +57,7 @@ const CookiePolicy = () => (
     <SiteHeader />
 
     {/* Hero */}
-    <section className="pt-24 pb-12 md:pt-32 md:pb-16 px-6 md:px-[60px] max-w-[1400px] mx-auto border-b border-border">
+    <section className="pt-24 pb-12 md:pt-32 md:pb-16 container-site border-b border-border">
       <p className="text-cyan text-[12px] font-semibold tracking-[0.16em] uppercase mb-3">Legal</p>
       <h1 className="font-head text-[38px] md:text-[52px] font-extrabold leading-[1.08] text-foreground max-w-[640px] mb-4">
         Cookie Policy
@@ -65,32 +65,32 @@ const CookiePolicy = () => (
       <p className="text-slate text-[15px] max-w-[540px] leading-relaxed">
         This policy explains how Harlow Digital uses cookies and similar technologies on our website.
       </p>
-      <p className="text-slate/50 text-[12px] mt-6">Last updated: 8 April 2026</p>
+      <p className="text-slate-2 text-[12px] mt-6">Last updated: 8 April 2026</p>
     </section>
 
-    <div className="max-w-[800px] mx-auto px-6 md:px-[60px] py-16 md:py-20 space-y-12">
+    <div className="max-w-[800px] mx-auto container-site section-y-sm md:py-20 space-y-12">
 
       {/* Cookie type cards */}
       <div>
         <h2 className="font-head text-[17px] font-bold text-foreground mb-6">Cookie categories we use</h2>
         <div className="space-y-3">
           {cookieTypes.map((ct) => (
-            <div key={ct.name} className="border border-border rounded-lg p-5 bg-white/[0.02]">
+            <div key={ct.name} className="surface p-5">
               <div className="flex items-center gap-3 mb-2">
                 <h3 className="font-head font-semibold text-[14px] text-foreground">{ct.name}</h3>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                     ct.required
                       ? "bg-emerald-500/12 text-emerald-400"
-                      : "bg-white/5 text-slate/60"
+                      : "bg-navy-3 text-slate-2"
                   }`}
                 >
                   {ct.required ? "Always on" : "Optional"}
                 </span>
               </div>
               <p className="text-slate text-[13px] leading-relaxed mb-2">{ct.desc}</p>
-              <p className="text-slate/50 text-[12px]">
-                <span className="font-medium text-slate/70">Examples: </span>
+              <p className="text-slate-2 text-[12px]">
+                <span className="font-medium text-slate-2">Examples: </span>
                 {ct.examples}
               </p>
             </div>

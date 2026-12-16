@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
+import EmptyState from "@/components/EmptyState";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "@phosphor-icons/react";
 import { isSupabaseConfigured, listInsightPosts } from "@/lib/cms-api";
@@ -39,22 +41,17 @@ const Insights = () => {
       </Helmet>
       <SiteHeader />
 
-      <section className="py-24 md:py-32 px-6 md:px-[60px] max-w-[1400px] mx-auto">
-        <div className="reveal">
-          <p className="text-cyan text-[13px] font-medium tracking-widest uppercase mb-4">Insights</p>
-          <h1 className="font-head text-[40px] md:text-[56px] font-extrabold leading-[1.1] text-foreground max-w-[700px] mb-6">
-            Ideas that shape the future of business
-          </h1>
-          <p className="text-slate text-[18px] max-w-[560px] leading-relaxed">
-            Explore our latest thought leadership, research, and expert perspectives on the issues driving digital change across regions.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Insights"
+        title="Ideas that shape the future of business"
+        description="Explore our latest thought leadership, research, and expert perspectives on the issues driving digital change across regions."
+      />
 
-      <section className="px-6 md:px-[60px] max-w-[1400px] mx-auto pb-24">
+      <section className="shell">
+        <div className="block block-white mx-auto mt-3 max-w-[var(--container)] p-7 md:p-10 lg:p-12">
         {isLoading && <p className="text-slate">Loading…</p>}
         {!isLoading && !cmsConfigured && (
-          <div className="reveal bg-navy-2/40 border border-border rounded p-6 mb-6">
+          <div className="reveal surface p-6 mb-6">
             <p className="text-foreground font-medium mb-1">CMS not connected</p>
             <p className="text-slate text-[14px]">
               Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to load insights from the database.
@@ -65,7 +62,7 @@ const Insights = () => {
           <p className="text-rose-300 text-[14px] mb-6">Unable to load insights from Supabase right now.</p>
         )}
         {!isLoading && cmsConfigured && !isError && posts.length === 0 && (
-          <p className="text-slate text-[14px] mb-6">No insights published yet.</p>
+          <EmptyState title="Our first insights are on the way." body="We publish research and practical guidance on security, cloud and digital operations in growth markets. Nothing is live yet — in the meantime, our security practice is the best place to start." />
         )}
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -83,7 +80,7 @@ const Insights = () => {
                     className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-navy-2 via-navy-3 to-blue/30 group-hover:scale-[1.04] transition-transform duration-500" />
+                  <div className="w-full h-full bg-navy-3 group-hover:scale-[1.04] transition-transform duration-500" />
                 )}
               </div>
               <span className="text-cyan text-[12px] font-medium tracking-wider uppercase">
@@ -95,7 +92,7 @@ const Insights = () => {
               {t.published_at && (
                 <p className="text-slate-2 text-[12px] mb-2">{format(new Date(t.published_at), "MMMM d, yyyy")}</p>
               )}
-              <p className="text-slate text-[14px] leading-relaxed mb-3 line-clamp-3">
+              <p className="text-small leading-relaxed text-slate-2 mb-3 line-clamp-3">
                 {t.excerpt ?? t.body.slice(0, 160)}
               </p>
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-cyan group-hover:gap-2.5 transition-all">
@@ -103,6 +100,7 @@ const Insights = () => {
               </span>
             </Link>
           ))}
+        </div>
         </div>
       </section>
 

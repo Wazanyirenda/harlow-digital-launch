@@ -1,54 +1,42 @@
 import { ArrowRight } from "@phosphor-icons/react";
+import { Link } from "react-router-dom";
 
+/**
+ * The closing moment before the footer: one centred statement on its own
+ * slab, with a single action. Everything that used to compete for attention
+ * here — the placeholder tile, the second button, the bulleted panel — is
+ * gone, because the job of this block is to be unmissable, not informative.
+ */
 const CTABanner = () => (
-  <div className="reveal bg-navy-2 border-b border-border px-6 md:px-[60px] py-20 flex flex-col md:flex-row items-center justify-between gap-12 relative overflow-hidden">
-    {/* Radial glow */}
+  <section className="shell">
+    <div className="block block-sage relative isolate mx-auto mt-3 max-w-[var(--container)]">
     <div
-      className="absolute -top-[100px] right-[80px] w-[420px] h-[420px] pointer-events-none"
-      style={{ background: "radial-gradient(circle, rgba(27,79,216,0.12) 0%, transparent 70%)" }}
+      aria-hidden
+      className="arch-watermark left-1/2 top-1/2 h-[28rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 opacity-[0.04]"
     />
 
-    <div className="relative z-10 max-w-[520px]">
-      <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-cyan mb-3">
-        Start the conversation
-      </p>
-      <h2 className="font-head text-[clamp(22px,2.8vw,38px)] font-extrabold tracking-tight text-foreground mb-3">
-        Ready to transform your organization?
-      </h2>
-      <p className="text-[15px] font-light text-slate leading-relaxed">
-        We work with businesses, institutions, and governments across Zambia, Sub-Saharan Africa, and the UAE. Start with a free 30-minute discovery call — no jargon, no pressure, just a clear conversation about what is possible.
-      </p>
-      <a
-        href="#"
-        className="inline-flex items-center gap-2 mt-6 text-[13px] font-semibold text-foreground bg-blue px-7 py-3.5 rounded-sm cursor-pointer hover:bg-blue-2 hover:-translate-y-px transition-all group"
-      >
-        Book your free call
-        <ArrowRight size={14} weight="bold" className="group-hover:translate-x-0.5 transition-transform" />
-      </a>
-    </div>
+    <div className="relative z-10 px-8 py-16 md:px-12 md:py-24">
+      <div className="reveal mx-auto max-w-[46rem] text-center">
+        <p className="eyebrow mb-6 justify-center text-ink/80">Start the conversation</p>
 
-    <div className="w-full md:w-[300px] md:min-w-[220px] h-[200px] rounded-sm overflow-hidden flex-shrink-0 relative">
-      <div
-        className="w-full h-full flex items-center justify-center relative overflow-hidden"
-        style={{ background: "linear-gradient(135deg, hsl(224 78% 47% / 0.9), hsl(220 45% 7%))" }}
-      >
-        <div
-          className="absolute -top-[60px] -right-[60px] w-[200px] h-[200px] rounded-full"
-          style={{ border: "40px solid rgba(0,194,255,0.12)" }}
-        />
-        <div
-          className="absolute -bottom-[20px] -left-[20px] w-[120px] h-[120px] rounded-full"
-          style={{ border: "28px solid rgba(255,255,255,0.05)" }}
-        />
-        <div className="relative z-10 text-center">
-          <div className="font-head text-[11px] font-extrabold text-foreground/50 tracking-[0.14em] uppercase leading-relaxed">
-            Harlow Digital<br />Technology<br />Consultancy
-          </div>
-          <div className="w-8 h-px bg-cyan/30 mx-auto mt-3" />
-        </div>
+        <h2 className="mb-7 text-display text-ink">
+          Tell us about the problem you cannot afford to get wrong.
+        </h2>
+
+        <p className="mx-auto mb-10 max-w-[40rem] text-lead leading-relaxed text-white/75">
+          A free 30-minute call with an engineer, not a salesperson. You leave
+          with a clear read on your risks and a written summary of what to do
+          next — at no cost, and with no obligation to proceed.
+        </p>
+
+        <Link to="/contact" className="btn btn-primary btn-lg">
+          Book your free call
+          <ArrowRight size={16} weight="bold" />
+        </Link>
       </div>
     </div>
-  </div>
+    </div>
+  </section>
 );
 
 export default CTABanner;

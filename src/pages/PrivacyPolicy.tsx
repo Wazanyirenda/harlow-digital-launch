@@ -50,7 +50,7 @@ const PrivacyPolicy = () => (
     <SiteHeader />
 
     {/* Hero */}
-    <section className="pt-24 pb-12 md:pt-32 md:pb-16 px-6 md:px-[60px] max-w-[1400px] mx-auto border-b border-border">
+    <section className="pt-24 pb-12 md:pt-32 md:pb-16 container-site border-b border-border">
       <p className="text-cyan text-[12px] font-semibold tracking-[0.16em] uppercase mb-3">Legal</p>
       <h1 className="font-head text-[38px] md:text-[52px] font-extrabold leading-[1.08] text-foreground max-w-[640px] mb-4">
         Privacy Policy
@@ -58,11 +58,11 @@ const PrivacyPolicy = () => (
       <p className="text-slate text-[15px] max-w-[540px] leading-relaxed">
         This policy explains how Harlow Digital collects, uses, and protects your personal information.
       </p>
-      <p className="text-slate/50 text-[12px] mt-6">Last updated: 8 April 2026</p>
+      <p className="text-slate-2 text-[12px] mt-6">Last updated: 8 April 2026</p>
     </section>
 
     {/* Content */}
-    <div className="max-w-[800px] mx-auto px-6 md:px-[60px] py-16 md:py-20 space-y-12">
+    <div className="max-w-[800px] mx-auto container-site section-y-sm md:py-20 space-y-12">
       {sections.map((s) => (
         <div key={s.title}>
           <h2 className="font-head text-[17px] font-bold text-foreground mb-4">{s.title}</h2>
@@ -71,7 +71,7 @@ const PrivacyPolicy = () => (
               <p key={i} className="text-slate text-[14px] leading-[1.8]">
                 {para.split(/\*\*(.*?)\*\*/g).map((part, j) =>
                   j % 2 === 1 ? (
-                    <strong key={j} className="text-foreground/80 font-semibold">
+                    <strong key={j} className="font-semibold text-foreground">
                       {part}
                     </strong>
                   ) : (

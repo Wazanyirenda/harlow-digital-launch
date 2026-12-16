@@ -6,6 +6,8 @@ export interface IndustryItem {
   name: string;
   shortDesc: string;
   icon: React.ComponentType<{ size?: number; weight?: string; className?: string }>;
+  /** Editorial photograph for listing cards */
+  image: string;
   overview: string;
   solutions: string[];
   outcomes: string[];
@@ -18,6 +20,8 @@ export const industries: IndustryItem[] = [
     shortDesc:
       "Digital banking, payment systems, regulatory compliance, and fraud detection for banks, fintechs, and insurance firms.",
     icon: Bank,
+    image:
+      "https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&cs=tinysrgb&w=800",
     overview:
       "We support banks, fintechs, and insurers with secure digital platforms, integrated customer journeys, and reliable data systems that meet compliance requirements while improving speed to market.",
     solutions: [
@@ -38,6 +42,8 @@ export const industries: IndustryItem[] = [
     shortDesc:
       "Operational analytics, safety systems, and AI-powered reporting for mining companies across the Copperbelt and beyond.",
     icon: Mountains,
+    image:
+      "https://images.pexels.com/photos/2101137/pexels-photo-2101137.jpeg?auto=compress&cs=tinysrgb&w=800",
     overview:
       "We help mining organizations modernize operational systems, unify site data, and improve visibility into production, safety, and maintenance performance across assets.",
     solutions: [
@@ -58,6 +64,8 @@ export const industries: IndustryItem[] = [
     shortDesc:
       "Electronic health records, telemedicine platforms, and data systems that improve patient outcomes.",
     icon: Heart,
+    image:
+      "https://images.pexels.com/photos/4021775/pexels-photo-4021775.jpeg?auto=compress&cs=tinysrgb&w=800",
     overview:
       "We partner with healthcare providers to improve care delivery through secure digital records, better interoperability, and patient-centric platforms that expand access.",
     solutions: [
@@ -78,6 +86,8 @@ export const industries: IndustryItem[] = [
     shortDesc:
       "Student management systems, e-learning platforms, and digital infrastructure for schools and universities.",
     icon: BookOpen,
+    image:
+      "https://images.pexels.com/photos/1595391/pexels-photo-1595391.jpeg?auto=compress&cs=tinysrgb&w=800",
     overview:
       "We help institutions deliver better learning experiences through modern student systems, digital classrooms, and data tools that support educators and administrators.",
     solutions: [
@@ -98,6 +108,8 @@ export const industries: IndustryItem[] = [
     shortDesc:
       "Citizen service portals, data management, and secure digital systems for government institutions.",
     icon: Buildings,
+    image:
+      "https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800",
     overview:
       "We work with public institutions to digitize services, modernize internal systems, and strengthen cybersecurity while improving transparency and service delivery.",
     solutions: [
@@ -118,6 +130,8 @@ export const industries: IndustryItem[] = [
     shortDesc:
       "E-commerce platforms, inventory systems, and omnichannel solutions for retailers scaling across Zambia.",
     icon: Storefront,
+    image:
+      "https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=800",
     overview:
       "We help retailers scale with connected e-commerce, inventory visibility, and customer engagement tools that support both physical and digital channels.",
     solutions: [

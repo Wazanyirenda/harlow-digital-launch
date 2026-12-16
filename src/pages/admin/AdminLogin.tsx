@@ -71,7 +71,7 @@ const AdminLogin = () => {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <img src="/logo-transparent.png" alt="Harlow Digital" className="h-10 w-auto" />
+          <img src="/logo-navy.png" alt="Harlow Digital" className="h-10 w-auto" />
         </div>
 
         <div className="border border-border rounded-xl bg-white/[0.025] p-8">

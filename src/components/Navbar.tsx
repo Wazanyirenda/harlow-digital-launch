@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
-import { MagnifyingGlass, CaretRight, ArrowRight, CaretDown, X } from "@phosphor-icons/react";
+import { MagnifyingGlass, CaretRight, ArrowRight, CaretDown, X, List } from "@phosphor-icons/react";
 
 interface MegaMenuData {
   label: string;
@@ -114,13 +114,19 @@ const megaMenus: MegaMenuData[] = [
   },
 ];
 
-const Navbar = () => {
+interface NavbarProps {
+  /** Sits transparently over a dark hero instead of on the cream ground */
+  overlay?: boolean;
+}
+
+const Navbar = ({ overlay = false }: NavbarProps) => {
   const navRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [navBottom, setNavBottom] = useState(80);
+  const [scrolled, setScrolled] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   /* Track where the bottom of the navbar sits so portaled overlays align */
@@ -129,6 +135,7 @@ const Navbar = () => {
       const rect = navRef.current.getBoundingClientRect();
       setNavBottom(rect.bottom);
     }
+    setScrolled(window.scrollY > 12);
   };
 
   useEffect(() => {
@@ -181,47 +188,56 @@ const Navbar = () => {
             left: 0,
             right: 0,
             zIndex: 9999,
-            background: "rgba(4,10,22,0.97)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            borderBottom: "1px solid rgba(255,255,255,0.08)",
+            paddingInline: "var(--shell)",
+            paddingBottom: "var(--shell)",
           }}
           onMouseEnter={() => handleMouseEnter(activeData.label)}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-[60px] py-6 sm:py-8 lg:py-10 flex flex-col lg:flex-row gap-8 lg:gap-10 xl:gap-16 min-w-0">
-            {/* Description */}
-            <div className="w-full lg:w-[220px] xl:w-[240px] shrink-0 min-w-0">
-              <h3 className="font-head text-[26px] font-bold text-foreground mb-3">
-                {activeData.label}
-              </h3>
-              <p className="text-[13px] text-slate leading-relaxed mb-7">
-                {activeData.description}
-              </p>
+          <div
+            className="block block-white mx-auto max-w-[var(--container)] p-4"
+            style={{ boxShadow: "0 24px 48px -28px hsl(36 10% 20% / 0.4)" }}
+          >
+          <div className="flex min-w-0 flex-col gap-4 lg:flex-row">
+            {/* Standing card — same treatment as the services panel */}
+            <div className="block block-ink on-ink relative flex w-full shrink-0 flex-col justify-between overflow-hidden p-7 lg:w-[19rem]">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full"
+                style={{ background: "hsl(var(--sage) / 0.14)" }}
+              />
+              <div className="relative">
+                <p className="eyebrow mb-3">Explore</p>
+                <h3 className="mb-3 text-h3 text-white">{activeData.label}</h3>
+                <p className="text-small leading-relaxed text-white/75">
+                  {activeData.description}
+                </p>
+              </div>
               <Link
                 to={activeData.href}
                 onClick={() => setActiveMenu(null)}
-                className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground border border-foreground/20 rounded-full px-5 py-2.5 hover:border-foreground/50 hover:gap-3 transition-all"
+                className="btn btn-white btn-sm relative mt-7 self-start"
               >
-                Learn more <ArrowRight size={14} />
+                Learn more
+                <ArrowRight size={14} weight="bold" />
               </Link>
             </div>
 
             {/* Links */}
-            <div className="flex-1 pt-1">
-              <ul className="space-y-0.5">
+            <div className="flex-1 px-2 py-3 lg:px-6">
+              <ul>
                 {activeData.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       to={link.href}
                       onClick={() => setActiveMenu(null)}
-                      className="flex items-center gap-2 text-[15px] text-slate hover:text-foreground transition-colors py-2.5 group"
+                      className="group -mx-3 flex items-center justify-between gap-2 rounded-md border-b border-border px-3 py-3.5 text-base text-foreground transition-colors last:border-0 hover:bg-paper-2"
                     >
                       {link.label}
                       <CaretRight
-                        size={12}
+                        size={13}
                         weight="bold"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="text-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                       />
                     </Link>
                   </li>
@@ -231,9 +247,9 @@ const Navbar = () => {
 
             {/* Featured card */}
             {activeData.featured && (
-              <div className="w-full max-w-sm lg:max-w-none lg:w-[240px] xl:w-[260px] shrink-0 mx-auto lg:mx-0">
-                <div className="rounded overflow-hidden border border-border">
-                  <div className="h-[140px] bg-gradient-to-br from-blue to-cyan/20 flex items-center justify-center relative overflow-hidden">
+              <div className="mx-auto w-full max-w-sm shrink-0 lg:mx-0 lg:w-[16rem] xl:w-[17rem]">
+                <div className="block block-white h-full overflow-hidden border border-border">
+                  <div className="relative flex h-[9.5rem] items-center justify-center overflow-hidden bg-paper-2">
                     {activeData.featured.image ? (
                       <>
                         <img
@@ -246,20 +262,21 @@ const Navbar = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/20 to-transparent" />
                       </>
                     ) : (
-                      <div className="w-10 h-10 rounded-full border-2 border-foreground/30" />
+                      <div className="h-10 w-10 rounded-full border-2 border-foreground/20" />
                     )}
                   </div>
-                  <div className="bg-navy-2 p-4 text-center">
-                    <h4 className="font-head text-[15px] font-bold text-foreground mb-0.5">
+                  <div className="p-5">
+                    <h4 className="font-head text-small font-bold text-foreground mb-1">
                       {activeData.featured.title}
                     </h4>
-                    <p className="text-[12px] text-slate">
+                    <p className="text-meta leading-relaxed text-slate-2">
                       {activeData.featured.subtitle}
                     </p>
                   </div>
                 </div>
               </div>
             )}
+          </div>
           </div>
         </div>,
         document.body
@@ -278,18 +295,18 @@ const Navbar = () => {
             right: 0,
             bottom: 0,
             zIndex: 9999,
-            background: "rgba(4,10,22,0.98)",
+            background: "#fff",
             paddingBottom: "env(safe-area-inset-bottom, 0px)",
           }}
         >
           <div className="px-4 sm:px-6 py-6 sm:py-8 space-y-5 max-w-lg mx-auto w-full">
             {megaMenus.map((menu) => (
-              <div key={menu.label} className="pb-2">
+              <div key={menu.label} className="border-b border-border pb-3 last:border-0">
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <Link
                     to={menu.href}
                     onClick={() => setMobileOpen(false)}
-                    className="font-head text-[19px] font-bold text-foreground block py-1"
+                    className="block py-1 font-head text-h4 font-semibold text-foreground"
                   >
                     {menu.label}
                   </Link>
@@ -319,7 +336,7 @@ const Navbar = () => {
                         <Link
                           to={link.href}
                           onClick={() => setMobileOpen(false)}
-                          className="text-[13px] text-slate hover:text-foreground transition-colors block py-1.5"
+                          className="block py-2 text-small text-slate-2 transition-colors hover:text-foreground"
                         >
                           {link.label}
                         </Link>
@@ -332,7 +349,7 @@ const Navbar = () => {
             <Link
               to="/contact"
               onClick={() => setMobileOpen(false)}
-              className="block text-center text-[14px] font-semibold text-foreground bg-blue px-6 py-3 rounded-sm hover:bg-blue-2 transition-colors mt-2"
+              className="btn btn-primary mt-4 w-full"
             >
               Contact us
             </Link>
@@ -346,17 +363,29 @@ const Navbar = () => {
     <>
       <nav
         ref={navRef}
-        className="relative z-50 flex h-20 w-full min-w-0 shrink-0 items-center justify-between gap-2 sm:gap-3 lg:grid lg:grid-cols-[minmax(0,auto)_1fr_auto] lg:justify-items-stretch lg:gap-4 px-3 sm:px-4 md:px-8 lg:px-[60px]"
+        className="relative z-50 mx-auto flex w-full min-w-0 shrink-0 items-center justify-between gap-2 rounded-full px-4 transition-all duration-300 ease-out sm:gap-3 sm:px-6 lg:grid lg:grid-cols-[minmax(0,auto)_1fr_auto] lg:justify-items-stretch lg:gap-4"
         style={{
-          background: "rgba(6,13,26,0.94)",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255,255,255,0.08)",
+          height: scrolled ? "3.75rem" : "4.5rem",
+          marginTop: overlay ? "0.75rem" : "0.5rem",
+          marginInline: "var(--shell)",
+          maxWidth: "calc(100% - 2 * var(--shell))",
+          background:
+            overlay && !scrolled ? "transparent" : "hsl(0 0% 100% / 0.9)",
+          backdropFilter: overlay && !scrolled ? "none" : "blur(18px)",
+          WebkitBackdropFilter: overlay && !scrolled ? "none" : "blur(18px)",
+          border:
+            overlay && !scrolled
+              ? "1px solid transparent"
+              : "1px solid hsl(var(--border))",
+          boxShadow:
+            overlay && !scrolled
+              ? "none"
+              : "0 8px 24px -16px hsl(36 10% 20% / 0.35)",
         }}
       >
         <Link to="/" className="flex min-w-0 flex-1 lg:flex-initial max-w-[min(100%,15rem)] sm:max-w-[min(100%,18rem)] lg:max-w-none items-center overflow-hidden">
           <img
-            src="/logo-transparent.png"
+            src={overlay && !scrolled ? "/logo-white.png" : "/logo-ink.png"}
             alt="Harlow Digital"
             className="logo-header"
             width={400}
@@ -366,61 +395,73 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop nav links */}
-        <ul className="hidden lg:flex min-w-0 justify-center gap-3 xl:gap-5 2xl:gap-7 list-none">
-          {megaMenus.map((menu) => (
-            <li
-              key={menu.label}
-              onMouseEnter={() => handleMouseEnter(menu.label)}
-              onMouseLeave={handleMouseLeave}
-              className="relative"
-            >
-              <Link
-                to={menu.href}
-                className={`text-[12px] xl:text-[14px] font-medium transition-colors relative py-5 whitespace-nowrap ${
-                  activeMenu === menu.label
-                    ? "text-foreground"
-                    : "text-slate hover:text-foreground"
-                }`}
+        <ul className="hidden min-w-0 list-none justify-center gap-5 xl:gap-7 2xl:gap-9 lg:flex">
+          {megaMenus.map((menu) => {
+            const isActive =
+              activeMenu === menu.label || location.pathname.startsWith(menu.href);
+            return (
+              <li
+                key={menu.label}
+                onMouseEnter={() => handleMouseEnter(menu.label)}
+                onMouseLeave={handleMouseLeave}
+                className="relative"
               >
-                {menu.label}
-                <span
-                  className={`absolute bottom-[18px] left-0 right-0 h-[2px] bg-cyan transition-transform duration-300 origin-left ${
-                    activeMenu === menu.label ? "scale-x-100" : "scale-x-0"
+                <Link
+                  to={menu.href}
+                  data-active={isActive}
+                  className={`whitespace-nowrap text-small transition-colors ${
+                    overlay && !scrolled
+                      ? isActive
+                        ? "text-white"
+                        : "text-white/70 hover:text-white"
+                      : isActive
+                        ? "text-foreground"
+                        : "text-slate hover:text-foreground"
                   }`}
-                />
-              </Link>
-            </li>
-          ))}
+                >
+                  {menu.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex justify-end shrink-0 gap-1.5 sm:gap-2 md:gap-3 items-center min-w-0">
           <button
             type="button"
-            className="hidden lg:inline-flex items-center gap-1.5 text-[12px] xl:text-[13px] text-slate cursor-pointer hover:text-foreground transition-colors"
+            aria-label="Search"
+            className={`hidden h-9 cursor-pointer items-center gap-2 rounded-full px-3 text-meta transition-colors lg:inline-flex ${
+              overlay && !scrolled
+                ? "text-white/70 hover:text-white"
+                : "text-slate-2 hover:text-foreground"
+            }`}
           >
             <MagnifyingGlass size={15} weight="regular" />
             <span className="hidden xl:inline">Search</span>
           </button>
           <Link
             to="/contact"
-            className="hidden sm:inline-flex text-[12px] md:text-[13px] font-semibold text-foreground bg-blue px-3 md:px-5 py-2 rounded-sm hover:bg-blue-2 transition-colors whitespace-nowrap"
+            className={`btn btn-sm hidden sm:inline-flex ${
+              overlay && !scrolled ? "btn-white" : "btn-primary"
+            }`}
           >
             Contact us
           </Link>
           <button
             type="button"
-            className="lg:hidden text-foreground p-1.5 min-w-[2.5rem] min-h-[2.5rem] rounded-sm flex items-center justify-center hover:bg-white/5 transition-colors touch-manipulation"
+            className={`flex min-h-[2.5rem] min-w-[2.5rem] touch-manipulation items-center justify-center rounded-full border p-1.5 transition-colors lg:hidden ${
+              overlay && !scrolled
+                ? "border-white/70 text-white"
+                : "border-border text-foreground"
+            }`}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <X size={20} />
+              <X size={19} weight="bold" />
             ) : (
-              <span className="relative block w-5 h-4" aria-hidden="true">
-                <span className="absolute left-0 top-0 h-[2px] w-full bg-current rounded-full" />
-                <span className="absolute left-0 bottom-0 h-[2px] w-[70%] bg-current rounded-full" />
-              </span>
+              <List size={19} weight="bold" />
             )}
           </button>
         </div>

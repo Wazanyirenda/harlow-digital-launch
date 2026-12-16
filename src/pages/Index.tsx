@@ -2,6 +2,13 @@ import SiteHeader from "@/components/SiteHeader";
 import { Helmet } from "react-helmet-async";
 import Hero from "@/components/Hero";
 import PartnersCarousel from "@/components/PartnersCarousel";
+import ServicesPanel from "@/components/ServicesPanel";
+import SecuritySpotlight from "@/components/SecuritySpotlight";
+import SecurityCapabilities from "@/components/SecurityCapabilities";
+import ComplianceStrip from "@/components/ComplianceStrip";
+import SecurityFaq from "@/components/SecurityFaq";
+import Approach from "@/components/Approach";
+import IndustriesStrip from "@/components/IndustriesStrip";
 import Highlights from "@/components/Highlights";
 import LatestNews from "@/components/LatestNews";
 import InsideStories from "@/components/InsideStories";
@@ -16,7 +23,7 @@ const Index = () => {
   const canonical = `${siteOrigin}/`;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-paper">
       <Helmet>
         <title>Harlow Digital | Technology Consultancy</title>
         <meta
@@ -51,8 +58,17 @@ const Index = () => {
           })}
         </script>
       </Helmet>
-      <SiteHeader />
-      <Hero />
+      <SiteHeader overlay />
+      <div className="shell pt-3">
+        <Hero />
+      </div>
+      <ServicesPanel />
+      <SecuritySpotlight />
+      <SecurityCapabilities />
+      <ComplianceStrip />
+      <IndustriesStrip />
+      <Approach />
+      <SecurityFaq />
       <PartnersCarousel />
       <Highlights />
       <LatestNews />

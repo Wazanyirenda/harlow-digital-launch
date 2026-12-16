@@ -49,7 +49,7 @@ const AdminLayout = () => {
         <div className="px-5 py-6 border-b border-border">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src="/logo-transparent.png"
+              src="/logo-navy.png"
               alt="Harlow Digital"
               className="h-8 w-auto object-contain"
             />
@@ -109,7 +109,7 @@ const AdminLayout = () => {
       {/* ── Mobile top bar ── */}
       <div className="md:hidden fixed top-0 inset-x-0 z-40 border-b border-border flex items-center justify-between px-4 h-14 bg-[hsl(220,45%,5%)]">
         <Link to="/" className="flex items-center">
-          <img src="/logo-transparent.png" alt="Harlow Digital" className="h-7 w-auto" />
+          <img src="/logo-navy.png" alt="Harlow Digital" className="h-7 w-auto" />
         </Link>
         <nav className="flex items-center gap-0.5 overflow-x-auto max-w-[min(100%,calc(100vw-5.5rem))] [-webkit-overflow-scrolling:touch] pr-1">
           {navItems.map(({ to, label, Icon, exact }) => {
