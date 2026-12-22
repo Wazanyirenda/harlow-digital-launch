@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { useArticleSeo } from "@/components/Seo";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { getHighlightBySlug } from "@/lib/cms-api";
@@ -14,21 +14,20 @@ const HighlightDetail = () => {
     enabled: Boolean(slug),
   });
 
+  useArticleSeo({
+    title: post?.title,
+    description: post?.description ?? post?.body?.slice(0, 155),
+    path: `/highlights/${slug}`,
+    image: post?.cover_image_url,
+    publishedAt: post?.created_at,
+    updatedAt: post?.updated_at,
+    article: true,
+  });
+
   if (!slug) return null;
 
   return (
     <div className="min-h-screen">
-      {post && (
-        <Helmet>
-          <title>{post.title} — Harlow Digital</title>
-          <meta name="description" content={post.description ?? post.body.slice(0, 155)} />
-          <meta property="og:title" content={post.title} />
-          <meta property="og:description" content={post.description ?? post.body.slice(0, 155)} />
-          <meta property="og:image" content={ogImageUrl(post.cover_image_url)} />
-          <meta name="twitter:image" content={ogImageUrl(post.cover_image_url)} />
-          <meta property="og:type" content="article" />
-        </Helmet>
-      )}
 
       <SiteHeader />
 

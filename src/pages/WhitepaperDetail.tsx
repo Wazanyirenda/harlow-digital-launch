@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { useArticleSeo } from "@/components/Seo";
 import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
@@ -16,6 +16,17 @@ const WhitepaperDetail = () => {
     enabled: Boolean(slug),
   });
 
+  useArticleSeo({
+    title: paper?.title,
+    description: paper?.summary ?? paper?.body?.slice(0, 155),
+    path: `/whitepapers/${slug}`,
+    image: paper?.cover_image_url,
+    publishedAt: paper?.published_at,
+    updatedAt: paper?.updated_at,
+    kicker: "White paper",
+    article: true,
+  });
+
   if (!slug) return null;
 
   const canonical = `${siteOrigin}/whitepapers/${slug}`;
@@ -23,38 +34,6 @@ const WhitepaperDetail = () => {
 
   return (
     <div className="min-h-screen">
-      {paper && (
-        <Helmet>
-          <title>{paper.title} — White Paper | Harlow Digital</title>
-          <meta name="description" content={description} />
-          <link rel="canonical" href={canonical} />
-          <meta property="og:title" content={paper.title} />
-          <meta property="og:description" content={description} />
-          <meta property="og:image" content={ogImageUrl(paper.cover_image_url)} />
-          <meta property="og:url" content={canonical} />
-          <meta property="og:type" content="article" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:image" content={ogImageUrl(paper.cover_image_url)} />
-          {paper.published_at && <meta property="article:published_time" content={paper.published_at} />}
-          <script type="application/ld+json">
-            {JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Report",
-              headline: paper.title,
-              description,
-              datePublished: paper.published_at,
-              dateModified: paper.updated_at ?? paper.published_at,
-              image: ogImageUrl(paper.cover_image_url),
-              publisher: {
-                "@type": "Organization",
-                name: "Harlow Digital",
-                url: siteOrigin,
-              },
-              mainEntityOfPage: canonical,
-            })}
-          </script>
-        </Helmet>
-      )}
 
       <SiteHeader />
       <article className="px-6 md:px-[60px] max-w-[840px] mx-auto py-16 md:py-24">

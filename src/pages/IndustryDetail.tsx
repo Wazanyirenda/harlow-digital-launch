@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
-import { Helmet } from "react-helmet-async";
+import { useArticleSeo } from "@/components/Seo";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -9,6 +9,10 @@ import { getContentIcon } from "@/lib/content-icons";
 import { getIndustryBySlug, listIndustriesCms } from "@/lib/cms-api";
 import { ogImageUrl } from "@/lib/site-url";
 import { industries as staticIndustries } from "@/data/industries-data";
+import { industryDetail } from "@/data/industry-detail-data";
+import { services as allServices } from "@/data/services-data";
+import PageSection, { SpecList, StepList } from "@/components/PageSection";
+import CTABanner from "@/components/CTABanner";
 
 const IndustryDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -19,16 +23,15 @@ const IndustryDetail = () => {
     queryFn: () => getIndustryBySlug(slug!),
     enabled: Boolean(slug),
   });
+
   const { data: cmsIndustries = [] } = useQuery({
     queryKey: ["industries"],
     queryFn: listIndustriesCms,
   });
 
-  if (!slug) return null;
-
   /* Same reasoning as the services detail page: the listing falls back to the
      static catalogue, so the detail pages must resolve from it too. */
-  const fallback = staticIndustries.find((x) => x.slug === slug);
+  const fallback = slug && staticIndustries.find((x) => x.slug === slug);
   const fallbackIndustry = fallback && {
     id: fallback.slug,
     slug: fallback.slug,
@@ -54,6 +57,18 @@ const IndustryDetail = () => {
           icon_key: null,
         }));
 
+  useArticleSeo({
+    title: industry?.name ? `Cybersecurity for ${industry.name}` : undefined,
+    description: industry?.short_desc,
+    path: `/industries/${slug}`,
+    image: industry?.cover_image_url,
+    article: false,
+  });
+
+  const detail = slug ? industryDetail[slug] : undefined;
+
+  if (!slug) return null;
+
   if (!isLoading && !industry) {
     return (
       <div className="min-h-screen">
@@ -73,17 +88,6 @@ const IndustryDetail = () => {
 
   return (
     <div className="min-h-screen">
-      {industry && (
-        <Helmet>
-          <title>{`Cybersecurity for ${industry.name} | Harlow Digital`}</title>
-          <meta name="description" content={industry.short_desc} />
-          <meta property="og:title" content={`Cybersecurity for ${industry.name} | Harlow Digital`} />
-          <meta property="og:description" content={industry.overview.slice(0, 155)} />
-          <meta property="og:type" content="website" />
-          <meta property="og:image" content={ogImageUrl(industry.cover_image_url)} />
-          <meta name="twitter:image" content={ogImageUrl(industry.cover_image_url)} />
-        </Helmet>
-      )}
 
       <SiteHeader />
 
@@ -152,6 +156,57 @@ const IndustryDetail = () => {
       </section>
       )}
 
+      {detail && (
+        <>
+          <PageSection
+            eyebrow="Regulatory context"
+            title="What this sector answers to."
+            lead="Indicative, not exhaustive — your own obligations depend on your licences, your markets and the data you hold. We confirm them during scoping."
+            tone="ink"
+          >
+            <SpecList tone="ink" items={detail.regulatory} />
+          </PageSection>
+
+          <PageSection
+            eyebrow="Pressure points"
+            title="What tends to be the real problem here."
+            split
+          >
+            <StepList steps={detail.pressures} />
+          </PageSection>
+
+          <PageSection
+            eyebrow="Where we usually start"
+            title="Services this sector buys first."
+          >
+            <div className="grid gap-4 md:grid-cols-3">
+              {detail.services.map((svcSlug, i) => {
+                const svc = allServices.find((x) => x.slug === svcSlug);
+                if (!svc) return null;
+                return (
+                  <Link
+                    key={svcSlug}
+                    to={`/services/${svcSlug}`}
+                    className={`reveal reveal-up d${i + 1} group block border border-border p-7 transition-colors hover:bg-paper-2`}
+                  >
+                    <span className="mb-4 inline-flex font-mono text-[0.6875rem] tracking-[0.1em] text-slate-2">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mb-2.5 text-h4 text-foreground">{svc.name}</h3>
+                    <p className="mb-4 text-small leading-relaxed text-slate">
+                      {svc.shortDesc}
+                    </p>
+                    <span className="link-arrow text-meta">
+                      Explore service <ArrowRight size={14} weight="bold" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </PageSection>
+        </>
+      )}
+
       {/* Related industries */}
       {industry && (
       <section className="shell">
@@ -186,6 +241,7 @@ const IndustryDetail = () => {
       </section>
       )}
 
+      <CTABanner />
       <Footer />
     </div>
   );

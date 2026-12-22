@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
@@ -22,22 +22,11 @@ const Whitepapers = () => {
 
   return (
     <div className="min-h-screen">
-      <Helmet>
-        <title>White Papers — Harlow Digital</title>
-        <meta
-          name="description"
-          content="Download Harlow Digital white papers on cybersecurity, digital transformation, cloud operations, and enterprise technology strategy."
-        />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="White Papers — Harlow Digital" />
-        <meta
-          property="og:description"
-          content="Download Harlow Digital white papers on cybersecurity, digital transformation, cloud operations, and enterprise technology strategy."
-        />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      <Seo
+        title="Cybersecurity White Papers"
+        description="In-depth Harlow Digital white papers on cybersecurity posture, cloud operations, compliance readiness and enterprise technology strategy. Free and ungated."
+        path="/whitepapers"
+      />
 
       <SiteHeader />
       <PageHero

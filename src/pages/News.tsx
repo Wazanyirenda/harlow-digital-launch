@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
@@ -24,21 +24,11 @@ const News = () => {
 
   return (
     <div className="min-h-screen bg-paper">
-      <Helmet>
-        <title>News — Harlow Digital</title>
-        <meta
-          name="description"
-          content="Announcements, updates, and company news from Harlow Digital across services, delivery, and partnerships."
-        />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="News — Harlow Digital" />
-        <meta
-          property="og:description"
-          content="Announcements, updates, and company news from Harlow Digital across services, delivery, and partnerships."
-        />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:type" content="website" />
-      </Helmet>
+      <Seo
+        title="News & Announcements"
+        description="Announcements, client work and company news from Harlow Digital, a cybersecurity and technology consultancy in Lusaka, Zambia."
+        path="/news"
+      />
       <SiteHeader />
 
       <PageHero

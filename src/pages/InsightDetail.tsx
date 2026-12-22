@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import { useArticleSeo } from "@/components/Seo";
 import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
@@ -63,47 +63,22 @@ const InsightDetail = () => {
     enabled: Boolean(slug),
   });
 
+  useArticleSeo({
+    title: post?.title,
+    description: post?.excerpt ?? post?.body?.slice(0, 155),
+    path: `/insights/${slug}`,
+    image: post?.cover_image_url,
+    publishedAt: post?.published_at,
+    updatedAt: post?.updated_at,
+    article: true,
+  });
+
   if (!slug) return null;
   const canonical = `${siteOrigin}/insights/${slug}`;
   const description = post?.excerpt ?? post?.body.slice(0, 155) ?? "Harlow Digital insight article";
 
   return (
     <div className="min-h-screen">
-      {post && (
-        <Helmet>
-          <title>{post.title} — Harlow Digital</title>
-          <meta name="description" content={description} />
-          <link rel="canonical" href={canonical} />
-          <meta property="og:title" content={post.title} />
-          <meta property="og:description" content={description} />
-          <meta property="og:image" content={ogImageUrl(post.cover_image_url)} />
-          <meta property="og:url" content={canonical} />
-          <meta name="twitter:image" content={ogImageUrl(post.cover_image_url)} />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta property="og:type" content="article" />
-          {post.published_at && (
-            <meta property="article:published_time" content={post.published_at} />
-          )}
-          <script type="application/ld+json">
-            {JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Article",
-              headline: post.title,
-              description,
-              datePublished: post.published_at,
-              dateModified: post.updated_at ?? post.published_at,
-              image: ogImageUrl(post.cover_image_url),
-              author: { "@type": "Organization", name: "Harlow Digital" },
-              publisher: {
-                "@type": "Organization",
-                name: "Harlow Digital",
-                url: siteOrigin,
-              },
-              mainEntityOfPage: canonical,
-            })}
-          </script>
-        </Helmet>
-      )}
 
       <SiteHeader />
 

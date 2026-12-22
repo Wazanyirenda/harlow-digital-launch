@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
@@ -25,22 +25,11 @@ const Insights = () => {
 
   return (
     <div className="min-h-screen bg-paper">
-      <Helmet>
-        <title>Insights — Harlow Digital</title>
-        <meta
-          name="description"
-          content="Expert perspectives from Harlow Digital on cybersecurity, digital transformation, cloud, operations, and enterprise technology."
-        />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="Insights — Harlow Digital" />
-        <meta
-          property="og:description"
-          content="Expert perspectives from Harlow Digital on cybersecurity, digital transformation, cloud, operations, and enterprise technology."
-        />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      <Seo
+        title="Cybersecurity Insights & Research"
+        description="Expert perspectives from Harlow Digital on cybersecurity, threat landscape, cloud security, compliance and enterprise technology across Zambia and Sub-Saharan Africa."
+        path="/insights"
+      />
       <SiteHeader />
 
       <PageHero

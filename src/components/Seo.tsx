@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useHeadTags } from "@/hooks/useHeadTags";
-import { absolutePublicUrl, getSiteOrigin } from "@/lib/site-url";
+import { absolutePublicUrl, getSiteOrigin, ogImageUrl } from "@/lib/site-url";
 
 interface SeoProps {
   /** Page-specific part of the title; the brand suffix is appended */
@@ -68,3 +68,85 @@ const Seo = ({
 };
 
 export default Seo;
+
+interface ArticleSeoOptions {
+  /** Undefined while the record loads; nothing is written until it arrives */
+  title?: string;
+  description?: string;
+  /** Path only, e.g. `/news/${slug}` */
+  path: string;
+  image?: string | null;
+  publishedAt?: string | null;
+  updatedAt?: string | null;
+  /** Emit Article JSON-LD alongside the tags */
+  article?: boolean;
+  /** Appended after the title, before the brand */
+  kicker?: string;
+}
+
+/**
+ * Metadata for a single CMS record.
+ *
+ * These pages render their head tags conditionally on the record having
+ * loaded, which a component cannot do with hooks — so this is called once at
+ * the top of the component and simply writes nothing until `title` exists.
+ */
+export function useArticleSeo({
+  title,
+  description,
+  path,
+  image,
+  publishedAt,
+  updatedAt,
+  article = false,
+  kicker,
+}: ArticleSeoOptions) {
+  const origin = getSiteOrigin();
+  const canonical = `${origin}${path}`;
+  const fullTitle = title
+    ? `${title}${kicker ? ` — ${kicker}` : ""} | ${BRAND}`
+    : undefined;
+  const ogImage = image ? ogImageUrl(image) : absolutePublicUrl("/logo-black-preview.png");
+
+  const meta = title
+    ? [
+        { property: "og:site_name", content: BRAND },
+        { property: "og:title", content: fullTitle! },
+        { property: "og:description", content: description ?? "" },
+        { property: "og:url", content: canonical },
+        { property: "og:type", content: article ? "article" : "website" },
+        { property: "og:image", content: ogImage },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: fullTitle! },
+        { name: "twitter:description", content: description ?? "" },
+        { name: "twitter:image", content: ogImage },
+        ...(publishedAt
+          ? [{ property: "article:published_time", content: publishedAt }]
+          : []),
+      ]
+    : [];
+
+  const jsonLd =
+    article && title
+      ? JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: title,
+          description,
+          datePublished: publishedAt ?? undefined,
+          dateModified: updatedAt ?? publishedAt ?? undefined,
+          image: ogImage,
+          author: { "@type": "Organization", name: BRAND },
+          publisher: { "@type": "Organization", name: BRAND, url: origin },
+          mainEntityOfPage: canonical,
+        })
+      : undefined;
+
+  useHeadTags({
+    title: fullTitle,
+    description: title ? description : undefined,
+    canonical: title ? canonical : undefined,
+    meta,
+    jsonLd,
+  });
+}

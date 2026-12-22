@@ -1,13 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
-import { Helmet } from "react-helmet-async";
+import { useArticleSeo } from "@/components/Seo";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle } from "@phosphor-icons/react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { getServiceBySlug, listServices } from "@/lib/cms-api";
 import { getContentIcon } from "@/lib/content-icons";
 import { services as staticServices } from "@/data/services-data";
+import { serviceDetail } from "@/data/service-detail-data";
+import PageSection, { SpecList, StepList } from "@/components/PageSection";
+import CTABanner from "@/components/CTABanner";
 import { ogImageUrl } from "@/lib/site-url";
 
 const ServiceDetail = () => {
@@ -19,17 +22,16 @@ const ServiceDetail = () => {
     queryFn: () => getServiceBySlug(slug!),
     enabled: Boolean(slug),
   });
+
   const { data: cmsServices = [] } = useQuery({
     queryKey: ["services"],
     queryFn: listServices,
   });
 
-  if (!slug) return null;
-
   /* The services list falls back to the catalogue shipped with the app, so the
      detail pages it links to must resolve from the same source. Without this,
      every /services/<slug> link 404s while the CMS is empty. */
-  const fallback = staticServices.find((x) => x.slug === slug);
+  const fallback = slug && staticServices.find((x) => x.slug === slug);
   const fallbackService = fallback && {
     id: fallback.slug,
     slug: fallback.slug,
@@ -55,6 +57,18 @@ const ServiceDetail = () => {
           icon_key: null,
         }));
 
+  useArticleSeo({
+    title: service?.name ? `${service.name} in Zambia` : undefined,
+    description: service?.short_desc,
+    path: `/services/${slug}`,
+    image: service?.cover_image_url,
+    article: false,
+  });
+
+  const detail = slug ? serviceDetail[slug] : undefined;
+
+  if (!slug) return null;
+
   if (!isLoading && !service) {
     return (
       <div className="min-h-screen">
@@ -74,17 +88,6 @@ const ServiceDetail = () => {
 
   return (
     <div className="min-h-screen">
-      {service && (
-        <Helmet>
-          <title>{`${service.name} in Zambia | Harlow Digital`}</title>
-          <meta name="description" content={service.short_desc} />
-          <meta property="og:title" content={`${service.name} in Zambia | Harlow Digital`} />
-          <meta property="og:description" content={service.overview.slice(0, 155)} />
-          <meta property="og:type" content="website" />
-          <meta property="og:image" content={ogImageUrl(service.cover_image_url)} />
-          <meta name="twitter:image" content={ogImageUrl(service.cover_image_url)} />
-        </Helmet>
-      )}
 
       <SiteHeader />
 
@@ -153,6 +156,75 @@ const ServiceDetail = () => {
       </section>
       )}
 
+
+      {detail && (
+        <>
+          <PageSection
+            eyebrow="At a glance"
+            title="What this engagement looks like."
+          >
+            <SpecList items={detail.specs} />
+          </PageSection>
+
+          <PageSection
+            eyebrow="How it runs"
+            title="Four stages, agreed before we start."
+            split
+          >
+            <StepList steps={detail.process} />
+          </PageSection>
+
+          <PageSection
+            eyebrow="What you receive"
+            title="Deliverables, not impressions."
+            tone="ink"
+          >
+            <ul className="grid gap-x-10 md:grid-cols-2">
+              {detail.deliverables.map((d) => (
+                <li
+                  key={d}
+                  className="flex items-start gap-3 border-t border-white/15 py-4 text-small leading-relaxed text-white/85 last:border-b md:last:border-b-0"
+                >
+                  <CheckCircle size={16} weight="duotone" className="mt-0.5 shrink-0 text-white" />
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-10 border-t border-white/15 pt-8">
+              <p className="eyebrow mb-4">Most often bought by</p>
+              <div className="flex flex-wrap gap-2">
+                {detail.sectors.map((sec) => (
+                  <span
+                    key={sec}
+                    className="rounded-full bg-white/10 px-3.5 py-1.5 text-meta text-white/85"
+                  >
+                    {sec}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </PageSection>
+
+          <PageSection
+            eyebrow="Before you engage"
+            title="Questions we are asked about this service."
+            split
+          >
+            <ul>
+              {detail.faqs.map((f) => (
+                <li key={f.q} className="border-t border-border py-6 last:border-b">
+                  <h3 className="mb-2 text-h4 text-foreground">{f.q}</h3>
+                  <p className="max-w-[62ch] text-small leading-relaxed text-slate">
+                    {f.a}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </PageSection>
+        </>
+      )}
+
       {/* Related services — hairline grid */}
       {service && (
       <section className="shell">
@@ -187,6 +259,7 @@ const ServiceDetail = () => {
       </section>
       )}
 
+      <CTABanner />
       <Footer />
     </div>
   );
