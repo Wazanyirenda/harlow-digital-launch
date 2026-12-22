@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { CheckCircle, Clock, EnvelopeSimple } from "@phosphor-icons/react";
@@ -51,6 +52,11 @@ const sections = [
 
 const Accessibility = () => (
   <div className="min-h-screen">
+      <Seo
+        title="Accessibility Statement"
+        description="Harlow Digital's commitment to an accessible website, the standards we work to, and how to report a barrier."
+        path="/accessibility"
+      />
     <SiteHeader />
 
     {/* Hero */}
@@ -116,7 +122,7 @@ const Accessibility = () => (
           </p>
           <div className="flex flex-wrap gap-3 text-[13px]">
             <a
-              href="mailto:hello@harlowdigital.com?subject=Accessibility%20feedback"
+              href="mailto:wazama02@gmail.com?subject=Accessibility%20feedback"
               className="btn btn-primary"
             >
               <EnvelopeSimple size={14} />
@@ -134,7 +140,7 @@ const Accessibility = () => (
       <div className="pt-2 border-t border-border flex flex-wrap gap-6 text-[13px]">
         <Link to="/privacy-policy" className="text-cyan hover:underline">Privacy Policy</Link>
         <Link to="/cookie-policy" className="text-cyan hover:underline">Cookie Policy</Link>
-        <a href="mailto:hello@harlowdigital.com" className="text-cyan hover:underline">Contact us</a>
+        <a href="mailto:wazama02@gmail.com" className="text-cyan hover:underline">Contact us</a>
       </div>
     </div>
 

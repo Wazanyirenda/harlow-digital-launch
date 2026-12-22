@@ -280,7 +280,7 @@ const SecurityCapabilities = () => (
                       {spec.k}
                     </dt>
                     <dd
-                      className={`text-right ${
+                      className={`text-left sm:text-right ${
                         cap.tone === "feature"
                           ? "text-white/90"
                           : cap.tone === "accent"

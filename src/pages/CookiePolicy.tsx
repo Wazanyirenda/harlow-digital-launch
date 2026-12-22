@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 
@@ -54,6 +55,11 @@ const sections = [
 
 const CookiePolicy = () => (
   <div className="min-h-screen">
+      <Seo
+        title="Cookie Policy"
+        description="How Harlow Digital uses cookies and similar technologies on this website."
+        path="/cookie-policy"
+      />
     <SiteHeader />
 
     {/* Hero */}
@@ -114,7 +120,7 @@ const CookiePolicy = () => (
       <div className="pt-8 border-t border-border flex flex-wrap gap-6 text-[13px]">
         <Link to="/privacy-policy" className="text-cyan hover:underline">Privacy Policy</Link>
         <Link to="/accessibility" className="text-cyan hover:underline">Accessibility Statement</Link>
-        <a href="mailto:hello@harlowdigital.com" className="text-cyan hover:underline">Contact us</a>
+        <a href="mailto:wazama02@gmail.com" className="text-cyan hover:underline">Contact us</a>
       </div>
     </div>
 

@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CTABanner from "@/components/CTABanner";
@@ -98,6 +99,11 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-paper">
+      <Seo
+        title="About Our Cybersecurity Team in Lusaka"
+        description="Harlow Digital is a cybersecurity and technology consultancy in Lusaka, Zambia. OSCP and CREST-certified engineers delivering penetration testing, incident response and ISO 27001 readiness across Sub-Saharan Africa and the UAE."
+        path="/about"
+      />
       <SiteHeader />
 
       <PageHero

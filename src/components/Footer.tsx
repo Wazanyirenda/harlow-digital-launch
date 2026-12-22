@@ -41,7 +41,7 @@ const footerCols: { title: string; links: { label: string; href: string }[] }[] 
     links: [
       { label: "Book a call", href: "/contact" },
       { label: "Get a quote", href: "/contact" },
-      { label: "hello@harlowdigital.com", href: "mailto:hello@harlowdigital.com" },
+      { label: "wazama02@gmail.com", href: "mailto:wazama02@gmail.com" },
       { label: "Lusaka, Zambia", href: "/contact" },
       { label: "Privacy policy", href: "/privacy-policy" },
       { label: "Accessibility", href: "/accessibility" },
@@ -49,11 +49,21 @@ const footerCols: { title: string; links: { label: string; href: string }[] }[] 
   },
 ];
 
-const socials = [
-  { Icon: LinkedinLogo, label: "LinkedIn" },
-  { Icon: XLogo, label: "X / Twitter" },
-  { Icon: FacebookLogo, label: "Facebook" },
+/**
+ * Add the real profile URL to show an icon. An entry with an empty href is
+ * not rendered — three icons all pointing at "#" is worse than none, and it
+ * reads as neglect on a security firm's site.
+ *
+ * Remember to mirror any URL added here into the Organization schema's
+ * `sameAs` array in src/pages/Index.tsx, which search engines read.
+ */
+const socials: { Icon: typeof LinkedinLogo; label: string; href: string }[] = [
+  { Icon: LinkedinLogo, label: "LinkedIn", href: "" },
+  { Icon: XLogo, label: "X / Twitter", href: "" },
+  { Icon: FacebookLogo, label: "Facebook", href: "" },
 ];
+
+const liveSocials = socials.filter((s) => s.href.trim());
 
 const Footer = () => (
   <footer className="shell pb-[var(--shell)] pt-3">
@@ -74,13 +84,22 @@ const Footer = () => (
             grow in the digital economy.
           </p>
 
-          <div className="flex gap-2.5">
-            {socials.map(({ Icon, label }) => (
-              <a key={label} href="#" aria-label={label} className="btn-circle">
-                <Icon size={16} weight="regular" />
-              </a>
-            ))}
-          </div>
+          {liveSocials.length > 0 && (
+            <div className="flex gap-2.5">
+              {liveSocials.map(({ Icon, label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={label}
+                  className="btn-circle"
+                >
+                  <Icon size={16} weight="regular" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         {footerCols.slice(0, 3).map((col) => (
@@ -119,10 +138,10 @@ const Footer = () => (
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
-            href="mailto:hello@harlowdigital.com"
+            href="mailto:wazama02@gmail.com"
             className="text-meta text-white/75 transition-colors hover:text-white"
           >
-            hello@harlowdigital.com
+            wazama02@gmail.com
           </a>
           {[
             { label: "Privacy", to: "/privacy-policy" },

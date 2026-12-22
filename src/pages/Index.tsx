@@ -1,5 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
-import { Helmet } from "react-helmet-async";
+import Seo from "@/components/Seo";
 import Hero from "@/components/Hero";
 import PartnersCarousel from "@/components/PartnersCarousel";
 import ServicesPanel from "@/components/ServicesPanel";
@@ -17,6 +17,60 @@ import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { absolutePublicUrl, getSiteOrigin } from "@/lib/site-url";
 
+/* Typed as a security business so search engines classify the firm
+   correctly, with the practice areas named explicitly. */
+const SITE_SCHEMA = {
+            "@context": "https://schema.org",
+            "@type": ["Organization", "ProfessionalService"],
+            name: "Harlow Digital",
+            description:
+              "Cybersecurity and technology consultancy providing penetration testing, managed detection and response, incident response and compliance readiness.",
+            url: getSiteOrigin(),
+            logo: absolutePublicUrl("/logo-colored.png"),
+            image: absolutePublicUrl("/logo-black-preview.png"),
+            email: "wazama02@gmail.com",
+            telephone: "+260764442745",
+            priceRange: "$$",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Lusaka",
+              addressCountry: "ZM",
+            },
+            areaServed: [
+              { "@type": "Country", name: "Zambia" },
+              { "@type": "Place", name: "Sub-Saharan Africa" },
+              { "@type": "Country", name: "United Arab Emirates" },
+            ],
+            knowsAbout: [
+              "Cybersecurity",
+              "Penetration testing",
+              "Managed detection and response",
+              "Incident response",
+              "ISO/IEC 27001",
+              "PCI DSS",
+              "Cloud security",
+              "Security architecture",
+            ],
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Cybersecurity services",
+              itemListElement: [
+                "Penetration testing",
+                "Vulnerability assessment",
+                "Incident response",
+                "Managed detection and response",
+                "Security architecture review",
+                "Compliance readiness",
+                "Cloud security posture",
+                "Security awareness training",
+              ].map((n) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: n },
+              })),
+            },
+            sameAs: [],
+          };
+
 const Index = () => {
   useScrollReveal();
   const siteOrigin = getSiteOrigin();
@@ -24,40 +78,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-paper">
-      <Helmet>
-        <title>Harlow Digital | Technology Consultancy</title>
-        <meta
-          name="description"
-          content="Harlow Digital helps organizations modernize operations, improve security, and build scalable technology systems."
-        />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="Harlow Digital | Technology Consultancy" />
-        <meta
-          property="og:description"
-          content="Harlow Digital helps organizations modernize operations, improve security, and build scalable technology systems."
-        />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={absolutePublicUrl("/logo-black-preview.png")} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Harlow Digital",
-            url: siteOrigin,
-            logo: absolutePublicUrl("/logo-colored.png"),
-            email: "hello@harlowdigital.com",
-            telephone: "+260764442745",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Lusaka",
-              addressCountry: "ZM",
-            },
-            sameAs: [],
-          })}
-        </script>
-      </Helmet>
+      <Seo
+        title="Cybersecurity Company in Zambia"
+        description="Cybersecurity consultancy in Lusaka, Zambia. Penetration testing, 24/7 managed detection and response, incident response and ISO 27001 readiness for banks, government and enterprises across Sub-Saharan Africa and the UAE."
+        path="/"
+        jsonLd={JSON.stringify(SITE_SCHEMA)}
+      />
       <SiteHeader overlay />
       <div className="shell pt-3">
         <Hero />

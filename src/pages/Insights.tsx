@@ -5,6 +5,8 @@ import { format } from "date-fns";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import PageSection, { SpecList } from "@/components/PageSection";
+import CTABanner from "@/components/CTABanner";
 import EmptyState from "@/components/EmptyState";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "@phosphor-icons/react";
@@ -22,7 +24,7 @@ const Insights = () => {
   });
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-paper">
       <Helmet>
         <title>Insights — Harlow Digital</title>
         <meta
@@ -103,6 +105,60 @@ const Insights = () => {
         </div>
         </div>
       </section>
+
+      <PageSection
+        eyebrow="What we publish"
+        title="Four areas we write about."
+        lead="We publish when we have something specific to say — a technique worth documenting, a pattern we keep seeing, or a piece of guidance that does not exist yet for this region."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            {
+              t: "Threat landscape",
+              b: "What is actually being used against organizations in Zambia and the wider region, rather than what is trending globally. Attack patterns, observed tooling, and what the defences cost.",
+            },
+            {
+              t: "Practical guidance",
+              b: "Step-by-step material our own engineers use: hardening baselines, detection rules, migration checklists. Written so your team can act on it without us.",
+            },
+            {
+              t: "Regulation and compliance",
+              b: "What the Data Protection Act, PCI DSS and sector directives mean in practice, and how to map controls you already run onto them.",
+            },
+            {
+              t: "Field notes",
+              b: "What we learned on engagements, written up with the client details removed. The failures are usually more instructive than the wins.",
+            },
+          ].map((x, i) => (
+            <div key={x.t} className={`reveal reveal-up d${(i % 4) + 1} block border border-border p-6 md:p-7`}>
+              <span className="mb-4 inline-flex font-mono text-[0.6875rem] tracking-[0.1em] text-slate-2">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mb-2 text-h4 text-foreground">{x.t}</h3>
+              <p className="text-small leading-relaxed text-slate">{x.b}</p>
+            </div>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection
+        eyebrow="How we write"
+        title="No gated PDFs, no lead capture."
+        tone="ink"
+      >
+        <SpecList
+          tone="ink"
+          items={[
+            { k: "Access", v: "Free, ungated, no email required" },
+            { k: "Authorship", v: "Written by the engineers who did the work" },
+            { k: "Client details", v: "Always removed or published with consent" },
+            { k: "Corrections", v: "Noted in place rather than quietly edited" },
+            { k: "Reuse", v: "Quote it freely with attribution" },
+          ]}
+        />
+      </PageSection>
+
+      <CTABanner />
 
       <Footer />
     </div>

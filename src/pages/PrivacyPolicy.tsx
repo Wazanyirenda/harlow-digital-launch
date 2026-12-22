@@ -1,11 +1,12 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 
 const sections = [
   {
     title: "1. Who we are",
-    body: `Harlow Digital Limited ("Harlow Digital", "we", "us", or "our") is a technology consultancy registered in Zambia. Our registered office is in Lusaka, Zambia.\n\nIf you have any questions about this Privacy Policy or how we handle your personal information, please contact us at hello@harlowdigital.com.`,
+    body: `Harlow Digital Limited ("Harlow Digital", "we", "us", or "our") is a technology consultancy registered in Zambia. Our registered office is in Lusaka, Zambia.\n\nIf you have any questions about this Privacy Policy or how we handle your personal information, please contact us at wazama02@gmail.com.`,
   },
   {
     title: "2. Information we collect",
@@ -33,7 +34,7 @@ const sections = [
   },
   {
     title: "8. Your rights",
-    body: `You have the right to:\n\n• **Access** the personal information we hold about you.\n• **Correct** any inaccurate or incomplete information.\n• **Erase** your personal information where we no longer have a valid reason to retain it.\n• **Restrict** or **object** to certain types of processing.\n• **Withdraw consent** at any time where processing is based on consent.\n\nTo exercise any of these rights, please email us at hello@harlowdigital.com. We will respond within 30 days.`,
+    body: `You have the right to:\n\n• **Access** the personal information we hold about you.\n• **Correct** any inaccurate or incomplete information.\n• **Erase** your personal information where we no longer have a valid reason to retain it.\n• **Restrict** or **object** to certain types of processing.\n• **Withdraw consent** at any time where processing is based on consent.\n\nTo exercise any of these rights, please email us at wazama02@gmail.com. We will respond within 30 days.`,
   },
   {
     title: "9. Security",
@@ -47,6 +48,11 @@ const sections = [
 
 const PrivacyPolicy = () => (
   <div className="min-h-screen">
+      <Seo
+        title="Privacy Policy"
+        description="How Harlow Digital collects, uses and protects personal information, in line with Zambia's Data Protection Act."
+        path="/privacy-policy"
+      />
     <SiteHeader />
 
     {/* Hero */}
@@ -88,7 +94,7 @@ const PrivacyPolicy = () => (
       <div className="pt-8 border-t border-border flex flex-wrap gap-6 text-[13px]">
         <Link to="/cookie-policy" className="text-cyan hover:underline">Cookie Policy</Link>
         <Link to="/accessibility" className="text-cyan hover:underline">Accessibility Statement</Link>
-        <a href="mailto:hello@harlowdigital.com" className="text-cyan hover:underline">Contact us</a>
+        <a href="mailto:wazama02@gmail.com" className="text-cyan hover:underline">Contact us</a>
       </div>
     </div>
 
