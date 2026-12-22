@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 
@@ -47,6 +48,11 @@ const sections = [
 
 const PrivacyPolicy = () => (
   <div className="min-h-screen">
+      <Seo
+        title="Privacy Policy"
+        description="How Harlow Digital collects, uses and protects personal information, in line with Zambia's Data Protection Act."
+        path="/privacy-policy"
+      />
     <SiteHeader />
 
     {/* Hero */}

@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSection, { SpecList } from "@/components/PageSection";
@@ -40,6 +41,11 @@ const Industries = () => {
 
   return (
     <div className="min-h-screen bg-paper">
+      <Seo
+        title="Cybersecurity for Banking, Government and Mining"
+        description="Sector-specific cybersecurity and technology consulting for financial services, government, mining, healthcare, education and retail across Zambia and Sub-Saharan Africa. We bring the regulatory context with us."
+        path="/industries"
+      />
       <SiteHeader />
 
       <PageHero

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import EmptyState from "@/components/EmptyState";
@@ -17,6 +18,11 @@ const HighlightsPage = () => {
 
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Highlights"
+        description="Short notes on the cybersecurity and digital engineering work Harlow Digital is doing across Zambia, Sub-Saharan Africa and the UAE."
+        path="/highlights"
+      />
       <SiteHeader />
 
       <PageHero

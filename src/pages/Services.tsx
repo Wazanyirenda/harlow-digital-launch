@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSection, { SpecList, StepList } from "@/components/PageSection";
@@ -42,6 +43,11 @@ const Services = () => {
 
   return (
     <div className="min-h-screen bg-paper">
+      <Seo
+        title="Cybersecurity Services in Zambia"
+        description="Penetration testing, managed detection and response, incident response and ISO 27001 compliance readiness. Fixed-scope projects and retainers for banks, government and enterprises in Zambia and Sub-Saharan Africa."
+        path="/services"
+      />
       <SiteHeader />
 
       <PageHero

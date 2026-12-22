@@ -75,9 +75,9 @@ const IndustryDetail = () => {
     <div className="min-h-screen">
       {industry && (
         <Helmet>
-          <title>{industry.name} — Harlow Digital</title>
+          <title>{`Cybersecurity for ${industry.name} | Harlow Digital`}</title>
           <meta name="description" content={industry.short_desc} />
-          <meta property="og:title" content={`${industry.name} — Harlow Digital`} />
+          <meta property="og:title" content={`Cybersecurity for ${industry.name} | Harlow Digital`} />
           <meta property="og:description" content={industry.overview.slice(0, 155)} />
           <meta property="og:type" content="website" />
           <meta property="og:image" content={ogImageUrl(industry.cover_image_url)} />

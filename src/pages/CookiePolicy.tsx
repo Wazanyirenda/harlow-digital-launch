@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 
@@ -54,6 +55,11 @@ const sections = [
 
 const CookiePolicy = () => (
   <div className="min-h-screen">
+      <Seo
+        title="Cookie Policy"
+        description="How Harlow Digital uses cookies and similar technologies on this website."
+        path="/cookie-policy"
+      />
     <SiteHeader />
 
     {/* Hero */}

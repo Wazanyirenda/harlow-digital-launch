@@ -76,9 +76,9 @@ const ServiceDetail = () => {
     <div className="min-h-screen">
       {service && (
         <Helmet>
-          <title>{service.name} — Harlow Digital</title>
+          <title>{`${service.name} in Zambia | Harlow Digital`}</title>
           <meta name="description" content={service.short_desc} />
-          <meta property="og:title" content={`${service.name} — Harlow Digital`} />
+          <meta property="og:title" content={`${service.name} in Zambia | Harlow Digital`} />
           <meta property="og:description" content={service.overview.slice(0, 155)} />
           <meta property="og:type" content="website" />
           <meta property="og:image" content={ogImageUrl(service.cover_image_url)} />

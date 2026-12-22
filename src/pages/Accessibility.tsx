@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { CheckCircle, Clock, EnvelopeSimple } from "@phosphor-icons/react";
@@ -51,6 +52,11 @@ const sections = [
 
 const Accessibility = () => (
   <div className="min-h-screen">
+      <Seo
+        title="Accessibility Statement"
+        description="Harlow Digital's commitment to an accessible website, the standards we work to, and how to report a barrier."
+        path="/accessibility"
+      />
     <SiteHeader />
 
     {/* Hero */}

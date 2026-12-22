@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import EmptyState from "@/components/EmptyState";
@@ -15,6 +16,11 @@ const Partners = () => {
   });
   return (
     <div className="min-h-screen">
+      <Seo
+        title="Partners"
+        description="Harlow Digital works with private companies, public institutions and development organizations across Zambia to deliver secure, practical and scalable digital outcomes."
+        path="/partners"
+      />
       <SiteHeader />
 
       <PageHero

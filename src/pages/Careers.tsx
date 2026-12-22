@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSection, { SpecList, StepList } from "@/components/PageSection";
@@ -17,6 +18,11 @@ const Careers = () => {
 
   return (
     <div className="min-h-screen bg-paper">
+      <Seo
+        title="Cybersecurity Jobs in Lusaka, Zambia"
+        description="Join a cybersecurity consultancy in Lusaka. Penetration testing, detection engineering and cloud security roles, with salary bands stated up front and certification costs covered."
+        path="/careers"
+      />
       <SiteHeader />
 
       <PageHero

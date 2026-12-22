@@ -1,12 +1,33 @@
 # Harlow Digital
 
-Harlow Digital is a technology consultancy based in Lusaka, Zambia.
-We help organizations modernize operations, strengthen cybersecurity, and build scalable digital systems.
+Harlow Digital is a cybersecurity and technology consultancy based in Lusaka, Zambia.
+Cybersecurity is our flagship practice: penetration testing, 24/7 managed detection
+and response, incident response, security architecture review and compliance
+readiness (ISO/IEC 27001, PCI DSS, SOC 2, Zambia's Data Protection Act).
+
+We also deliver cloud and infrastructure, enterprise systems, AI and data analytics,
+managed IT and web and app development.
+
+We serve banks, government institutions, mining, healthcare, education and retail
+across Zambia, Sub-Saharan Africa and the United Arab Emirates.
+
+## Cybersecurity services
+- Penetration testing — web, mobile, API, cloud and internal network
+- Vulnerability assessment — continuous authenticated scanning, engineer-triaged
+- Incident response — retained, with an agreed response time
+- Managed detection and response — 24/7 monitoring tuned to your environment
+- Security architecture review — threat modelling at design stage
+- Compliance readiness — ISO 27001, PCI DSS, SOC 2, Data Protection Act
+- Cloud security posture — AWS, Azure, Google Cloud
+- Security awareness — phishing simulation and role-based training
 
 ## Key pages
 - https://harlow-digital.vercel.app/
 - https://harlow-digital.vercel.app/services
+- https://harlow-digital.vercel.app/services/cybersecurity
 - https://harlow-digital.vercel.app/industries
+- https://harlow-digital.vercel.app/about
+- https://harlow-digital.vercel.app/careers
 - https://harlow-digital.vercel.app/insights
 - https://harlow-digital.vercel.app/whitepapers
 - https://harlow-digital.vercel.app/news

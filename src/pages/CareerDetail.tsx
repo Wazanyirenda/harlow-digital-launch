@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { getCareerBySlug } from "@/lib/cms-api";
 
@@ -16,6 +17,7 @@ const CareerDetail = () => {
 
   return (
     <div className="min-h-screen">
+      <Seo title="Open role" description="An open role at Harlow Digital, a cybersecurity consultancy in Lusaka, Zambia." path="/404" />
       <SiteHeader />
 
       <article className="px-6 md:px-[60px] max-w-[800px] mx-auto py-16 md:py-24">

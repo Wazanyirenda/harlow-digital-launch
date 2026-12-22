@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 
 const NotFound = () => {
@@ -12,6 +13,7 @@ const NotFound = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[hsl(var(--navy))]">
+      <Seo title="Page not found" description="That page does not exist. Browse our cybersecurity services or get in touch." path="/404" noIndex />
       <SiteHeader />
       <main className="flex-1 flex items-center justify-center px-6 py-16">
         <div className="text-center max-w-md">
