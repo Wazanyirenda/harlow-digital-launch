@@ -1,4 +1,5 @@
-import { Helmet } from "react-helmet-async";
+import type { ReactNode } from "react";
+import { useHeadTags } from "@/hooks/useHeadTags";
 import { absolutePublicUrl, getSiteOrigin } from "@/lib/site-url";
 
 interface SeoProps {
@@ -11,19 +12,21 @@ interface SeoProps {
   /** Suppress indexing for thin or duplicate pages */
   noIndex?: boolean;
   type?: "website" | "article";
-  children?: React.ReactNode;
+  /** Already-serialised JSON-LD */
+  jsonLd?: string;
+  children?: ReactNode;
 }
 
 /**
  * Per-page metadata.
  *
- * Twelve of the site's pages previously had none, so every one of them shared
- * the single title in index.html — they competed with each other in search and
- * all previewed identically when shared.
+ * Twelve of the site's pages previously had none, so they all shared the one
+ * title in index.html — competing in search and previewing identically when
+ * shared. Copy leads with cybersecurity deliberately: that is the flagship
+ * practice and what buyers actually search for.
  *
- * Copy here leads with cybersecurity deliberately: that is the flagship
- * practice, and "cybersecurity company Zambia" is what buyers type. The brand
- * name alone wins nothing, since nobody searches for a firm they do not know.
+ * Writes through useHeadTags rather than react-helmet-async, which silently
+ * does nothing in this app's production builds.
  */
 const BRAND = "Harlow Digital";
 
@@ -34,35 +37,34 @@ const Seo = ({
   image,
   noIndex = false,
   type = "website",
-  children,
+  jsonLd,
 }: SeoProps) => {
   const origin = getSiteOrigin();
   const canonical = `${origin}${path === "/" ? "/" : path.replace(/\/$/, "")}`;
   const fullTitle = `${title} | ${BRAND}`;
   const ogImage = image ?? absolutePublicUrl("/logo-black-preview.png");
 
-  return (
-    <Helmet prioritizeSeoTags>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={canonical} />
-      {noIndex && <meta name="robots" content="noindex,follow" />}
+  useHeadTags({
+    title: fullTitle,
+    description,
+    canonical,
+    robots: noIndex ? "noindex,follow" : undefined,
+    jsonLd,
+    meta: [
+      { property: "og:site_name", content: BRAND },
+      { property: "og:title", content: fullTitle },
+      { property: "og:description", content: description },
+      { property: "og:url", content: canonical },
+      { property: "og:type", content: type },
+      { property: "og:image", content: ogImage },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: fullTitle },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: ogImage },
+    ],
+  });
 
-      <meta property="og:site_name" content={BRAND} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonical} />
-      <meta property="og:type" content={type} />
-      <meta property="og:image" content={ogImage} />
-
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
-
-      {children}
-    </Helmet>
-  );
+  return null;
 };
 
 export default Seo;

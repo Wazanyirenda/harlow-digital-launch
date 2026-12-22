@@ -1,56 +1,70 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { useLayoutEffect, useEffect } from "react";
+import { useLayoutEffect, useEffect, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ProtectedRoute from "@/components/ProtectedRoute";
+
+/* The homepage stays in the entry bundle: it is the most-requested route, and
+   lazy-loading it would cost a round trip exactly where it hurts most.
+   Everything else is split, above all the admin CMS — twenty-one editor
+   screens that every public visitor was downloading and never using. */
 import Index from "./pages/Index.tsx";
-import Insights from "./pages/Insights.tsx";
-import InsightDetail from "./pages/InsightDetail.tsx";
-import Whitepapers from "./pages/Whitepapers.tsx";
-import WhitepaperDetail from "./pages/WhitepaperDetail.tsx";
-import Industries from "./pages/Industries.tsx";
-import IndustryDetail from "./pages/IndustryDetail.tsx";
-import Services from "./pages/Services.tsx";
-import ServiceDetail from "./pages/ServiceDetail.tsx";
-import About from "./pages/About.tsx";
-import News from "./pages/News.tsx";
-import NewsDetail from "./pages/NewsDetail.tsx";
-import Contact from "./pages/Contact.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import HighlightsPage from "./pages/HighlightsPage.tsx";
-import HighlightDetail from "./pages/HighlightDetail.tsx";
-import Careers from "./pages/Careers.tsx";
-import CareerDetail from "./pages/CareerDetail.tsx";
-import AdminLogin from "./pages/admin/AdminLogin.tsx";
-import AdminLayout from "./pages/admin/AdminLayout.tsx";
-import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
-import AdminNewsList from "./pages/admin/AdminNewsList.tsx";
-import AdminNewsEditor from "./pages/admin/AdminNewsEditor.tsx";
-import AdminHighlightsList from "./pages/admin/AdminHighlightsList.tsx";
-import AdminHighlightEditor from "./pages/admin/AdminHighlightEditor.tsx";
-import AdminCareersList from "./pages/admin/AdminCareersList.tsx";
-import AdminCareerEditor from "./pages/admin/AdminCareerEditor.tsx";
-import AdminPartnersList from "./pages/admin/AdminPartnersList.tsx";
-import AdminPartnerEditor from "./pages/admin/AdminPartnerEditor.tsx";
-import AdminServicesList from "./pages/admin/AdminServicesList.tsx";
-import AdminServiceEditor from "./pages/admin/AdminServiceEditor.tsx";
-import AdminIndustriesList from "./pages/admin/AdminIndustriesList.tsx";
-import AdminIndustryEditor from "./pages/admin/AdminIndustryEditor.tsx";
-import AdminInsightsList from "./pages/admin/AdminInsightsList.tsx";
-import AdminInsightEditor from "./pages/admin/AdminInsightEditor.tsx";
-import AdminWhitepapersList from "./pages/admin/AdminWhitepapersList.tsx";
-import AdminWhitepaperEditor from "./pages/admin/AdminWhitepaperEditor.tsx";
-import AdminClientStoriesList from "./pages/admin/AdminClientStoriesList.tsx";
-import AdminClientStoryEditor from "./pages/admin/AdminClientStoryEditor.tsx";
-import PrivacyPolicy from "./pages/PrivacyPolicy.tsx";
-import CookiePolicy from "./pages/CookiePolicy.tsx";
-import Accessibility from "./pages/Accessibility.tsx";
-import Partners from "./pages/Partners.tsx";
+
+const Insights = lazy(() => import("./pages/Insights.tsx"));
+const InsightDetail = lazy(() => import("./pages/InsightDetail.tsx"));
+const Whitepapers = lazy(() => import("./pages/Whitepapers.tsx"));
+const WhitepaperDetail = lazy(() => import("./pages/WhitepaperDetail.tsx"));
+const Industries = lazy(() => import("./pages/Industries.tsx"));
+const IndustryDetail = lazy(() => import("./pages/IndustryDetail.tsx"));
+const Services = lazy(() => import("./pages/Services.tsx"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail.tsx"));
+const About = lazy(() => import("./pages/About.tsx"));
+const News = lazy(() => import("./pages/News.tsx"));
+const NewsDetail = lazy(() => import("./pages/NewsDetail.tsx"));
+const Contact = lazy(() => import("./pages/Contact.tsx"));
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const HighlightsPage = lazy(() => import("./pages/HighlightsPage.tsx"));
+const HighlightDetail = lazy(() => import("./pages/HighlightDetail.tsx"));
+const Careers = lazy(() => import("./pages/Careers.tsx"));
+const CareerDetail = lazy(() => import("./pages/CareerDetail.tsx"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy.tsx"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy.tsx"));
+const Accessibility = lazy(() => import("./pages/Accessibility.tsx"));
+const Partners = lazy(() => import("./pages/Partners.tsx"));
+
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin.tsx"));
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout.tsx"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard.tsx"));
+const AdminNewsList = lazy(() => import("./pages/admin/AdminNewsList.tsx"));
+const AdminNewsEditor = lazy(() => import("./pages/admin/AdminNewsEditor.tsx"));
+const AdminHighlightsList = lazy(() => import("./pages/admin/AdminHighlightsList.tsx"));
+const AdminHighlightEditor = lazy(() => import("./pages/admin/AdminHighlightEditor.tsx"));
+const AdminCareersList = lazy(() => import("./pages/admin/AdminCareersList.tsx"));
+const AdminCareerEditor = lazy(() => import("./pages/admin/AdminCareerEditor.tsx"));
+const AdminPartnersList = lazy(() => import("./pages/admin/AdminPartnersList.tsx"));
+const AdminPartnerEditor = lazy(() => import("./pages/admin/AdminPartnerEditor.tsx"));
+const AdminServicesList = lazy(() => import("./pages/admin/AdminServicesList.tsx"));
+const AdminServiceEditor = lazy(() => import("./pages/admin/AdminServiceEditor.tsx"));
+const AdminIndustriesList = lazy(() => import("./pages/admin/AdminIndustriesList.tsx"));
+const AdminIndustryEditor = lazy(() => import("./pages/admin/AdminIndustryEditor.tsx"));
+const AdminInsightsList = lazy(() => import("./pages/admin/AdminInsightsList.tsx"));
+const AdminInsightEditor = lazy(() => import("./pages/admin/AdminInsightEditor.tsx"));
+const AdminWhitepapersList = lazy(() => import("./pages/admin/AdminWhitepapersList.tsx"));
+const AdminWhitepaperEditor = lazy(() => import("./pages/admin/AdminWhitepaperEditor.tsx"));
+const AdminClientStoriesList = lazy(() => import("./pages/admin/AdminClientStoriesList.tsx"));
+const AdminClientStoryEditor = lazy(() => import("./pages/admin/AdminClientStoryEditor.tsx"));
 
 const queryClient = new QueryClient();
+
+/** Holds the cream ground while a route chunk arrives, so there is no flash. */
+const RouteFallback = () => (
+  <div className="min-h-screen bg-paper" aria-busy="true" aria-live="polite">
+    <span className="sr-only">Loading…</span>
+  </div>
+);
 
 const AnimatedRoutes = () => {
   const location = useLocation();
@@ -69,7 +83,7 @@ const AnimatedRoutes = () => {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0, rootMargin: "0px 0px -8% 0px" }
     );
 
     const els = Array.from(document.querySelectorAll(".reveal"));
@@ -80,6 +94,7 @@ const AnimatedRoutes = () => {
 
   return (
     <div key={location.pathname} className="page-transition">
+      <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/insights" element={<Insights />} />
@@ -135,6 +150,7 @@ const AnimatedRoutes = () => {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </div>
   );
 };

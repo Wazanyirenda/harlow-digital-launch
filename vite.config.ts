@@ -32,5 +32,11 @@ export default defineConfig(({ mode }) => {
     },
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
   },
+  /* No manualChunks here deliberately. Splitting node_modules by package
+     produced circular imports between the generated chunks and a
+     "Cannot access 'x' before initialization" crash that blanked the whole
+     app in production. Route-level lazy loading in App.tsx already keeps the
+     admin CMS off the public critical path, which was the actual goal;
+     Rollup's own vendor chunking is correct and not worth second-guessing. */
   };
 });
