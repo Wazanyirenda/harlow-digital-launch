@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import PageSection, { SpecList } from "@/components/PageSection";
+import CTABanner from "@/components/CTABanner";
 import EmptyState from "@/components/EmptyState";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { isSupabaseConfigured, listNewsPosts } from "@/lib/cms-api";
@@ -21,7 +23,7 @@ const News = () => {
   });
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-paper">
       <Helmet>
         <title>News — Harlow Digital</title>
         <meta
@@ -104,6 +106,60 @@ const News = () => {
         </div>
         </div>
       </section>
+
+      <PageSection
+        eyebrow="For media"
+        title="Press enquiries and company facts."
+        lead="We respond to journalists within one business day. For anything time-sensitive, say so in the subject line and we will treat it accordingly."
+        split
+      >
+        <SpecList
+          items={[
+            { k: "Press contact", v: "hello@harlowdigital.com" },
+            { k: "Legal name", v: "Harlow Digital" },
+            { k: "Founded", v: "2021" },
+            { k: "Headquarters", v: "Lusaka, Zambia" },
+            { k: "Markets", v: "Zambia, Sub-Saharan Africa, UAE" },
+            { k: "Practice areas", v: "Cybersecurity, cloud, platforms, enterprise systems" },
+            { k: "Brand assets", v: "Logo and usage guidance on request" },
+          ]}
+        />
+      </PageSection>
+
+      <PageSection
+        eyebrow="Commentary"
+        title="We will talk about security. We will not talk about clients."
+        tone="ink"
+      >
+        <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+          <div>
+            <h3 className="mb-5 text-h4 text-white">Happy to comment on</h3>
+            <SpecList
+              tone="ink"
+              items={[
+                { k: "Threat trends", v: "What we observe in the region" },
+                { k: "Regulation", v: "Data protection and sector rules in practice" },
+                { k: "Incidents", v: "General analysis of public breaches" },
+                { k: "Skills", v: "The security talent pipeline in Zambia" },
+              ]}
+            />
+          </div>
+          <div>
+            <h3 className="mb-5 text-h4 text-white">We will not comment on</h3>
+            <SpecList
+              tone="ink"
+              items={[
+                { k: "Client names", v: "Not confirmed or denied, ever" },
+                { k: "Live incidents", v: "Not while a response is running" },
+                { k: "Specific findings", v: "Not without written client consent" },
+                { k: "Other firms", v: "We do not comment on competitors' work" },
+              ]}
+            />
+          </div>
+        </div>
+      </PageSection>
+
+      <CTABanner />
 
       <Footer />
     </div>
