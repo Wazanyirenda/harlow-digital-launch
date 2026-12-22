@@ -50,7 +50,7 @@ const CareerDetail = () => {
               ))}
             </div>
             <a
-              href={`mailto:careers@harlowdigital.com?subject=Application: ${encodeURIComponent(job.title)}`}
+              href={`mailto:wazama02@gmail.com?subject=Application: ${encodeURIComponent(job.title)}`}
               className="btn btn-primary"
             >
               Apply by email

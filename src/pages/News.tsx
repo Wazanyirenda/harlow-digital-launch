@@ -115,7 +115,7 @@ const News = () => {
       >
         <SpecList
           items={[
-            { k: "Press contact", v: "hello@harlowdigital.com" },
+            { k: "Press contact", v: "wazama02@gmail.com" },
             { k: "Legal name", v: "Harlow Digital" },
             { k: "Founded", v: "2021" },
             { k: "Headquarters", v: "Lusaka, Zambia" },

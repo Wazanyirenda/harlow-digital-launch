@@ -7,8 +7,8 @@ const channels = [
   {
     Icon: EnvelopeSimple,
     label: "Email",
-    value: "hello@harlowdigital.com",
-    href: "mailto:hello@harlowdigital.com",
+    value: "wazama02@gmail.com",
+    href: "mailto:wazama02@gmail.com",
     note: "General enquiries and scoping",
   },
   {

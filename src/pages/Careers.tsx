@@ -36,7 +36,7 @@ const Careers = () => {
         {isLoading && <p className="text-slate">Loading…</p>}
         {!isLoading && roles.length === 0 && (
           <p className="max-w-[52ch] text-base leading-relaxed text-slate">No open roles right now. If you are exceptional and want to build high-impact systems, send a speculative application to{" "}
-            <a href="mailto:careers@harlowdigital.com" className="text-foreground underline underline-offset-4 hover:text-sage-deep">careers@harlowdigital.com</a>.
+            <a href="mailto:wazama02@gmail.com" className="text-foreground underline underline-offset-4 hover:text-sage-deep">wazama02@gmail.com</a>.
           </p>
         )}
         <ul className="space-y-0 border-t border-border">
@@ -181,7 +181,7 @@ const Careers = () => {
         title="A route in if you have not done this before."
         lead="We take a small number of graduates each year into a structured twelve-month programme — paid, with a named mentor and rotation across security, cloud and delivery. Applications open once a year; speculative notes are welcome in between."
       >
-        <a href="mailto:careers@harlowdigital.com" className="btn btn-primary">
+        <a href="mailto:wazama02@gmail.com" className="btn btn-primary">
           Email the team
         </a>
       </PageSection>

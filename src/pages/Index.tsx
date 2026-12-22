@@ -47,7 +47,7 @@ const Index = () => {
             name: "Harlow Digital",
             url: siteOrigin,
             logo: absolutePublicUrl("/logo-colored.png"),
-            email: "hello@harlowdigital.com",
+            email: "wazama02@gmail.com",
             telephone: "+260764442745",
             address: {
               "@type": "PostalAddress",

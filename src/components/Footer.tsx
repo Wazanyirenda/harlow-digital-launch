@@ -41,7 +41,7 @@ const footerCols: { title: string; links: { label: string; href: string }[] }[] 
     links: [
       { label: "Book a call", href: "/contact" },
       { label: "Get a quote", href: "/contact" },
-      { label: "hello@harlowdigital.com", href: "mailto:hello@harlowdigital.com" },
+      { label: "wazama02@gmail.com", href: "mailto:wazama02@gmail.com" },
       { label: "Lusaka, Zambia", href: "/contact" },
       { label: "Privacy policy", href: "/privacy-policy" },
       { label: "Accessibility", href: "/accessibility" },
@@ -119,10 +119,10 @@ const Footer = () => (
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
-            href="mailto:hello@harlowdigital.com"
+            href="mailto:wazama02@gmail.com"
             className="text-meta text-white/75 transition-colors hover:text-white"
           >
-            hello@harlowdigital.com
+            wazama02@gmail.com
           </a>
           {[
             { label: "Privacy", to: "/privacy-policy" },

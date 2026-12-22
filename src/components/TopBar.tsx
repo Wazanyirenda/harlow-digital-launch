@@ -15,11 +15,11 @@ const TopBar = () => (
       <span aria-hidden className="hidden h-3 w-px bg-border sm:block" />
 
       <a
-        href="mailto:hello@harlowdigital.com"
+        href="mailto:wazama02@gmail.com"
         className="flex min-w-0 max-w-full items-center gap-1.5 transition-colors hover:text-foreground sm:max-w-none"
       >
         <EnvelopeSimple size={13} weight="regular" className="shrink-0 text-slate-2" />
-        <span className="truncate sm:whitespace-normal">hello@harlowdigital.com</span>
+        <span className="truncate sm:whitespace-normal">wazama02@gmail.com</span>
       </a>
 
       <span aria-hidden className="hidden h-3 w-px bg-border sm:block" />
