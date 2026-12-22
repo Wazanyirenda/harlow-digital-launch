@@ -1,7 +1,25 @@
+import { useState } from "react";
 import SiteHeader from "@/components/SiteHeader";
+import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { EnvelopeSimple, MapPin, Phone, Clock } from "@phosphor-icons/react";
+import {
+  EnvelopeSimple,
+  MapPin,
+  Phone,
+  Clock,
+  CheckCircle,
+  WarningCircle,
+  CircleNotch,
+} from "@phosphor-icons/react";
+import {
+  CONTACT_EMAIL,
+  hasContactEndpoint,
+  submitContact,
+  validate,
+  type ContactFields,
+  type FieldErrors,
+} from "@/lib/contact-form";
 
 const channels = [
   {
@@ -33,14 +51,69 @@ const expectations = [
   { k: "Cost", v: "None, and no obligation" },
 ];
 
+const EMPTY: ContactFields = {
+  name: "",
+  email: "",
+  organization: "",
+  topic: "",
+  message: "",
+  website: "",
+};
+
 const Contact = () => {
   useScrollReveal();
+
+  const [fields, setFields] = useState<ContactFields>(EMPTY);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [notice, setNotice] = useState("");
+
+  const set = (k: keyof ContactFields) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+  ) => {
+    setFields((f) => ({ ...f, [k]: e.target.value }));
+    setErrors((prev) => (prev[k] ? { ...prev, [k]: undefined } : prev));
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const found = validate(fields);
+    setErrors(found);
+    if (Object.keys(found).length > 0) {
+      setStatus("error");
+      setNotice("Please check the highlighted fields.");
+      return;
+    }
+
+    setStatus("sending");
+    setNotice("");
+    const result = await submitContact(fields);
+
+    if (!result.ok) {
+      setStatus("error");
+      setNotice(result.error);
+      return;
+    }
+
+    setStatus("sent");
+    setFields(EMPTY);
+    setNotice(
+      result.via === "mail-client"
+        ? "Your mail app should have opened with the message ready to send. If it did not, email us directly."
+        : "Thank you — we will reply within one business day.",
+    );
+  };
 
   const field =
     "w-full rounded-md border border-input bg-white px-4 py-3 text-base text-foreground transition-colors focus:border-foreground focus:outline-none";
 
   return (
     <div className="min-h-screen bg-paper">
+      <Seo
+        title="Contact Our Cybersecurity Team"
+        description="Book a free 30-minute call with a security engineer, not a salesperson. Penetration testing, incident response and compliance enquiries across Zambia, Sub-Saharan Africa and the UAE."
+        path="/contact"
+      />
       <SiteHeader />
 
       <section className="shell pt-3">
@@ -116,7 +189,8 @@ const Contact = () => {
             <div className="reveal reveal-right">
               <form
                 className="block border border-border p-7 md:p-9"
-                onSubmit={(e) => e.preventDefault()}
+                onSubmit={onSubmit}
+                noValidate
               >
                 <h2 className="mb-1 text-h3 text-foreground">Send us a message</h2>
                 <p className="mb-7 text-small text-slate">
@@ -128,28 +202,69 @@ const Contact = () => {
                     <label htmlFor="c-name" className="mb-2 block text-meta text-slate">
                       Full name
                     </label>
-                    <input id="c-name" type="text" autoComplete="name" className={field} />
+                    <input
+                      id="c-name"
+                      type="text"
+                      autoComplete="name"
+                      value={fields.name}
+                      onChange={set("name")}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "c-name-err" : undefined}
+                      className={`${field} ${errors.name ? "border-destructive" : ""}`}
+                    />
+                    {errors.name && (
+                      <p id="c-name-err" className="mt-1.5 text-meta text-destructive">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
+
                   <div>
                     <label htmlFor="c-email" className="mb-2 block text-meta text-slate">
                       Email address
                     </label>
-                    <input id="c-email" type="email" autoComplete="email" className={field} />
+                    <input
+                      id="c-email"
+                      type="email"
+                      autoComplete="email"
+                      value={fields.email}
+                      onChange={set("email")}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "c-email-err" : undefined}
+                      className={`${field} ${errors.email ? "border-destructive" : ""}`}
+                    />
+                    {errors.email && (
+                      <p id="c-email-err" className="mt-1.5 text-meta text-destructive">
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
+
                   <div>
                     <label htmlFor="c-org" className="mb-2 block text-meta text-slate">
-                      Organization
+                      Organization <span className="text-slate-2">(optional)</span>
                     </label>
-                    <input id="c-org" type="text" autoComplete="organization" className={field} />
+                    <input
+                      id="c-org"
+                      type="text"
+                      autoComplete="organization"
+                      value={fields.organization}
+                      onChange={set("organization")}
+                      className={field}
+                    />
                   </div>
+
                   <div>
                     <label htmlFor="c-topic" className="mb-2 block text-meta text-slate">
                       What is this about?
                     </label>
-                    <select id="c-topic" className={field} defaultValue="">
-                      <option value="" disabled>
-                        Select one
-                      </option>
+                    <select
+                      id="c-topic"
+                      className={field}
+                      value={fields.topic}
+                      onChange={set("topic")}
+                    >
+                      <option value="">Select one</option>
                       <option>Penetration testing</option>
                       <option>Incident response</option>
                       <option>Managed detection &amp; response</option>
@@ -158,20 +273,82 @@ const Contact = () => {
                       <option>Something else</option>
                     </select>
                   </div>
+
                   <div>
                     <label htmlFor="c-msg" className="mb-2 block text-meta text-slate">
                       Message
                     </label>
-                    <textarea id="c-msg" rows={5} className={`${field} resize-none`} />
+                    <textarea
+                      id="c-msg"
+                      rows={5}
+                      value={fields.message}
+                      onChange={set("message")}
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "c-msg-err" : undefined}
+                      className={`${field} resize-none ${errors.message ? "border-destructive" : ""}`}
+                    />
+                    {errors.message && (
+                      <p id="c-msg-err" className="mt-1.5 text-meta text-destructive">
+                        {errors.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
-                <button type="submit" className="btn btn-primary mt-7 w-full">
-                  Send message
+                {/* Honeypot — hidden from people, tempting to bots */}
+                <div aria-hidden className="absolute left-[-9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="c-website">Website</label>
+                  <input
+                    id="c-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={fields.website}
+                    onChange={set("website")}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="btn btn-primary mt-7 w-full disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {status === "sending" ? (
+                    <>
+                      <CircleNotch size={16} weight="bold" className="animate-spin" />
+                      Sending…
+                    </>
+                  ) : (
+                    "Send message"
+                  )}
                 </button>
+
+                {/* Live region so screen readers hear the outcome */}
+                <div aria-live="polite" className="min-h-[1.5rem]">
+                  {status === "sent" && notice && (
+                    <p className="mt-4 flex items-start gap-2 text-small text-foreground">
+                      <CheckCircle size={17} weight="duotone" className="mt-0.5 shrink-0 text-sage-deep" />
+                      {notice}
+                    </p>
+                  )}
+                  {status === "error" && notice && (
+                    <p className="mt-4 flex items-start gap-2 text-small text-destructive">
+                      <WarningCircle size={17} weight="duotone" className="mt-0.5 shrink-0" />
+                      {notice}
+                    </p>
+                  )}
+                </div>
+
                 <p className="mt-4 text-meta text-slate-2">
                   We will not share your details, and we will not add you to a
-                  mailing list.
+                  mailing list. Prefer email?{" "}
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="text-foreground underline underline-offset-4"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                  .
                 </p>
               </form>
             </div>
